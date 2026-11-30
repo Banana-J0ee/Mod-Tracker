@@ -1117,6 +1117,97 @@ const PROJECTS = [
   ]
 },
 {
+  id:"mann-vs-zombies",
+  name:"Mann Versus Zombies",
+  link:"https://store.steampowered.com/app/3557890/",
+  source:"Steam",
+  img:"assets/img/mvz.jpg",
+  game:"Team Fortress 2 · Free on Steam (coming soon) · Windows & Linux · by Breadworks",
+  blurb:"A total-conversion mod that turns Team Fortress 2 into a Call of Duty Zombies-style horde survival game. Merasmus has raised the dead, and you hold out against endless waves on TF2-style maps, from Teufort to the frozen wilderness. You start with a weak sidearm, earn cash, buy and upgrade weapons, repair barricades and stack temporary perks. It's free and needs Team Fortress 2, which is also free.",
+  status:"<b>Not out yet.</b> The Steam page says Coming soon, with no release date. It was announced with a teaser in May, and a gameplay trailer followed on November 1. You can wishlist it on Steam to be told when it launches. It's a fan mod, not affiliated with Valve.",
+  features:[
+    ["Endless waves","There's no final wave: the hordes keep growing in number and aggression until you fall."],
+    ["Solo or co-op","Play alone or with up to 8 players."],
+    ["Build your arsenal","New weapons inspired by real firearms, plus the Mannifester to upgrade them further."],
+    ["Perks","Buy powerful but temporary perks to stay alive."],
+    ["Barricades","Repair defences and manage your cash as a team."],
+    ["TF2 extras","Wear your Team Fortress 2 cosmetics, and full Workshop support for custom maps and skins."]
+  ],
+  coming:"The launch itself. No date has been announced yet.",
+  releases:[
+    {v:"Coming soon",date:"2026-11-01",title:"Gameplay trailer",
+     lead:"No playable release yet. Breadworks posted a 4K gameplay trailer on Steam, following the teaser that announced the mod in May.",
+     highlights:["Shows co-op wave survival against zombified TF2 mercenaries.","The Steam page lists Windows and Linux."],
+     heads:[],
+     fixes:[]}
+  ]
+},
+{
+  id:"portal-reloaded",
+  name:"Portal Reloaded",
+  link:"https://store.steampowered.com/app/1255980/",
+  source:"Steam",
+  img:"assets/img/portal-reloaded.jpg",
+  game:"Portal 2 · Free on Steam · Windows, macOS, Linux · by PORTANIS",
+  blurb:"A free fan-made puzzle campaign for Portal 2 that gives you a third portal. Alongside blue and orange, a green time portal links the present to the same lab 20 years in the future, so you solve puzzles across two timelines at once. Made for Portal veterans, with new voice lines and music. You need Portal 2.",
+  status:"<b>Finished and much loved.</b> Released in April 2021, with a co-op update in June 2023, and about 95% positive across more than 14,000 Steam reviews. There haven't been any updates since, so think of it as a complete game, not a work in progress.",
+  features:[
+    ["The time portal","A third, green portal connects two timelines 20 years apart."],
+    ["25 single-player puzzles","New test chambers built around thinking in four dimensions."],
+    ["20 co-op puzzles","One player shoots the regular portals and the other the time portals, online or split screen."],
+    ["New voices and music","More than 100 new voice lines and an original soundtrack."],
+    ["Every desktop","Windows, plus macOS and Linux since patch 1.1.0."]
+  ],
+  coming:"Nothing announced. The mod is complete.",
+  releases:[
+    {v:"1.2.0",date:"2023-06-09",title:"The Cooperative Update",
+     lead:"Adds a full co-op mode: 20 new puzzles for two players, where one handles space and the other time.",
+     highlights:["20 new co-op test chambers with their own short story and new music.","Simpler time-travel logic and reworked portal ghosting in single player.","New subtitle options, plus Italian, Finnish and Ukrainian subtitles.","A new main menu background."],
+     heads:["If a single-player autosave won't load, restart the map from the main menu."],
+     fixes:[]},
+    {v:"1.1.0",date:"2021-05-03",title:"Mac and Linux, and puzzle fixes",
+     lead:"Brings early macOS and Linux support and fixes several puzzles players could break.",
+     highlights:["Preliminary macOS and Linux support.","Seven more subtitle languages, including Japanese, Korean and Chinese.","A reworked autosave system."],
+     heads:[],
+     fixes:["Getting stuck behind wall panels before chamber 10","Unintended solutions in chambers 13 and 25","A ramp panel sticking in chamber 15","Players getting stuck in a time portal in chamber 23"]}
+  ]
+},
+{
+  id:"openkumite",
+  name:"OpenKumite",
+  repo:"openkumite/openkumite",
+  game:"Tekken 3 (PS1), plus Tekken 2, Tekken Tag Tournament (PS2) and more · Windows, macOS, Linux, Android, browser",
+  blurb:"An open-source 3D fighting game engine, written in Rust, that plays Tekken 3 as the original does, converted from your own PS1 disc. It isn't an emulator: the game data is turned into standard files and run by its own engine, natively or in a web browser. Optional packs add Tekken 2's fighters, Tekken 3's arcade stages, Counter-Strike levels as arenas, and Tekken Tag Tournament from your PS2 disc as a game of its own. It has local and online play with rollback netcode.",
+  status:"<b>Very active:</b> started in late October, with releases every few days (v0.7.2 on Nov 29). Accuracy is checked against the original games, frame for frame in places. You need your own Tekken 3 disc image (USA); the game converts it in about a minute. There's also a browser version, and builds for Android.",
+  features:[
+    ["Tekken 3, faithfully","Arcade, VS, Team Battle, Time Attack, Survival, Tekken Force, Practice and more, matched closely to the PS1."],
+    ["Optional packs","Tekken 2's fighters join the roster, the arcade version's 3D stages replace the flat backdrops, and Counter-Strike levels become arenas and Force stages."],
+    ["Tekken Tag Tournament","Convert the PS2 disc and it plays as its own game, with tag battles, Tekken Bowl and its endings."],
+    ["Four-player modes","Tag Brawl, Tekken Ball 2 on 2 and Tekken Force co-op for up to four players."],
+    ["Online","Rooms with rollback netplay, for Tekken 3 and Tekken Tag."],
+    ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
+    ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
+  ],
+  coming:"Releases are landing every few days, mostly accuracy work on Tekken 3 and Tekken Tag and fixes from testers.",
+  releases:[
+    {v:"v0.7.2",date:"2026-11-29",title:"Browser fix and A NEW CHALLENGER",
+     lead:"The browser version works again, and a second player can now join an Arcade run mid-game.",
+     highlights:["The browser version draws again: since v0.6.0 it showed only a black screen in Chrome, Edge and Safari.","<b>A NEW CHALLENGER:</b> in Tekken 3 and Tekken Tag, player 2 presses START to join an Arcade run, and the winner carries on."],
+     heads:[],
+     fixes:["Tekken Force co-op stalling in stage 2","CPU partners in Force co-op not attacking","A stage lost on the clock not showing GAME OVER"]},
+    {v:"v0.7.0",date:"2026-11-28",title:"Closer to the originals, and slimmer game data",
+     lead:"A big accuracy pass on Tekken 3 and Tekken Tag, plus fixes to Tekken 2's fighters.",
+     highlights:["Tekken Tag's CPU, camera and effects now match the PS2 frame for frame for long stretches.","Tekken 3's jumps, throws, pushes and effects traced from the PS1, plus the command list in the pause menu and Practice.","Tekken 2 fighters use their own moves, win poses and name plates, and Angel's and Alex's full movesets work.","Skip the movies or music when converting, to save space."],
+     heads:[],
+     fixes:["Full-screen fades not covering the whole window","Tekken 3's arcade arenas showing up in Tekken Tag when not turned on"]},
+    {v:"v0.6.0",date:"2026-11-26",title:"Tekken Tag Tournament as a game of its own",
+     lead:"Convert your PS2 disc and Tekken Tag Tournament plays in the engine, with its own menus, modes and endings.",
+     highlights:["Tekken Tag's fighters, arenas, tag battles, CPU, sounds, music, endings, Theater and Tekken Bowl.","Tag Brawl for four, Tekken Force co-op and Tekken Ball 2 on 2.","Tekken Tag online in the same rooms as Tekken 3, and replays you can scrub through.","New graphics options: Original, Enhanced or Custom."],
+     heads:[],
+     fixes:[]}
+  ]
+},
+{
   id:"ctr-nf-pc",
   img:"assets/img/ctr.jpg",
   name:"CTR Nitro-Fueled PC",
