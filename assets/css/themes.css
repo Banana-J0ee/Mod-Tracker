@@ -29,7 +29,9 @@
 .sw-thanksgiving{background:linear-gradient(135deg,#d9822b,#7a3410)}
 .sw-easter{background:linear-gradient(135deg,#ffb3e6 0 33%,#bff5df 33% 66%,#fff3a8 66%)}
 .sw-july{background:linear-gradient(135deg,#e63946 0 33%,#fff 33% 66%,#2f5bd8 66%)}
-.sw-dash{background:radial-gradient(circle at 35% 30%,#fff,#9fe25b 45%,#2f7a1a)}
+.sw-wii{background:linear-gradient(135deg,#fff 0 55%,#29b2e8 55%)}
+.sw-x360{background:radial-gradient(circle at 35% 30%,#fff,#9fe25b 45%,#2f7a1a)}
+.sw-ps3{background:linear-gradient(160deg,#051c44,#1f5fae 60%,#cfe3ff)}
 
 /* ---------- decoration layer + particles (all themes) ---------- */
 #decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -96,7 +98,8 @@ html.th-xmas{--accent:#ffd166;--violet:#ff6b6b;--text:#fff7ef;--muted:#ecd6c8;--
   --btn:linear-gradient(180deg,#ff6b6b,#c1121f 55%,#7d0a12);--menu:rgba(30,18,18,.97);
   --tg:linear-gradient(180deg,#fff 0%,#fff3d6 45%,#ffcf5a 55%,#fff 100%);--fh:"Mountains of Christmas",cursive;--fs:"Exo 2",sans-serif;
   --bgimg:radial-gradient(1000px 600px at 10% -10%,rgba(220,40,60,.35),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(40,170,90,.28),transparent 60%),
-    radial-gradient(700px 500px at 50% 110%,rgba(255,255,255,.12),transparent 60%),linear-gradient(180deg,#071326 0%,#0b2036 50%,#0a1a2b 100%)}
+    radial-gradient(700px 500px at 50% 110%,rgba(255,255,255,.2),transparent 60%),radial-gradient(1200px 700px at 50% 0%,rgba(150,190,255,.22),transparent 65%),
+    linear-gradient(180deg,#1d3c64 0%,#2a5683 50%,#2b5278 100%)}
 html.th-xmas header h1{font-weight:700;letter-spacing:.04em;text-transform:none;font-size:40px}
 html.th-xmas .ph h2,html.th-xmas .nl-mast h2{text-transform:none;letter-spacing:.02em}
 html.th-xmas #floor{left:0;right:0;bottom:0;height:16vh;
@@ -111,6 +114,15 @@ html.th-xmas #floor{left:0;right:0;bottom:0;height:16vh;
   background:none;transform:translateY(-14px)}
 .lights b{position:absolute;top:12px;width:10px;height:15px;border-radius:50% 50% 45% 45%;animation:twinkle 1.6s ease-in-out infinite}
 .lights b::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;background:#3a4a3a;border-radius:2px}
+.tree{position:absolute;left:max(1%,calc(50% - 760px));bottom:12px;width:190px;height:280px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.tree .star{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:34px;color:#ffd84d;text-shadow:0 0 16px #ffd84d,0 0 30px #ffb300;animation:twinkle 2s ease-in-out infinite}
+.tree .tier{position:absolute;left:50%;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,#2fa35a,#16723a 70%,#0f5a2c)}
+.tree .t1{top:20px;width:110px;height:85px}.tree .t2{top:65px;width:150px;height:100px}.tree .t3{top:115px;width:190px;height:115px}
+.tree .trunk{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:30px;height:30px;background:linear-gradient(90deg,#5b3417,#7a4a22,#5b3417)}
+.tree b{position:absolute;width:12px;height:12px;border-radius:50%;box-shadow:inset -2px -2px 0 rgba(0,0,0,.2),0 0 8px currentColor;animation:twinkle 1.8s ease-in-out infinite}
+.tree .gifts{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:6px;font-size:28px}
+@media (max-width:1300px){.tree{left:auto;right:1%;transform:scale(.7);transform-origin:bottom right;opacity:.85}}
 .gift{font-size:34px;filter:drop-shadow(0 0 12px rgba(255,200,120,.6))}
 
 /* ================= HALLOWEEN ================= */
@@ -133,19 +145,19 @@ html.th-halloween #floor{left:-10%;right:-10%;bottom:-2vh;height:26vh;
 .spider::after{content:"🕷";position:absolute;left:-11px;bottom:-18px;font-size:22px}
 .pumpkin{font-size:34px;filter:drop-shadow(0 0 14px rgba(255,140,20,.8))}
 
-/* ================= THANKSGIVING ================= */
-html.th-thanksgiving{--accent:#ffbe5c;--violet:#ff8a5c;--text:#fff6ea;--muted:#e8cfb0;--dim:#bb9a7a;--line:rgba(255,190,110,.32);
-  --edge2:rgba(255,190,120,.34);--hi:rgba(255,205,140,.8);--glow:rgba(255,160,60,.3);--link:#ffd28a;
-  --p1:rgba(150,74,24,.58);--p2:rgba(38,17,8,.92);--sel1:rgba(185,90,30,.8);--pl1:rgba(170,90,40,.45);--pl2:rgba(70,30,12,.75);
-  --btn:linear-gradient(180deg,#ffc46b,#e07a1f 55%,#8f420b);--menu:rgba(34,16,8,.97);
-  --tg:linear-gradient(180deg,#fff 0%,#ffe9c2 42%,#f0a04b 56%,#ffe0b0 100%);--fh:"Bree Serif",serif;--fs:"Bree Serif",serif;
-  --bgimg:radial-gradient(1000px 600px at 15% -10%,rgba(230,120,40,.35),transparent 60%),radial-gradient(800px 600px at 100% 10%,rgba(180,60,30,.3),transparent 60%),
-    linear-gradient(180deg,#1f0f08 0%,#2c1409 55%,#170a05 100%)}
+/* ================= THANKSGIVING (light) ================= */
+html.th-thanksgiving{--accent:#c4621d;--violet:#a8431a;--text:#4b2f1a;--muted:#7d5c41;--dim:#a6886b;--line:rgba(120,70,20,.2);--ink:#3d2412;
+  --edge2:#e6cfae;--shade:#d9bd96;--hi:#c4621d;--glow:rgba(214,120,40,.3);--link:#a8431a;--soft:#fbeedb;--softedge:#efd4ad;
+  --p1:#fffaf2;--p2:#f8ecda;--sel1:#fff4e2;--pl1:#fff6ea;--pl2:#f1dcc0;
+  --btn:linear-gradient(180deg,#f2a25a,#d06a22 55%,#9a4512);--menu:rgba(255,250,242,.98);
+  --tg:linear-gradient(180deg,#b5541b,#7a3410);--fh:"Bree Serif",serif;--fs:"Bree Serif",serif;
+  --bgimg:radial-gradient(900px 600px at 10% -10%,rgba(240,160,80,.28),transparent 60%),radial-gradient(800px 600px at 100% 0%,rgba(210,110,60,.18),transparent 60%),
+    linear-gradient(180deg,#fbf1e2 0%,#f4e1c6 60%,#eed5b2 100%)}
 html.th-thanksgiving header h1{text-transform:none;letter-spacing:.02em;font-size:38px}
 html.th-thanksgiving .ph h2,html.th-thanksgiving .nl-mast h2{text-transform:none;letter-spacing:.01em}
-html.th-thanksgiving #floor{left:0;right:0;bottom:0;height:20vh;opacity:.55;
-  background:radial-gradient(70% 100% at 25% 100%,#3a1a08 60%,transparent 61%),radial-gradient(60% 90% at 80% 100%,#4a220b 60%,transparent 61%),
-    linear-gradient(0deg,rgba(255,150,60,.12),transparent)}
+html.th-thanksgiving .ov{border-radius:18px}
+html.th-thanksgiving #floor{left:0;right:0;bottom:0;height:20vh;opacity:.35;
+  background:radial-gradient(70% 100% at 25% 100%,#c9894a 60%,transparent 61%),radial-gradient(60% 90% at 80% 100%,#b9733a 60%,transparent 61%)}
 .garland{position:absolute;left:0;right:0;top:-4px;display:flex;justify-content:space-around;font-size:22px;opacity:.9}
 .garland span{animation:sway 3s ease-in-out infinite;transform-origin:top center;display:inline-block}
 .turkey{font-size:34px;filter:drop-shadow(0 0 12px rgba(255,170,80,.6))}
@@ -186,28 +198,100 @@ html.th-july .ph h2,html.th-july .nl-mast h2{font-weight:400;letter-spacing:.08e
 .star{position:absolute;color:#fff;font-size:10px;animation:twinkle 2.4s ease-in-out infinite}
 .boom{font-size:34px;filter:drop-shadow(0 0 12px rgba(255,120,140,.6))}
 
-/* ================= WII / 360 / PS3 DASHBOARD ================= */
-html.th-dash{--accent:#9be05a;--violet:#6fd0ff;--text:#ffffff;--muted:#d6e6f6;--dim:#a3bdd6;--line:rgba(255,255,255,.4);
-  --edge2:rgba(255,255,255,.45);--hi:rgba(255,255,255,.95);--glow:rgba(150,230,90,.4);--link:#bfe8ff;
-  --p1:rgba(255,255,255,.24);--p2:rgba(255,255,255,.07);--sel1:rgba(155,224,90,.38);--pl1:rgba(255,255,255,.3);--pl2:rgba(255,255,255,.1);
-  --btn:linear-gradient(180deg,#c6f58c,#6cbf2c 55%,#3d7d14);--menu:rgba(14,40,80,.97);
-  --tg:linear-gradient(180deg,#fff 0%,#f2f8ff 48%,#b9d6f2 54%,#ffffff 100%);--fh:"Nunito",sans-serif;--fs:"Nunito",sans-serif;
-  --bgimg:radial-gradient(1200px 700px at 50% -20%,rgba(255,255,255,.28),transparent 60%),linear-gradient(180deg,#0b3c78 0%,#1a63ad 45%,#0e4b8a 70%,#0a2f5c 100%)}
-html.th-dash body{font-family:"Nunito",sans-serif}
-html.th-dash header h1{font-weight:800;letter-spacing:.02em;text-transform:none;font-size:38px}
-html.th-dash .ph h2,html.th-dash .nl-mast h2{font-weight:800;text-transform:none;letter-spacing:.01em}
-html.th-dash .ov{border-radius:26px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-html.th-dash .ov h3{font-weight:800;letter-spacing:0}
-html.th-dash .tab,html.th-dash .views button{border-radius:999px;letter-spacing:.04em;font-weight:800}
-html.th-dash .pill{border-radius:999px}
-html.th-dash #floor{left:0;right:0;top:auto;bottom:0;height:60vh;opacity:.9;
+/* ================= PS3 (XMB) ================= */
+html.th-ps3{--accent:#ffffff;--violet:#a9d6ff;--text:#ffffff;--muted:#d3dceb;--dim:#9aaac2;--line:rgba(255,255,255,.25);
+  --edge2:rgba(255,255,255,.24);--hi:rgba(255,255,255,.85);--glow:rgba(255,255,255,.28);--link:#d4e9ff;
+  --p1:rgba(255,255,255,.13);--p2:rgba(0,12,36,.45);--sel1:rgba(255,255,255,.24);--pl1:rgba(255,255,255,.16);--pl2:rgba(255,255,255,.05);
+  --btn:linear-gradient(180deg,#6fb1f0,#2a6fc2 55%,#163f7a);--menu:rgba(6,22,50,.97);
+  --tg:linear-gradient(180deg,#ffffff,#e3ecf8);--fh:"Open Sans",sans-serif;--fs:"Open Sans",sans-serif;
+  --bgimg:radial-gradient(1200px 700px at 50% -20%,rgba(130,190,255,.25),transparent 60%),linear-gradient(180deg,#051c44 0%,#0b3a78 45%,#082f62 70%,#031330 100%)}
+html.th-ps3 body{font-family:"Open Sans",sans-serif}
+html.th-ps3 header h1{font-weight:300;letter-spacing:.03em;text-transform:none;font-size:38px}
+html.th-ps3 .ph h2,html.th-ps3 .nl-mast h2{font-weight:300;text-transform:none;letter-spacing:.02em}
+html.th-ps3 .ov h3{font-weight:600;letter-spacing:.01em}
+html.th-ps3 .ov{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html.th-ps3 .ov.sel{box-shadow:0 0 0 1px #fff,0 0 30px rgba(255,255,255,.35)}
+html.th-ps3 #floor,html.th-dash #floor{left:0;right:0;top:auto;bottom:0;height:60vh;opacity:.9;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='400'%3E%3Cpath d='M0 220 C200 140 400 300 800 200 S1400 120 1600 220' fill='none' stroke='white' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E") 0 0/1600px 100% repeat-x,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='400'%3E%3Cpath d='M0 250 C300 180 500 320 900 230 S1100 200 1200 250 L1200 400 L0 400Z' fill='white' fill-opacity='.08'/%3E%3C/svg%3E") 0 0/1200px 100% repeat-x,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='400'%3E%3Cpath d='M0 200 C150 260 300 140 450 210 S750 260 900 200' fill='none' stroke='white' stroke-opacity='.18' stroke-width='14'/%3E%3C/svg%3E") 0 0/900px 100% repeat-x;
   animation:waves 40s linear infinite}
+.xmb{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 16px rgba(255,255,255,.8),inset 0 0 10px rgba(255,255,255,.5)}
+
+/* ================= XBOX 360 ================= */
+html.th-x360{--accent:#7ed321;--violet:#b8f06e;--text:#f2f5f2;--muted:#bccabc;--dim:#829382;--line:rgba(126,211,33,.3);
+  --edge2:rgba(210,255,160,.24);--hi:rgba(160,240,80,.85);--glow:rgba(110,210,40,.4);--link:#aaee60;
+  --p1:rgba(66,70,72,.72);--p2:rgba(16,18,18,.93);--sel1:rgba(70,120,28,.75);--pl1:rgba(95,100,102,.5);--pl2:rgba(28,30,32,.82);
+  --btn:linear-gradient(180deg,#b9f36e,#5cb21c 55%,#2f6b0a);--menu:rgba(14,16,16,.97);
+  --tg:linear-gradient(180deg,#ffffff 0%,#eef3ee 48%,#a6afa7 54%,#ffffff 100%);--fh:"Segoe UI","Open Sans",sans-serif;--fs:"Segoe UI","Open Sans",sans-serif;
+  --bgimg:radial-gradient(900px 520px at 50% 30%,rgba(110,210,40,.32),transparent 65%),radial-gradient(1300px 650px at 50% 125%,rgba(60,150,20,.42),transparent 60%),
+    linear-gradient(180deg,#0c0e0d 0%,#18201a 50%,#080908 100%)}
+html.th-x360 body{font-family:"Segoe UI","Open Sans",sans-serif}
+html.th-x360 header h1{font-weight:300;letter-spacing:.02em;text-transform:none;font-size:40px}
+html.th-x360 .ph h2,html.th-x360 .nl-mast h2{font-weight:300;text-transform:none;letter-spacing:.01em}
+html.th-x360 .ov{border-radius:10px}
+html.th-x360 .ov.sel .thumb{border-radius:10px 10px 0 0}
+html.th-x360 .ov h3{font-weight:600;letter-spacing:0}
+html.th-x360 .tab,html.th-x360 .views button{border-radius:8px;letter-spacing:.04em}
+html.th-x360 #floor{left:0;right:0;bottom:0;height:40vh;
+  background:radial-gradient(60% 80% at 50% 100%,rgba(120,220,40,.22),transparent 70%)}
+.ring{position:absolute;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,transparent 58%,rgba(140,230,60,.18) 60%,rgba(140,230,60,.06) 64%,transparent 68%);animation:sway 12s ease-in-out infinite}
 .orb{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c6f58c 30%,#5aa81f 62%,#1f5a0a 100%);
-  box-shadow:0 0 0 3px rgba(255,255,255,.65),0 0 20px rgba(150,230,90,.7),inset 0 -6px 10px rgba(0,0,0,.3)}
+  box-shadow:0 0 0 3px rgba(225,230,225,.75),0 0 0 5px rgba(60,60,60,.8),0 0 22px rgba(150,230,90,.75),inset 0 -6px 10px rgba(0,0,0,.3)}
+
+/* ================= LIGHT THEMES (shared: Wii, Thanksgiving) ================= */
+html.th-light body{color:var(--text)}
+html.th-light body::after{display:none}
+html.th-light header h1,html.th-light .ph h2,html.th-light .nl-mast h2{filter:none}
+html.th-light header .tag{color:var(--accent)}
+html.th-light .ov,html.th-light section.project,html.th-light .nl{border:2px solid var(--edge2);box-shadow:0 2px 0 var(--shade),0 10px 24px rgba(0,0,0,.07);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.th-light .ov:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow),0 10px 24px rgba(0,0,0,.08)}
+html.th-light .ov.sel{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow),0 0 24px var(--glow)}
+html.th-light .ov.sel::after{background:var(--p1);border-color:var(--accent);box-shadow:none}
+html.th-light .thumb::after{background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 45%)}
+html.th-light .ov h3,html.th-light .nl-lead h3,html.th-light .nl-story h4,html.th-light .nl-newc b,html.th-light .nl-stat b,html.th-light .rel>summary .t,
+html.th-light .statusbox b,html.th-light .coming b,html.th-light .nl-meta b,html.th-light .fcard h4,html.th-light .roster h4{color:var(--ink);text-shadow:none}
+html.th-light .pill{color:var(--muted);text-shadow:none;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.12)}
+html.th-light .pill.ver{color:var(--ink)}
+html.th-light .pill.new,html.th-light .pill.recent,html.th-light .pill.quiet,html.th-light .pill.dormant{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+html.th-light .tab,html.th-light .views button{color:var(--muted);text-shadow:none;box-shadow:0 2px 0 var(--shade),0 4px 10px rgba(0,0,0,.06)}
+html.th-light .tab.on,html.th-light .views button.on{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+html.th-light .statusbox{background:var(--soft);border-color:var(--softedge)}
+html.th-light details.fixes{background:rgba(0,0,0,.025);border-color:var(--edge2)}
+html.th-light .perf{background:#eefaf2;border-color:#bfe8cd}html.th-light .perf h5{color:#1f9d55;text-shadow:none}
+html.th-light .heads{background:#fff7e8;border-color:#f3dcae}html.th-light .heads h5{color:#b8740a}
+html.th-light .rel{background:var(--p1);border-color:var(--edge2)}
+html.th-light .rel[open]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+html.th-light .nl-mast{background:linear-gradient(180deg,var(--soft),var(--p1))}
+html.th-light .nl-stat,html.th-light .nl-story,html.th-light .nl-newc{background:var(--p1);border-color:var(--edge2)}
+html.th-light .nl-stat b{text-shadow:none}
+html.th-light .themepick>button{background:var(--p1);color:var(--ink);border-color:var(--edge2);box-shadow:0 2px 0 var(--shade)}
+html.th-light .themepick .menu{border-color:var(--edge2)}
+html.th-light .themepick .menu button{color:var(--ink)}
+html.th-light .themepick .menu button small{color:var(--muted)}
+html.th-light .themepick .menu button:hover,html.th-light .themepick .menu button.on{background:var(--soft);border-color:var(--softedge)}
+
+/* ================= WII ================= */
+html.th-wii{--accent:#29b2e8;--violet:#29b2e8;--text:#3a3f46;--muted:#6b7581;--dim:#98a2ad;--line:rgba(0,0,0,.12);--ink:#2f343a;
+  --edge2:#d3d8dd;--shade:#cdd2d7;--hi:#29b2e8;--glow:rgba(41,178,232,.35);--link:#0f8cc0;--soft:#eef8fd;--softedge:#c9e9f7;
+  --p1:#ffffff;--p2:#f3f5f7;--sel1:#ffffff;--pl1:#ffffff;--pl2:#e7eaee;
+  --btn:linear-gradient(180deg,#9fe2ff,#29b2e8 55%,#1585bb);--menu:rgba(255,255,255,.98);
+  --tg:linear-gradient(180deg,#8d949c,#5a626b);--fh:"Nunito",sans-serif;--fs:"Nunito",sans-serif;
+  --bgimg:repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 2px,transparent 2px 7px),linear-gradient(180deg,#ffffff,#e8ebee)}
+html.th-wii body{font-family:"Nunito",sans-serif}
+html.th-wii header h1{font-weight:800;letter-spacing:.01em;text-transform:none;font-size:38px}
+html.th-wii .ph h2,html.th-wii .nl-mast h2{font-weight:800;text-transform:none;letter-spacing:0}
+html.th-wii .ov{border-radius:22px}
+html.th-wii .ov h3{font-weight:800}
+html.th-wii .tab,html.th-wii .views button{border-radius:999px;font-weight:800;letter-spacing:.04em}
+.wiibar{position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,#f4f6f8,#dfe3e7);
+  border-top:2px solid #cfd5da;border-radius:50% 50% 0 0/40px 40px 0 0;box-shadow:inset 0 2px 0 #fff}
+.wiibar i{position:absolute;bottom:18px;width:62px;height:62px;border-radius:50%;background:linear-gradient(180deg,#fff,#e9edf0);border:3px solid #c7cdd3;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.wiibar i:first-child{left:6%}.wiibar i:last-child{right:6%}
+.wiibar i::after{content:"";position:absolute;inset:16px;border-radius:50%;border:3px solid #29b2e8}
+.wiibtn{width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#fff,#e6eaee);border:3px solid #29b2e8;box-shadow:0 2px 0 #c9ced3,0 0 14px rgba(41,178,232,.4)}
 
 /* header icon swap */
 :where(html.th) header .cube{background:none;box-shadow:none;animation:bob 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;border-radius:0}

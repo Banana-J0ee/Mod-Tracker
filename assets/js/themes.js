@@ -4,10 +4,12 @@ const THEMES = [
   {id:"ps2",          name:"PS2 / GameCube",   note:"The original",                  font:null},
   {id:"xmas",         name:"Christmas",        note:"Snow, lights and snow caps",     font:"Mountains+of+Christmas:wght@700"},
   {id:"halloween",    name:"Halloween",        note:"Bats, cobwebs and a full moon",  font:"Creepster"},
-  {id:"thanksgiving", name:"Thanksgiving",     note:"Falling leaves, harvest colours",font:"Bree+Serif"},
+  {id:"thanksgiving", name:"Thanksgiving",     note:"Light and warm, falling leaves", font:"Bree+Serif", light:true},
   {id:"easter",       name:"Easter",           note:"Pastels, petals and eggs",       font:"Fredoka:wght@500;600;700"},
   {id:"july",         name:"Fourth of July",   note:"Fireworks and bunting",          font:"Bebas+Neue"},
-  {id:"dash",         name:"Wii / 360 / PS3",  note:"Glossy dashboard, XMB waves",    font:"Nunito:wght@600;700;800"}
+  {id:"wii",          name:"Wii",              note:"Bright white Wii Menu style",    font:"Nunito:wght@600;700;800", light:true},
+  {id:"x360",         name:"Xbox 360",         note:"Dark glass with a green glow",   font:"Open+Sans:wght@300;400;600"},
+  {id:"ps3",          name:"PS3",              note:"XMB waves on deep blue",         font:"Open+Sans:wght@300;400;600"}
 ];
 const KEY = "mt-theme";
 const rnd = (a,b) => a + Math.random()*(b-a);
@@ -44,7 +46,11 @@ function particles(id){
         sh.push(`${(Math.cos(a)*r*.55).toFixed(1)}px ${(Math.sin(a)*r*.55).toFixed(1)}px 0 0 ${c}`);}
       h+=`<span class="fw" style="left:${rnd(6,94)}%;top:${rnd(8,55)}vh;box-shadow:${sh.join(",")};animation-delay:${rnd(0,6).toFixed(1)}s;animation-duration:${rnd(2.8,4.2).toFixed(1)}s"></span>`;}
     for(let i=0;i<26;i++) h+=`<span class="star" style="left:${rnd(0,100)}%;top:${rnd(0,70)}vh;font-size:${rnd(6,12)}px;animation-delay:-${rnd(0,3)}s">✦</span>`;
-  } else if(id==="dash"){
+  } else if(id==="x360"){
+    for(let i=0;i<24;i++){const sz=rnd(2,6); h+=`<span class="p" style="left:${rnd(0,100)}%;width:${sz}px;height:${sz}px;border-radius:50%;background:radial-gradient(circle,#e6ffc8,#7ed321 60%,transparent);animation:ember ${rnd(12,24)}s linear -${rnd(0,24)}s infinite"></span>`;}
+  } else if(id==="wii"){
+    for(let i=0;i<12;i++){const sz=rnd(10,26); h+=`<span class="p" style="left:${rnd(0,100)}%;top:${rnd(5,85)}vh;width:${sz}px;height:${sz}px;border-radius:50%;border:2px solid rgba(41,178,232,.25);animation:drift ${rnd(10,18)}s ease-in-out -${rnd(0,18)}s infinite"></span>`;}
+  } else if(id==="ps3"){
     for(let i=0;i<26;i++){const sz=rnd(2,5); h+=`<span class="p" style="left:${rnd(0,100)}%;top:${rnd(0,100)}vh;width:${sz}px;height:${sz}px;border-radius:50%;background:#fff;opacity:${rnd(.25,.7)};box-shadow:0 0 6px #fff;animation:drift ${rnd(8,16)}s ease-in-out -${rnd(0,16)}s infinite"></span>`;}
   }
   fx.innerHTML=h;
@@ -53,7 +59,11 @@ function decor(id){
   let d=$("#decor"); if(!d){d=document.createElement("div"); d.id="decor"; document.body.prepend(d);}
   let h="";
   if(id==="xmas"){const C=["#ff4d4d","#ffd166","#4dd2ff","#7dff8a","#ff8af0"]; h='<div class="lights">';
-    for(let i=0;i<40;i++) h+=`<b style="left:${(i*2.5+1.2).toFixed(1)}%;background:${C[i%5]};box-shadow:0 0 10px 2px ${C[i%5]};animation-delay:-${(i%7)*.3}s"></b>`; h+='</div>';}
+    for(let i=0;i<40;i++) h+=`<b style="left:${(i*2.5+1.2).toFixed(1)}%;background:${C[i%5]};box-shadow:0 0 10px 2px ${C[i%5]};animation-delay:-${(i%7)*.3}s"></b>`; h+='</div>';
+    const orn=[[48,60],[80,95],[38,108],[95,140],[60,150],[118,150],[30,175],[72,190],[140,190],[100,205],[50,215],[160,215]];
+    h+='<div class="tree"><span class="star">★</span><span class="tier t1"></span><span class="tier t2"></span><span class="tier t3"></span><span class="trunk"></span>'+
+      orn.map((p,i)=>`<b style="left:${p[0]+4}px;top:${p[1]}px;background:${C[i%5]};color:${C[i%5]};animation-delay:-${(i%5)*.35}s"></b>`).join("")+
+      '<span class="gifts">🎁🎁</span></div>';}
   else if(id==="halloween"){const web=`<svg class="web WH" viewBox="0 0 220 220"><g fill="none" stroke="#d8d4ec" stroke-width="1.2">
       <path d="M0 0 L220 60 M0 0 L170 170 M0 0 L60 220 M0 0 L120 210 M0 0 L210 120"/>
       <path d="M38 10 Q45 35 34 44 Q52 40 60 56 Q63 30 76 20 Q55 22 38 10Z"/><path d="M76 20 Q90 55 68 88 Q100 78 118 104 Q120 60 150 40 Q110 45 76 20Z"/>
@@ -62,16 +72,18 @@ function decor(id){
   else if(id==="thanksgiving"){h='<div class="garland">'; for(let i=0;i<14;i++) h+=`<span style="animation-delay:-${(i%5)*.4}s">${i%2?"🍂":"🍁"}</span>`; h+='</div>';}
   else if(id==="easter"){const C=["#ffb3e6","#bff5df","#fff3a8","#d6c4ff","#ffd1b3","#9fd8ff"]; h='<div class="eggs">';
     for(let i=0;i<9;i++){const a=C[i%6],b=C[(i+2)%6]; h+=`<b style="background:repeating-linear-gradient(0deg,${a} 0 6px,${b} 6px 9px,${a} 9px 14px,#fff 14px 16px);animation-delay:-${i*.35}s"></b>`;} h+='</div>';}
+  else if(id==="wii"){h='<div class="wiibar"><i></i><i></i></div>';}
+  else if(id==="x360"){h='<div class="ring"></div>';}
   else if(id==="july"){const C=["#e63946","#ffffff","#2f5bd8"]; h='<div class="bunting">'; for(let i=0;i<60;i++) h+=`<b style="background:${C[i%3]};animation-delay:-${(i%6)*.3}s"></b>`; h+='</div>';}
   d.innerHTML=h;
 }
 const ICON={xmas:'<span class="gift">🎁</span>',halloween:'<span class="pumpkin">🎃</span>',thanksgiving:'<span class="turkey">🦃</span>',
-  easter:'<span class="chick">🐣</span>',july:'<span class="boom">🎆</span>',dash:'<span class="orb"></span>',ps2:''};
+  easter:'<span class="chick">🐣</span>',july:'<span class="boom">🎆</span>',x360:'<span class="orb"></span>',ps3:'<span class="xmb"></span>',wii:'<span class="wiibtn"></span>',ps2:''};
 
 function apply(id, save){
   const t=THEMES.find(x=>x.id===id)||THEMES[0]; const r=document.documentElement;
   [...r.classList].filter(c=>c==="th"||c.startsWith("th-")).forEach(c=>r.classList.remove(c));
-  if(t.id!=="ps2"){ r.classList.add("th","th-"+t.id); loadFont(t); }
+  if(t.id!=="ps2"){ r.classList.add("th","th-"+t.id); if(t.light) r.classList.add("th-light"); loadFont(t); }
   particles(t.id); decor(t.id);
   const cube=$("header .cube"); if(cube) cube.innerHTML=ICON[t.id];
   const b=$(".themepick>button"); if(b) b.innerHTML=`<span class="sw sw-${t.id}"></span><span class="lbl">${t.name}</span> ▾`;
@@ -93,5 +105,6 @@ if(header){
 }
 let saved="ps2"; try{ saved=localStorage.getItem(KEY)||"ps2"; }catch(e){}
 const q=new URLSearchParams(location.search).get("theme"); if(q) saved=q;
+if(saved==="dash") saved="ps3";
 apply(saved,false);
 })();
