@@ -75,43 +75,55 @@ document.querySelectorAll(".ov").forEach(el=>{
 let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(current){ document.getElementById("projects").appendChild(document.getElementById(current)); place(); } },120); });
 
 /* ================= NEWSLETTER ================= */
-const NEWS = (window.NEWS || []).slice().sort((a,b)=>b.no-a.no);
+/* Issues are weekly, monthly or yearly. Newest first; on the same day, the bigger roundup comes first. */
+const NL_RANK={yearly:3,monthly:2,weekly:1};
+const NL_TYPE={
+  weekly:{label:"Weekly",kick:"The weekly fan-port dispatch",sub:"Everything worth saving from the past week",stories:"Headlines",also:"Quick saves",watch:"Watch list for next week",newc:"New on the tracker"},
+  monthly:{label:"Monthly",kick:"Month in review",sub:"The biggest moves of the month, minus the patch-note noise",stories:"The big stories",also:"Also this month",watch:"Watch list for next month",newc:"Joined the tracker this month"},
+  yearly:{label:"Yearly",kick:"Year in review",sub:"The year's biggest moments in fan ports",stories:"Stories of the year",also:"Also this year",watch:"Watch list for next year",newc:"Joined the tracker this year"}
+};
+const NEWS = (window.NEWS || []).map(n=>({type:"weekly",...n})).sort((a,b)=> b.published.localeCompare(a.published) || NL_RANK[b.type]-NL_RANK[a.type] || (b.no||0)-(a.no||0));
+const nlSlug = n => n.type==="weekly" ? String(n.no) : n.id;
+const nlShort = n => n.type==="weekly" ? "#"+n.no : n.period;
 
 
 function nlPic(p){ return p.img ? `background-image:url('${p.img}')` : phColor(p.id); }
 function renderNews(id){
-  const n = NEWS.find(x=>x.id===id) || NEWS[0];
+  const n = NEWS.find(x=>x.id===id) || NEWS[0]; const T = NL_TYPE[n.type] || NL_TYPE.weekly;
   const P = Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
   const story = s => { const p=P[s.pid]; return `<article class="nl-story">
       <div class="pic" style="${nlPic(p)}">${p.img?"":p.name}</div>
       <div><div class="kicker">${s.kicker}</div><h4>${s.title}</h4>${s.body}
       <button class="go" data-open="${p.id}">Open ${p.name} in the tracker →</button></div></article>`; };
   document.getElementById("view-news").innerHTML = `<div class="nl">
-    <div class="nl-mast">
-      <div class="kick">The weekly fan-port dispatch</div>
+    <div class="nl-mast nl-${n.type}">
+      <div class="kick">${T.kick}</div>
       <h2>The Memory Card</h2>
-      <div class="sub">Everything worth saving from the past week</div>
-      <div class="nl-meta"><span>Issue <b>#${n.no}</b></span><span>Covering <b>${fmt(n.from).replace(/, \d{4}$/,"")} – ${fmt(n.to)}</b></span><span>Published <b>${fmt(n.published)}</b></span></div>
-      ${NEWS.length>1?`<div class="nl-issues">${NEWS.map(x=>`<button data-issue="${x.id}" class="${x.id===n.id?"on":""}">#${x.no}</button>`).join("")}</div>`:""}
+      <div class="sub">${T.sub}</div>
+      <div class="nl-meta"><span class="nl-type ${n.type}">${T.label}</span>${n.type==="weekly"?`<span>Issue <b>#${n.no}</b></span>`:`<span><b>${n.period}</b></span>`}<span>Covering <b>${fmt(n.from).replace(/, \d{4}$/,"")} – ${fmt(n.to)}</b></span><span>Published <b>${fmt(n.published)}</b></span></div>
+      ${NEWS.length>1?`<div class="nl-archive">${["yearly","monthly","weekly"].filter(t=>NEWS.some(x=>x.type===t)).map(t=>`<div class="nl-issues"><span class="nl-type ${t}">${NL_TYPE[t].label}</span>${
+        NEWS.filter(x=>x.type===t).map(x=>`<button data-issue="${x.id}" class="${x.id===n.id?"on":""}">${nlShort(x)}</button>`).join("")}</div>`).join("")}</div>`:""}
     </div>
     <div class="nl-body">
       <div class="nl-lead"><h3>${n.headline}</h3><div class="deck">${n.deck}</div>${n.lead.map(t=>`<p>${t}</p>`).join("")}</div>
       <div class="nl-stats">${n.stats.map(([b,s])=>`<div class="nl-stat"><b>${b}</b><span>${s}</span></div>`).join("")}</div>
-      <div class="nl-h">Headlines</div>
+      <div class="nl-h">${T.stories}</div>
       ${n.stories.map(story).join("")}
-      <div class="nl-h">New on the tracker</div>
-      <div class="nl-new">${n.newcomers.map(([id,t])=>{const p=P[id];return `<button class="nl-newc" data-open="${id}"><span class="t" style="${nlPic(p)}"></span><span><b>${p.name}</b><span>${t}</span></span></button>`;}).join("")}</div>
-      <div class="nl-h">Quick saves</div>
-      <ul class="nl-quick">${n.quick.map(q=>`<li>${q}</li>`).join("")}</ul>
-      <div class="nl-h">The quiet corner</div>
-      <p class="nl-quiet">${n.quiet}</p>
-      <div class="nl-h">Watch list for next week</div>
-      <ul class="nl-quick">${n.watch.map(q=>`<li>${q}</li>`).join("")}</ul>
+      ${n.awards&&n.awards.length?`<div class="nl-h">${n.type==="yearly"?"Awards of the year":"The monthly honours"}</div>
+      <div class="nl-awards">${n.awards.map(([title,id,t])=>{const p=P[id];return `<button class="nl-award" data-open="${id}"><span class="t" style="${nlPic(p)}"></span><span><i>${title}</i><b>${p.name}</b><span>${t}</span></span></button>`;}).join("")}</div>`:""}
+      ${n.newcomers&&n.newcomers.length?`<div class="nl-h">${T.newc}</div>
+      <div class="nl-new">${n.newcomers.map(([id,t])=>{const p=P[id];return `<button class="nl-newc" data-open="${id}"><span class="t" style="${nlPic(p)}"></span><span><b>${p.name}</b><span>${t}</span></span></button>`;}).join("")}</div>`:""}
+      ${n.quick&&n.quick.length?`<div class="nl-h">${T.also}</div>
+      <ul class="nl-quick">${n.quick.map(q=>`<li>${q}</li>`).join("")}</ul>`:""}
+      ${n.quiet?`<div class="nl-h">The quiet corner</div>
+      <p class="nl-quiet">${n.quiet}</p>`:""}
+      ${n.watch&&n.watch.length?`<div class="nl-h">${n.watchTitle||T.watch}</div>
+      <ul class="nl-quick">${n.watch.map(q=>`<li>${q}</li>`).join("")}</ul>`:""}
       <div class="nl-sign"><b>Save complete</b><br>${n.signoff}</div>
     </div></div>`;
   const v=document.getElementById("view-news");
   v.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{ showView("tracker"); select(b.dataset.open,true); }));
-  v.querySelectorAll("[data-issue]").forEach(b=>b.addEventListener("click",()=>{ renderNews(b.dataset.issue); try{history.replaceState(null,"","#news-"+b.dataset.issue.replace("issue-",""));}catch(e){} }));
+  v.querySelectorAll("[data-issue]").forEach(b=>b.addEventListener("click",()=>{ renderNews(b.dataset.issue); try{history.replaceState(null,"","#news-"+nlSlug(NEWS.find(x=>x.id===b.dataset.issue)));}catch(e){} }));
 }
 let view="tracker";
 function showView(v){
@@ -127,7 +139,7 @@ document.querySelectorAll(".views button").forEach(b=>b.addEventListener("click"
 renderNews(NEWS[0].id);
 
 function route(){ const h=location.hash.slice(1);
-  if(h.startsWith("news")){ const m=h.match(/^news-(\d+)/); showView("news"); if(m) renderNews("issue-"+m[1]); }
+  if(h.startsWith("news")){ const m=h.match(/^news-(.+)$/); showView("news"); if(m) renderNews(/^\d+$/.test(m[1])?"issue-"+m[1]:m[1]); }
   else { if(view!=="tracker") showView("tracker"); if(h!==current) select(h); } }
 window.addEventListener("hashchange",route);
 route();

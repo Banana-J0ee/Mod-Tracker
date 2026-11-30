@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED = "2026-11-28";
+const CHECKED="2026-11-30";
 
 const PROJECTS = [
 {
@@ -19,6 +19,7 @@ const PROJECTS = [
     ["No generative AI","The author marks the project as made without generative AI."]
   ],
   coming:"The author has confirmed <b>a brand-new speedway</b>, then <b>Ant Farm</b> (needs Sparx gameplay rebuilt, so it'll take longer), a new boss battle for the first homeworld, and Spyro 2-style level intros and outros. Later homeworlds would come as separate episodes.",
+  lastActivity:"2026-11-29",
   releases:[
     {v:"Update 5",date:"2026-11-28",when:"Nov 2026",title:"Winter Fairy Home",
      lead:"A new playable area, which also becomes the title screen background.",
@@ -61,6 +62,11 @@ const PROJECTS = [
   ],
   coming:"Known issue: a delay after downloading updates on Linux isn't fixed yet. Longer term: a full campaign check, Steam Deck sign-off, and story co-op graduating from beta.",
   releases:[
+    {v:"v0.8.0-mapmaker.1",date:"2026-11-30",title:"MapMaker Preview: bigger maps, shared online with music",
+     lead:"An opt-in preview build of an expanded MapMaker. The stable version is still v0.7.2, which comes bundled.",
+     highlights:["<b>Bigger maps:</b> raise MapMaker's original limits in the launcher settings, with an editor that fits wide screens.","<b>Custom maps online:</b> hosts can pick saved maps for Community, Private and LAN matches, and guests can accept or decline.","Hosts can share a map's custom music (up to 64 MB) for the session.","Export and import map files with their music, plus separate keyboard and mouse hints in the editor."],
+     heads:["Preview channel: everyone in a match needs the same preview build, and save or network compatibility may change. Back up maps made with raised limits."],
+     fixes:[]},
     {v:"v0.7.2",date:"2026-11-28",title:"Rejoin online without restarting",
      lead:"Online fixes, the Temporal Uplink's map is back, and richer default colours.",
      highlights:["Host or join another online lobby without restarting the game.","The Temporal Uplink's holographic map is back, and holding it in What Lies Below no longer washes out the lighting.","Richer console-style contrast and colour by default.","Launcher 1.8: a redesigned look, a guided first install and tour, one Linux installer for x64 and ARM64, and an Update now button on Home."],
@@ -294,6 +300,11 @@ const PROJECTS = [
   ],
   coming:"Filling in the missing pieces of Reach, Combat Evolved and Halo 2 (some Reach mission scripts are still missing, and Halo 2's campaign is early). Eventually an open-source release.",
   releases:[
+    {v:"v0.10.12",date:"2026-11-30",title:"Much faster first start, and every game's objects work on every map",
+     lead:"New installs reach the menu far faster, and objects from one Halo now behave and look like their own game on any other game's map.",
+     highlights:["<b>Faster first start:</b> a new install no longer spends minutes reading every map before the menu, and Reach and ODST maps load faster too.","<b>Cross-game objects:</b> a Halo CE or Halo 2 weapon, vehicle or character placed on another game's map keeps its own rules, look, effects and HUD. Reach's armor abilities and ODST's troopers work anywhere.","An experimental flashlight option for hosts.","Fixes to the Reclaimer Kit from creators' reports."],
+     heads:[],
+     fixes:["Many fixes found by the team's own playtesting of 0.10.11"]},
     {v:"v0.10.11",date:"2026-11-26",title:"Full controller support and party voice",
      lead:"Every menu works with a controller, and party voice chat is on by default.",
      highlights:["<b>The controller works on every page:</b> menus, settings, lobbies, server browser, Theater, Forge and the scoreboard, with an on-screen keyboard for name fields.","Button prompts show the controller you're holding, per split-screen player.","Party voice is on by default, with per-channel volume and a relay for members who can't connect directly.","Parties stay together: restarting the game offers your party back, and a crashed leader gets the lead back."],
@@ -563,8 +574,13 @@ const PROJECTS = [
     ["Saves","Autosave plus 100 manual slots, and import or export with PCSX2 memory cards."],
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
-  coming:"Next: Jetpack movement and bug fixes, then the Time Trial beta.",
+  coming:"Next: bug fixes from player reports, then the Time Trial beta.",
   releases:[
+    {v:"v0.11.0",date:"2026-11-28",title:"Subtitles and the jetpack's N. Hanced treatment",
+     lead:"NuWorld now has subtitles, and the jetpack levels get tighter, faster controls.",
+     highlights:["<b>Subtitles:</b> on under Settings > Audio > Subtitles, and optionally on the title screen too. Built by community member brigandier.","<b>Jetpack movement</b> (Fahrenheit Frenzy, Ice Station Bandicoot): quicker acceleration and braking, faster flight, a faster turnaround, and the rotor now breaks crates above Crash.","Every boss pad in the Warp Room shows its own boss, and warp pads in Warp Rooms 1 to 5 have new, sharper previews. You can add your own as PNGs.","Coco can double jump once you've earned it (can be turned off).","New glider options: speed (150% by default) and fire rate."],
+     heads:["New glider defaults: pushing the stick forward now climbs, and shots on the reticle are off."],
+     fixes:["Speeds stuck on N. Hanced after switching to Retail, until a restart","Tiny and Dingodile vanishing at the screen edge in the widescreen intro","Crash when replaying the all-gems ending"]},
     {v:"v0.10.1",date:"2026-11-23",title:"Spin collects fruit, Time Trial prep",
      lead:"Spinning now collects Wumpa Fruit, and groundwork for the upcoming Time Trial beta.",
      highlights:["Spin collects Wumpas, since slide spinning is becoming a main way to move (can be turned off).","Time Trial will have separate Retail and NuWorld times. NuWorld times remove Aku Aku masks and stop the clock being shot with the bazooka."],
@@ -649,7 +665,7 @@ const PROJECTS = [
   img:"assets/img/astrobot.jpg",
   game:"Astro Bot (PS5) · Windows, Linux",
   blurb:"A native PC port of Astro Bot. The game's original x86-64 code is relinked into a PC program with the PS5 system libraries rebuilt, and its graphics are translated to Vulkan, so it isn't an emulator. It adds DLSS and FSR upscaling and frame generation, 60+ FPS, ultrawide and full DualSense support. Setup converts your own decrypted dump in about two minutes.",
-  status:"<b>Very active:</b> releases almost daily (three today). Version 01.019.000 of the game is the one fully tested. Demanding: 60 FPS without frame generation wants a fast 8-core CPU and 32 GB of RAM, or 30 FPS on a 6-core with 16 GB.",
+  status:"<b>Very active:</b> releases almost daily. Version 01.019.000 of the game is the one fully tested. Demanding: 60 FPS without frame generation wants a fast 8-core CPU and 32 GB of RAM, or 30 FPS on a 6-core with 16 GB.",
   features:[
     ["Upscaling & frame gen","DLSS (with 2x frame generation on RTX 40, Multi Frame Gen on RTX 50) or AMD FSR 4/3.1 with its own frame generation, plus Reflex."],
     ["60+ FPS","Real-time game speed at any frame rate, with stable cloth and physics."],
@@ -660,6 +676,12 @@ const PROJECTS = [
   ],
   coming:"Fixes for specific setups keep landing daily, such as dual-GPU laptops and older game versions.",
   releases:[
+    {v:"1.2.33",date:"2026-11-29",title:"1.2.32 – 1.2.33: new launcher look and 20 community fixes",
+     lead:"A redesigned black and blue launcher, then a big batch of community fixes aimed at 4 to 6-core CPUs and AMD graphics.",
+     highlights:["<b>New launcher (1.2.32):</b> slim icon rail, full-window key art read from your own game files, and a big Play button. Settings and saves carry over.","<b>20 community fixes (1.2.33):</b> crash and memory-pressure fixes, less CPU spinning, smarter CPU use on 4 and 6-core chips, and faster async staging on AMD.","DualSense speaker volume setting, and DLSS now recognised on RTX workstation cards."],
+     perf:["Most speed-ups target 4 to 6-core CPUs and AMD GPUs. Frame rate on the developer's RTX 5060 test PC is unchanged."],
+     heads:[],
+     fixes:["Launcher \"unexpected error\" when the mouse left a disabled Play button","Controller capability crash on some Windows setups","Linux updater showing the wrong version"]},
     {v:"1.2.31",date:"2026-11-28",title:"1.2.25 – 1.2.31: faster, steadier, Intel Arc",
      lead:"Seven releases: a big speed-up, a physics safety net, Intel Arc support and a run of hotfixes.",
      highlights:["Physics never runs slower than 30 Hz, so frame dips no longer make bridges, scarecrows or triggers go missing.","Intel XeSS upscaling, and GPU stats in the F2 overlay.","VSync no longer swings between 60 and 40 FPS on high-refresh monitors.","Hold to tilt works with motion controls off."],
@@ -692,7 +714,7 @@ const PROJECTS = [
   repo:"imyourhuckleberryponcho/Pokemon-XD-PC-Port",
   game:"Pokémon XD: Gale of Darkness (GameCube, USA) · Windows (Linux, Mac test builds)",
   blurb:"A native PC port of Pokémon XD, built from a decompilation of the game's code, not an emulator. Original mode plays exactly like the GameCube release; Enhanced adds the port's extras. Those go a long way: Pokémon from later generations (made from your own Ultra Sun/Moon or Battle Revolution dumps), online battles and trades, a Pokédex and language packs. You need your own USA disc image.",
-  status:"<b>Public beta, moving fast:</b> playable from New Game into the story, with known crashes and stalls. Keep backups of saves you care about. Windows is the main build; Linux and Mac are test builds. Started Nov 12, and 0.7.3 is already in the code.",
+  status:"<b>Public beta, moving fast:</b> playable from New Game into the story, with known crashes and stalls. Keep backups of saves you care about. Windows is the main build; Linux and Mac are test builds, and an Android beta arrived with 0.8.0. Started Nov 12, and it's already past 0.8.10.",
   features:[
     ["Original or Enhanced","Original plays exactly like the GameCube game (same timing and random numbers). Every enhancement is optional."],
     ["Later-generation Pokémon","Gen 4 from your own Battle Revolution disc, and Gen 5-7 (314 Pokémon, Megas, Alolan forms) from your own Ultra Sun/Moon dump."],
@@ -701,8 +723,13 @@ const PROJECTS = [
     ["Pokémon XG","Plays the fan game XG from your own copy, with separate saves."],
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
-  coming:"0.7.3 is already in the code: a save editor, choosing your starter, Gen 4 faces and cries, and more abilities.",
+  coming:"Releases are landing several times a day, mostly battle fixes, Android polish and more online options.",
   releases:[
+    {v:"0.8.10",date:"2026-11-30",title:"0.8.2 – 0.8.10: home-network play, XG options and a pile of battle fixes",
+     lead:"Nine releases in three days. The headline is local play: two PCs on the same Wi-Fi can now battle and trade without the internet.",
+     highlights:["<b>Same-network play</b> for battles and trades, with automatic discovery (0.8.10).","Gen 5-7 online rooms, plus more level-up moves for Gen 4 to 7 Pokémon (0.8.4 – 0.8.6).","Pokémon XG: a level cap choice, critical captures and Mega Evolution fixes, so Megas stay Mega (0.8.4 – 0.8.7).","European discs are now supported (0.8.7).","Fitted shiny colours and real shiny models, Mega Rayquaza, and Battle Bingo fixed (0.8.2 – 0.8.8).","Android: a disc picker, finished touch buttons, and readable letters on phones that showed blocks."],
+     heads:["Remake the Ultra Sun / Ultra Moon packs in the launcher (Extra assets) to fix Metagross's missing eyes. The old packs still work meanwhile."],
+     fixes:["Several battle crashes, including Gen 4 healing moves and berries","Hoenn model picks showing the wrong Pokémon (Groudon appeared as Lairon)","Black or flickering floors on older Intel graphics","Updates failing on a hand-unpacked copy of the game"]},
     {v:"0.8.1",date:"2026-11-28",title:"0.7.3 – 0.8.1: save editor, Arceus Plates and an Android beta",
      lead:"Seven releases in five days. Highlights below; most are additions, plus online fixes.",
      highlights:["<b>Save editor</b> in the launcher, and <b>choose your starter</b> instead of Eevee (0.7.3).","Fairy type, and Gen 5-7 Pokémon at the Poké Spots, including Alolan forms (0.7.5).","More Shadow Pokémon as a percentage, up to 117 on the USA disc (0.7.6).","Feebas evolves with a Prism Scale, and Gen 5-7 ability descriptions (0.7.7).","<b>0.8.0:</b> an HD texture maker, a paged prize desk with Mega Stones and the 17 Arceus Plates, dozens more forms (Giratina Origin, Kyurem Black/White, Vivillon patterns...), randomizer v9, a stream overlay, save states, and an Android beta."],
@@ -738,7 +765,13 @@ const PROJECTS = [
     ["Verified installs","Every one of the game's 2,799 files is checked against a verified dump during install."]
   ],
   coming:"Broader testing toward a stable release.",
+  lastActivity:"2026-11-28",
   releases:[
+    {v:"0.2.0-beta.6",date:"2026-11-28",title:"The official v1.01 update, one-step install and a Character Store",
+     lead:"The game's one official update now plays on Cubic.Heroes, and installing is a single step.",
+     highlights:["<b>v1.01 support (optional):</b> 51 more characters, including Sackboy, a better New Game+, easier Dash Circuit times and the missing gallery art. The launcher fetches Sony's official package and checks it. You can switch between v1.00 and v1.01 at any time.","<b>One install, one run:</b> pick the version up front and everything happens in one go. Going straight to v1.01 takes about 45% less time.","A simpler two-step install page, and you can choose or drop your disc folder in the launcher.","<b>Characters page and Character Store:</b> keep your custom heroes from saves and files, and browse and download community characters."],
+     heads:["Still a beta: expect bugs and keep saves backed up."],
+     fixes:[]},
     {v:"0.2.0-beta.5",date:"2026-11-24",title:"More disc formats, verified installs",
      lead:"More ways to give your disc, every file checked, and a tidier launcher.",
      highlights:["ISOs rebuilt from the disc's folder now install, alongside decrypted ISOs, encrypted ISOs with their key, and the disc folder.","Every game file is checked against a verified dump as it's extracted.","The launcher is reorganised into five pages, with Settings in tabs.","Add to Steam now adds library artwork too."],
@@ -767,7 +800,8 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"Test builds go out between releases to check fixes from player reports.",
+  coming:"In the code for the next release: a Direct3D 11 renderer option on Windows, 5.1 surround sound, a tabbed in-game menu, Link's GameCube music, and the guests in Team Battle and Records.",
+  lastActivity:"2026-11-30",
   releases:[
     {v:"0.8.0-beta.1",date:"2026-11-27",title:"0.7.0 – 0.8.0: guests in Survival, and proper widescreen menus",
      lead:"Link and Heihachi finally show up in Survival, Time Attack and Extra Arcade, and widescreen menus stop stretching.",
@@ -822,7 +856,7 @@ const PROJECTS = [
   id:"wipeout-pc",
   name:"WipEout Omega Collection PC",
   repo:"AbdelmoumenDeghbouche/wipeout_pc",
-  lastActivity:"2026-11-14",
+  lastActivity:"2026-11-28",
   game:"WipEout Omega Collection (PS4) · Windows (Linux from source)",
   blurb:"A native PC port of WipEout Omega Collection, which bundles WipEout HD, HD Fury and 2048. The game's code runs directly on your CPU with the PS4 libraries replaced, and graphics translate to Vulkan through shadPS4's video core. You need your own dump of the US or EU version.",
   status:"<b>Playable:</b> menus and races in HD and 2048 run above 60 FPS. Contributions are welcome, and the plan is a new release every Sunday. Last release Nov 14.",
@@ -1065,7 +1099,8 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"Continued bug fixing and more 3D battle locations.",
+  coming:"In the code for the next release: a fast-forward button, the game's Options menu opening the port's settings, a rebuilt Hall of Fame, and Android and touch fixes.",
+  lastActivity:"2026-11-30",
   releases:[
     {v:"0.2.7",date:"2026-11-26",title:"Mod manager and RetroAchievements",
      lead:"Hotfixes, an in-game mod manager, RecompLauncher support and RetroAchievements.",

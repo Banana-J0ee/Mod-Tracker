@@ -1,6 +1,6 @@
 # Mod Tracker
 
-A personal tracker for fan PC ports and mods, with plain-language update notes and a weekly newsletter, *The Memory Card*.
+A personal tracker for fan PC ports and mods, with plain-language update notes and a newsletter, *The Memory Card* (weekly issues plus monthly and yearly roundups).
 
 **Live page:** https://banana-j0ee.github.io/Mod-Tracker/
 
@@ -14,10 +14,10 @@ assets/js/app.js       renders the tracker and the newsletter
 assets/js/themes.js    theme picker, snow, leaves, bats, fireworks and other effects
 assets/img/            card images
 data/projects.js       every tracked project and its update notes
-newsletters/           one file per weekly issue (issue-01.js, issue-02.js, ...)
+newsletters/           one file per issue: weekly (issue-01.js, ...), monthly (monthly-2026-11.js, ...), yearly (yearly-2026.js)
 ```
 
-A new newsletter issue is a new file in `newsletters/`, plus one `<script>` line in `index.html`. Past issues are never removed.
+A new newsletter issue is a new file in `newsletters/`, plus one `<script>` line in `index.html`. Past issues are never removed. Each issue has a `type` (`weekly`, the default, `monthly` or `yearly`); monthly and yearly issues set a `period` label and can add an `awards` list. Links: `#news-2` for weekly issue 2, `#news-monthly-2026-11` for a roundup.
 
 No game files are hosted here; every project linked needs your own copy of its game.
 
