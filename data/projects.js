@@ -1208,6 +1208,122 @@ const PROJECTS = [
   ]
 },
 {
+  id:"better-than-adventure",
+  name:"Better than Adventure!",
+  link:"https://www.betterthanadventure.net/downloads/",
+  source:"Website",
+  game:"Minecraft Beta 1.7.3 · Java mod, played through Prism Launcher or MultiMC (Windows, macOS, Linux)",
+  blurb:"An unofficial fork of Minecraft Beta 1.7.3, the 2011 version many people remember fondly. It keeps that classic feel while adding new features, quality-of-life improvements and optimisations: seasons, labyrinth dungeons, a steel tool tier, a reworked armour system, lots of new building blocks and, since 8.0, a completely overhauled Nether. It's installed through a small updater that sets up a Prism Launcher or MultiMC instance and keeps your saves when you upgrade.",
+  status:"<b>Mature and active,</b> five years in. Big updates land every year or so, with smaller patches in between. The latest stable version is 8.0.1 (July 26). Since 8.0 it needs Java 17. Pre-releases go to the team's Discord first. This card follows the official blog and downloads page; the GitHub archive of old versions stops at 7.3_04.",
+  features:[
+    ["Seasons","Spring, summer, autumn and winter, each changing the world."],
+    ["The new Nether","Six new biomes, nearly a hundred new blocks, a dozen new items and a new mob (8.0)."],
+    ["Labyrinths","Sprawling, dangerous dungeons with rare loot."],
+    ["Steel","An end-game tool tier that's tougher than diamond but slower."],
+    ["Armour overhaul","Different armour sets give different benefits, so you can mix and match."],
+    ["Building blocks","Painted planks, new stone types, bricks and many more decorative blocks."],
+    ["Easy updates","The official updater installs BTA and upgrades it later, keeping saves, settings and stats."]
+  ],
+  coming:"The team says more Nether content is planned, such as new mobs and structures. Pre-releases appear on Discord first.",
+  releases:[
+    {v:"8.0.1",date:"2026-07-26",title:"Fixes, GPU performance and a tidier Guidebook",
+     lead:"A big round of fixes and optimisations for 8.0, including changes aimed at the GPU performance problems some players saw.",
+     highlights:["The Guidebook's recipes were consolidated from 683 to 299, so it's much easier to scroll.","Chat improvements: long messages wrap properly, formatting carries across lines, and an optional full-width backdrop.","New recipes to craft sand, brimsand and soul sand, and marble and slate pressure plates and buttons.","Trommel loot tweaks, and brimsand now yields rubyglass."],
+     heads:["Requires Java 17 (since 8.0)."],
+     fixes:["Durability dropping when striking an invulnerable mob","Mobs retaliating against players in creative mode","The golden apple recipe going missing"]},
+    {v:"8.0",date:"2026-07-20",title:"The Nether overhaul",
+     lead:"After a year and a half of work, on the project's fifth anniversary: a completely reworked Nether.",
+     highlights:["Six new Nether biomes, nearly a hundred new blocks and over a dozen new items.","One new mob.","Updater v3.0 sets up and upgrades your instance in Prism Launcher or MultiMC."],
+     heads:["Java 17 is now required, up from Java 8."],
+     fixes:[]}
+  ]
+},
+{
+  id:"saphi",
+  name:"Saphi (CTR custom tracks)",
+  repo:"Project-Saphi/Saphi",
+  link:"https://www.projectsaphi.com/",
+  source:"projectsaphi.com",
+  game:"Crash Team Racing (PS1, NTSC-U) · Windows, Linux",
+  blurb:"A client for Crash Team Racing that turns it into a home for custom tracks and time trials. You play the original PS1 game (from your own copy and BIOS) through Saphi's client, which adds online leaderboards, ghost racing, personal bests, community-made tracks and extras like paint jobs, replays, a free camera, widescreen and higher frame rates. Modes include Time Trial, Relic Race, Crystal Challenge and Ring Rally.",
+  status:"<b>Active, in beta.</b> The client itself updates every few months (the latest, beta 0.0.9.2, was June 1), while new and updated community tracks arrive almost every week. You need a free Saphi account, an unmodified NTSC-U copy of CTR and the SCPH-1001 BIOS. The client is beta software and the source code isn't public. This card follows its GitHub releases and the site's track activity page.",
+  features:[
+    ["Custom tracks","Over 90 tracks: Saphi's own plus community-made ones, with ratings and version history."],
+    ["Leaderboards","Site records and rankings for Time Trial, Relic Race, Crystal Challenge and Ring Rally."],
+    ["Ghosts and replays","Race against ghosts, save replays locally, and watch them with an input display and free camera."],
+    ["Cosmetics","Paint jobs, skins, wheels and fire colours."],
+    ["Graphics options","Higher frame rates, widescreen and a performance HUD."],
+    ["Auto-updater","The client updates itself, and there's an offline mode and a guest login."]
+  ],
+  coming:"New community tracks keep arriving: Arcade (Nov 27) is the newest, and Skater's Retreat and Cubic Circuit were updated this week.",
+  releases:[
+    {v:"Track updates",date:"2026-11-29",title:"New track Arcade, and two tracks updated",
+     lead:"No new client this month, but the track list keeps moving (from the site's track activity page).",
+     highlights:["<b>New:</b> Arcade by PanchoPew (Nov 27) and Gossamer's Castle by Anfrost (Nov 2).","<b>Updated:</b> Skater's Retreat by Boxic to v1.1.1 (Nov 29), now with Relic Race, CTR Challenge, Arcade and Ring Rally, and Cubic Circuit by MisterM to v1.1.2 (Nov 26)."],
+     heads:[],fixes:[]},
+    {v:"Beta 0.0.9.2",date:"2026-06-01",title:"Lap time fix",
+     lead:"A small fix: fast lap times now count on every lap, not just laps 1 to 3.",
+     highlights:[],heads:[],fixes:["Fast lap times only counting for laps 1, 2 or 3"]},
+    {v:"Beta 0.0.9.1",date:"2026-05-11",title:"Polish",
+     lead:"Small fixes and performance improvements after the 0.0.9 update.",
+     highlights:["The final lap music now plays on two-lap tracks too."],heads:[],
+     fixes:["Switching accounts not resetting user data","Quitting and then watching a replay selecting a hidden menu entry"]},
+    {v:"Beta 0.0.9",date:"2026-05-07",title:"Paint jobs, guest play and local replays",
+     lead:"A big feature update.",
+     highlights:["Paint jobs and fire colours.","Play as a guest without an account.","Local replays, and racing ghosts that aren't your personal best.","A custom soundtrack per track, UI customisation and a default camera setting."],heads:[],fixes:[]}
+  ]
+},
+{
+  id:"crash-back-in-time",
+  name:"Crash Bandicoot: Back in Time",
+  link:"https://gembit.itch.io/crash-back-in-time",
+  source:"itch.io",
+  img:"assets/img/crash-back-in-time.jpg",
+  game:"Fan game inspired by the PS1 Crash games · Windows, Android · by Gembit & hucota7",
+  blurb:"A free fan-made Crash Bandicoot platformer built in Unity as a love letter to the PS1 originals. It has 10 traditional levels, 10 Flashback Tape levels and 5 Trials of Uka Uka, plus the Crash Creator: a Mario Maker-style level editor, with community levels shared on The Warp Room Discord.",
+  status:"<b>Quiet on itch.io.</b> The latest public build is v0.95 (April 2024). The developers say they plan to keep going until v1.0, and they post progress on The Warp Room Discord. Rated 4.8/5 from over 100 ratings on itch.io.",
+  features:[
+    ["25 levels","10 traditional levels, 10 Flashback Tape levels and 5 Trials of Uka Uka."],
+    ["Crash Creator","A full level editor with bosses, chase levels, crates, weather, triggers, custom lighting and themed tilesets."],
+    ["Community levels","Players share their creations on The Warp Room Discord."],
+    ["Android version","Plays on phones with touch controls, as well as on Windows."]
+  ],
+  coming:"Version 1.0, which the developers say will complete the game. No date announced.",
+  releases:[
+    {v:"0.95",date:"2024-04-23",title:"Quantity and Quality",
+     lead:"A big Crash Creator update with bosses, new crates, new environments and better editing tools.",
+     highlights:["Tiny Tiger, Koala Kong and Ripper Roo as bosses, plus new enemies.","Dark Mode and Underwater weather settings, and Slot, Flame, Detonator and Timed Activator crates.","Creator tools: multi-select editing, search, a favourites bar, and music, weather and enemy trigger blocks.","New environments: Roman, medieval, future city, crystal cave and more."],
+     heads:[],fixes:[]}
+  ]
+},
+{
+  id:"2009scape",
+  name:"2009scape (Singleplayer)",
+  link:"https://2009scape.org/site/game_guide/singleplayer.html",
+  source:"2009scape.org",
+  game:"RuneScape (2009 era) · Windows, macOS, Linux (Android client too) · open source",
+  blurb:"A free, open-source remake of RuneScape as it was in 2009, with its own live multiplayer server. This card tracks the singleplayer version: the same game run on your own PC through the Saradomin Launcher, with no account needed. Singleplayer adds bots that populate the world (including Pest Control teammates), optional cheats and admin commands, and editable config files for spawns, items and shops.",
+  status:"<b>Very active:</b> the server code (which singleplayer runs) gets several fixes and additions a week, and the team posts bigger summaries on the site every few months. There are no version numbers: singleplayer is downloaded and refreshed from the launcher's Singleplayer tab. Back up your save yourself. Not affiliated with Jagex.",
+  features:[
+    ["Play offline","The whole 2009 world on your own PC, with any username and password."],
+    ["Bots","Fake players fill the world and join you in Pest Control. They can be turned off."],
+    ["Cheats","Turn on cheats and type ::commands for the admin commands."],
+    ["Customisable","Edit NPC spawns, item stats and shops in the singleplayer config folder (unsupported)."],
+    ["Your save is yours","If the live server ever shuts down, the team promises to release everyone's saves and a fresh singleplayer build."]
+  ],
+  coming:"November alone added the Garden of Tranquility and Elemental Workshop II quests, Mort'ton's shade catacombs, underwater areas and a new scaling XP rate option.",
+  releases:[
+    {v:"master",date:"2026-11-30",title:"November: two new quests and Mort'ton's shades",
+     lead:"A busy month in the server code, which singleplayer is built from (the project doesn't publish version numbers).",
+     highlights:["New quests: Garden of Tranquility and Elemental Workshop II.","Mort'ton's shade catacombs with shade burning, and populated underwater areas.","A new 'scaling' XP rate option.","Brimhaven Dungeon NPCs now walk around, the fletching skillcape has its effect, and two new Treasure Trails map clues."],
+     heads:[],
+     fixes:["God Wars minions losing aggression","Graves appearing after dying in instanced areas","The Witch's House fountain being unreachable","Various farming, woodcutting and door bugs"]},
+    {v:"News post",date:"2026-07-26",title:"More changes in Gielinor",
+     lead:"The site's latest summary post: a rewritten cooking skill, world map and boss kill counter, plus many quest and area fixes.",
+     highlights:["Cooking skill and hide tanning interface rewritten.","New gold ore on Karamja, and Zombie and Lesser Demon Champions can be killed.","Bots got outfits."],heads:[],fixes:[]}
+  ]
+},
+{
   id:"ctr-nf-pc",
   img:"assets/img/ctr.jpg",
   name:"CTR Nitro-Fueled PC",
