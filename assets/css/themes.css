@@ -146,18 +146,18 @@ html.th-halloween #floor{left:-10%;right:-10%;bottom:-2vh;height:26vh;
 .pumpkin{font-size:34px;filter:drop-shadow(0 0 14px rgba(255,140,20,.8))}
 
 /* ================= THANKSGIVING (light) ================= */
-html.th-thanksgiving{--accent:#c4621d;--violet:#a8431a;--text:#4b2f1a;--muted:#7d5c41;--dim:#a6886b;--line:rgba(120,70,20,.2);--ink:#3d2412;
-  --edge2:#e6cfae;--shade:#d9bd96;--hi:#c4621d;--glow:rgba(214,120,40,.3);--link:#a8431a;--soft:#fbeedb;--softedge:#efd4ad;
-  --p1:#fffaf2;--p2:#f8ecda;--sel1:#fff4e2;--pl1:#fff6ea;--pl2:#f1dcc0;
-  --btn:linear-gradient(180deg,#f2a25a,#d06a22 55%,#9a4512);--menu:rgba(255,250,242,.98);
-  --tg:linear-gradient(180deg,#b5541b,#7a3410);--fh:"Bree Serif",serif;--fs:"Bree Serif",serif;
-  --bgimg:radial-gradient(900px 600px at 10% -10%,rgba(240,160,80,.28),transparent 60%),radial-gradient(800px 600px at 100% 0%,rgba(210,110,60,.18),transparent 60%),
-    linear-gradient(180deg,#fbf1e2 0%,#f4e1c6 60%,#eed5b2 100%)}
+html.th-thanksgiving{--accent:#b4541a;--violet:#9a3a14;--text:#43280f;--muted:#6f4e33;--dim:#957559;--line:rgba(110,60,15,.25);--ink:#36200c;
+  --edge2:#d2ac7c;--shade:#bf9462;--hi:#b4541a;--glow:rgba(190,100,30,.32);--link:#9a3a14;--soft:#f3dcb9;--softedge:#dfbb88;
+  --p1:#f8ead3;--p2:#efd8b6;--sel1:#fbefdc;--pl1:#f6e3c6;--pl2:#e3c39a;
+  --btn:linear-gradient(180deg,#e9964a,#c25d1b 55%,#8a3c0e);--menu:rgba(246,230,206,.98);
+  --tg:linear-gradient(180deg,#a9491a,#6e2e0c);--fh:"Bree Serif",serif;--fs:"Bree Serif",serif;
+  --bgimg:radial-gradient(900px 600px at 10% -10%,rgba(220,130,50,.35),transparent 60%),radial-gradient(800px 600px at 100% 0%,rgba(180,80,40,.25),transparent 60%),
+    linear-gradient(180deg,#dcb486 0%,#cd9e6c 55%,#bd8b58 100%)}
 html.th-thanksgiving header h1{text-transform:none;letter-spacing:.02em;font-size:38px}
 html.th-thanksgiving .ph h2,html.th-thanksgiving .nl-mast h2{text-transform:none;letter-spacing:.01em}
 html.th-thanksgiving .ov{border-radius:18px}
-html.th-thanksgiving #floor{left:0;right:0;bottom:0;height:20vh;opacity:.35;
-  background:radial-gradient(70% 100% at 25% 100%,#c9894a 60%,transparent 61%),radial-gradient(60% 90% at 80% 100%,#b9733a 60%,transparent 61%)}
+html.th-thanksgiving #floor{left:0;right:0;bottom:0;height:20vh;opacity:.45;
+  background:radial-gradient(70% 100% at 25% 100%,#8f5427 60%,transparent 61%),radial-gradient(60% 90% at 80% 100%,#7d4520 60%,transparent 61%)}
 .garland{position:absolute;left:0;right:0;top:-4px;display:flex;justify-content:space-around;font-size:22px;opacity:.9}
 .garland span{animation:sway 3s ease-in-out infinite;transform-origin:top center;display:inline-block}
 .turkey{font-size:34px;filter:drop-shadow(0 0 12px rgba(255,170,80,.6))}
