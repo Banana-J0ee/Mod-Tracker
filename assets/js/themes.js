@@ -8,7 +8,7 @@ const THEMES = [
   {id:"easter",       name:"Easter",           note:"Pastels, petals and eggs",       font:"Fredoka:wght@500;600;700"},
   {id:"july",         name:"Fourth of July",   note:"Fireworks and bunting",          font:"Bebas+Neue"},
   {id:"wii",          name:"Wii",              note:"Bright white Wii Menu style",    font:"Nunito:wght@600;700;800", light:true},
-  {id:"x360",         name:"Xbox 360",         note:"Dark glass with a green glow",   font:"Open+Sans:wght@300;400;600"},
+  {id:"xbox",         name:"Xbox",             note:"Dark with the classic green glow",   font:"Open+Sans:wght@300;400;600"},
   {id:"ps3",          name:"PS3",              note:"XMB waves on deep blue",         font:"Open+Sans:wght@300;400;600"}
 ];
 const KEY = "mt-theme";
@@ -46,10 +46,11 @@ function particles(id){
         sh.push(`${(Math.cos(a)*r*.55).toFixed(1)}px ${(Math.sin(a)*r*.55).toFixed(1)}px 0 0 ${c}`);}
       h+=`<span class="fw" style="left:${rnd(6,94)}%;top:${rnd(8,55)}vh;box-shadow:${sh.join(",")};animation-delay:${rnd(0,6).toFixed(1)}s;animation-duration:${rnd(2.8,4.2).toFixed(1)}s"></span>`;}
     for(let i=0;i<26;i++) h+=`<span class="star" style="left:${rnd(0,100)}%;top:${rnd(0,70)}vh;font-size:${rnd(6,12)}px;animation-delay:-${rnd(0,3)}s">✦</span>`;
-  } else if(id==="x360"){
+  } else if(id==="xbox"){
     for(let i=0;i<24;i++){const sz=rnd(2,6); h+=`<span class="p" style="left:${rnd(0,100)}%;width:${sz}px;height:${sz}px;border-radius:50%;background:radial-gradient(circle,#e6ffc8,#7ed321 60%,transparent);animation:ember ${rnd(12,24)}s linear -${rnd(0,24)}s infinite"></span>`;}
   } else if(id==="wii"){
-    for(let i=0;i<12;i++){const sz=rnd(10,26); h+=`<span class="p" style="left:${rnd(0,100)}%;top:${rnd(5,85)}vh;width:${sz}px;height:${sz}px;border-radius:50%;border:2px solid rgba(41,178,232,.25);animation:drift ${rnd(10,18)}s ease-in-out -${rnd(0,18)}s infinite"></span>`;}
+    for(let i=0;i<38;i++){const sz=Math.random()<.2?rnd(34,60):rnd(8,28); const k=Math.random()<.45?"f":"o";
+      h+=`<span class="p wbub ${k}" style="left:${rnd(0,100)}%;top:${rnd(2,92)}vh;width:${sz}px;height:${sz}px;opacity:${rnd(.45,.95)};animation:drift ${rnd(9,20)}s ease-in-out -${rnd(0,20)}s infinite"></span>`;}
   } else if(id==="ps3"){
     for(let i=0;i<26;i++){const sz=rnd(2,5); h+=`<span class="p" style="left:${rnd(0,100)}%;top:${rnd(0,100)}vh;width:${sz}px;height:${sz}px;border-radius:50%;background:#fff;opacity:${rnd(.25,.7)};box-shadow:0 0 6px #fff;animation:drift ${rnd(8,16)}s ease-in-out -${rnd(0,16)}s infinite"></span>`;}
   }
@@ -73,12 +74,42 @@ function decor(id){
   else if(id==="easter"){const C=["#ffb3e6","#bff5df","#fff3a8","#d6c4ff","#ffd1b3","#9fd8ff"]; h='<div class="eggs">';
     for(let i=0;i<9;i++){const a=C[i%6],b=C[(i+2)%6]; h+=`<b style="background:repeating-linear-gradient(0deg,${a} 0 6px,${b} 6px 9px,${a} 9px 14px,#fff 14px 16px);animation-delay:-${i*.35}s"></b>`;} h+='</div>';}
   else if(id==="wii"){h='<div class="wiibar"><i></i><i></i></div>';}
-  else if(id==="x360"){h='<div class="ring"></div>';}
+  else if(id==="ps3"){h='<svg class="xmbwave" viewBox="0 0 1600 600" preserveAspectRatio="none"><defs><filter id="xg" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>'+
+    '<linearGradient id="xf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
+    '<path class="fill" fill="url(#xf)"/><path class="fill" fill="url(#xf)" opacity=".7"/><g filter="url(#xg)"></g><g></g></svg>';}
+  else if(id==="xbox"){h='<div class="ring"></div>';}
   else if(id==="july"){const C=["#e63946","#ffffff","#2f5bd8"]; h='<div class="bunting">'; for(let i=0;i<60;i++) h+=`<b style="background:${C[i%3]};animation-delay:-${(i%6)*.3}s"></b>`; h+='</div>';}
   d.innerHTML=h;
+  if(id==="ps3") startWave(); else stopWave();
+}
+/* PS3: animated XMB ribbon */
+let waveRAF=null;
+function stopWave(){ if(waveRAF) cancelAnimationFrame(waveRAF); waveRAF=null; }
+function startWave(){
+  stopWave(); const svg=document.querySelector(".xmbwave"); if(!svg) return;
+  const N=14, still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const glow=svg.querySelectorAll("g")[0], crisp=svg.querySelectorAll("g")[1], fills=svg.querySelectorAll("path.fill");
+  let gl="",cr=""; for(let k=0;k<N;k++){ const o=(.18+.5*Math.sin(k/N*Math.PI)).toFixed(2);
+    gl+=`<path class="line" stroke-width="5" stroke-opacity="${(o*.35).toFixed(2)}"/>`; cr+=`<path class="line" stroke-width="${k%4?1:1.6}" stroke-opacity="${o}"/>`; }
+  glow.innerHTML=gl; crisp.innerHTML=cr; const G=glow.children, C=crisp.children;
+  const W=1600, step=16, t0=performance.now();
+  function line(t,k){ let d=""; const u=k/(N-1)-.5;
+    for(let x=0;x<=W;x+=step){ const p=x/W*Math.PI*2;
+      const twist=Math.sin(p*1.1 - t*.35);                        // where the ribbon pinches and spreads
+      const y=300 + 95*Math.sin(p*1.3 + t*.45) + 45*Math.sin(p*2.7 - t*.6 + 1.3)
+              + u*(150*twist + 30*Math.sin(p*3.4 + t*.8));
+      d+=(x?"L":"M")+x+" "+y.toFixed(1); }
+    return d; }
+  function fill(t,a,ph){ let d="M0 600"; for(let x=0;x<=W;x+=step){ const p=x/W*Math.PI*2;
+      d+=`L${x} ${(330+a*Math.sin(p*1.2+t*.3+ph)+40*Math.sin(p*2.3-t*.5+ph)).toFixed(1)}`; } return d+"L1600 600Z"; }
+  function frame(now){ const t=(now-t0)/1000;
+    for(let k=0;k<N;k++){ const d=line(t,k); G[k].setAttribute("d",d); C[k].setAttribute("d",d); }
+    fills[0].setAttribute("d",fill(t,80,0)); fills[1].setAttribute("d",fill(t,110,2.1));
+    if(!still) waveRAF=requestAnimationFrame(frame); }
+  frame(t0);
 }
 const ICON={xmas:'<span class="gift">🎁</span>',halloween:'<span class="pumpkin">🎃</span>',thanksgiving:'<span class="turkey">🦃</span>',
-  easter:'<span class="chick">🐣</span>',july:'<span class="boom">🎆</span>',x360:'<span class="orb"></span>',ps3:'<span class="xmb"></span>',wii:'<span class="wiibtn"></span>',ps2:''};
+  easter:'<span class="chick">🐣</span>',july:'<span class="boom">🎆</span>',xbox:'<span class="orb"></span>',ps3:'<span class="xmb"></span>',wii:'<span class="wiibtn"></span>',ps2:''};
 
 function apply(id, save){
   const t=THEMES.find(x=>x.id===id)||THEMES[0]; const r=document.documentElement;
@@ -105,6 +136,6 @@ if(header){
 }
 let saved="ps2"; try{ saved=localStorage.getItem(KEY)||"ps2"; }catch(e){}
 const q=new URLSearchParams(location.search).get("theme"); if(q) saved=q;
-if(saved==="dash") saved="ps3";
+if(saved==="dash") saved="ps3"; if(saved==="x360") saved="xbox";
 apply(saved,false);
 })();
