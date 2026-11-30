@@ -152,10 +152,10 @@ function startWater(id){
   function frame(now){ const t=now/1000, dt=Math.min(.05,(now-last)/1000); last=now; ctx.clearRect(0,0,W,H);
     const base=H*.24;
     /* back swell */
-    ctx.beginPath(); ctx.moveTo(0,H); for(let x=0;x<=W;x+=8) ctx.lineTo(x,surf(x+300,t*.8+2,base-10,1.1)); ctx.lineTo(W,H); ctx.closePath(); ctx.fillStyle=P.back; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0,H); for(let x=0;x<W+8;x+=8) ctx.lineTo(Math.min(x,W),surf(Math.min(x,W)+300,t*.8+2,base-10,1.1)); ctx.lineTo(W,H); ctx.closePath(); ctx.fillStyle=P.back; ctx.fill();
     /* main body */
     const g=ctx.createLinearGradient(0,base-20,0,H); g.addColorStop(0,P.top); g.addColorStop(.35,P.mid); g.addColorStop(1,P.deep);
-    ctx.beginPath(); ctx.moveTo(0,H); const top=[]; for(let x=0;x<=W;x+=6){ const y=surf(x,t,base,1); top.push([x,y]); ctx.lineTo(x,y); } ctx.lineTo(W,H); ctx.closePath(); ctx.fillStyle=g; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0,H); const top=[]; for(let x0=0;x0<W+6;x0+=6){ const x=Math.min(x0,W), y=surf(x,t,base,1); top.push([x,y]); ctx.lineTo(x,y); } ctx.lineTo(W,H); ctx.closePath(); ctx.fillStyle=g; ctx.fill();
     /* caustic light: two families of wavy lines that cross and shimmer */
     ctx.save(); ctx.clip(); ctx.globalCompositeOperation="lighter"; ctx.lineCap="round";
     for(let j=0;j<14;j++){ const y0=base+18+j*(H-base)/12; ctx.beginPath();
