@@ -2,18 +2,18 @@
 (function(){
 const THEMES = [
   {id:"auto",         name:"Auto (seasonal)",  note:"Changes with the calendar",      font:null},
-  {id:"ps2",          name:"PS2 / GameCube",   note:"The original",                  font:null},
-  {id:"xmas",         name:"Christmas",        note:"Snow, lights and snow caps",     font:"Mountains+of+Christmas:wght@700"},
-  {id:"halloween",    name:"Halloween",        note:"Bats, cobwebs and a full moon",  font:"Creepster"},
-  {id:"thanksgiving", name:"Thanksgiving",     note:"Light and warm, falling leaves", font:"Bree+Serif", light:true},
-  {id:"easter",       name:"Easter",           note:"Pastels, petals and eggs",       font:"Fredoka:wght@500;600;700"},
-  {id:"july",         name:"Fourth of July",   note:"Fireworks and bunting",          font:"Bebas+Neue"},
-  {id:"wii",          name:"Wii",              note:"Bright white Wii Menu style",    font:"Nunito:wght@600;700;800", light:true},
-  {id:"xbox",         name:"Xbox",             note:"Dark with the classic green glow",   font:"Open+Sans:wght@300;400;600"},
-  {id:"ps3",          name:"PS3",              note:"XMB waves on deep blue",         font:"Open+Sans:wght@300;400;600"},
-  {id:"valentine",    name:"Valentine's",      note:"8-bit hearts, Player 2 joined",  font:"Press+Start+2P"},
-  {id:"aero",         name:"Frutiger Aero",    note:"Glossy glass and real water",    font:"Open+Sans:wght@300;400;600", light:true},
-  {id:"bananabay",    name:"Banana Bay",       note:"Tropical bays and a banana train", font:"Bowlby+One+SC&family=Oswald:wght@500;600", light:true}
+  {id:"wii",          name:"Wii",              note:"Jan · Bright white Wii Menu style",    font:"Nunito:wght@600;700;800", light:true},
+  {id:"valentine",    name:"Valentine's",      note:"Feb · 8-bit hearts, Player 2 joined",  font:"Press+Start+2P"},
+  {id:"xbox",         name:"Xbox",             note:"Mar · Dark with the classic green glow",   font:"Open+Sans:wght@300;400;600"},
+  {id:"easter",       name:"Easter",           note:"Apr · Pastels, petals and eggs",       font:"Fredoka:wght@500;600;700"},
+  {id:"aero",         name:"Frutiger Aero",    note:"May · Glossy glass and real water",    font:"Open+Sans:wght@300;400;600", light:true},
+  {id:"bananabay",    name:"Banana Bay",       note:"Jun · Tropical bays and a banana train", font:"Bowlby+One+SC&family=Oswald:wght@500;600", light:true},
+  {id:"july",         name:"Fourth of July",   note:"Jul · Fireworks and bunting",          font:"Bebas+Neue"},
+  {id:"ps3",          name:"PS3",              note:"Aug · XMB waves on deep blue",         font:"Open+Sans:wght@300;400;600"},
+  {id:"ps2",          name:"PS2 / GameCube",   note:"Sep · The original",                  font:null},
+  {id:"halloween",    name:"Halloween",        note:"Oct · Bats, cobwebs and a full moon",  font:"Creepster"},
+  {id:"thanksgiving", name:"Thanksgiving",     note:"Nov · Light and warm, falling leaves", font:"Bree+Serif", light:true},
+  {id:"xmas",         name:"Christmas",        note:"Dec · Snow, lights and snow caps",     font:"Mountains+of+Christmas:wght@700"}
 ];
 const KEY = "mt-theme";
 const rnd = (a,b) => a + Math.random()*(b-a);
@@ -212,10 +212,11 @@ function bayScene(){
 const ICON={xmas:'<span class="gift">🎁</span>',halloween:'<span class="pumpkin">🎃</span>',thanksgiving:'<span class="turkey">🦃</span>',
   easter:'<span class="chick">🐣</span>',july:'<span class="boom">🎆</span>',xbox:'<span class="orb"></span>',ps3:'<span class="xmb"></span>',wii:'<span class="wiibtn"></span>',ps2:'',valentine:'<span class="pxicon"></span>',aero:'<span class="aeroorb"></span>',bananabay:'<span class="banana">🍌</span>'};
 
-const nameOf=id=>(THEMES.find(x=>x.id===id)||THEMES[1]).name;
+const PS2=THEMES.find(x=>x.id==="ps2");
+const nameOf=id=>(THEMES.find(x=>x.id===id)||PS2).name;
 function apply(id, save){
   const auto=(id==="auto"||!THEMES.some(x=>x.id===id));
-  const t=THEMES.find(x=>x.id===(auto?window.mtSeason():id))||THEMES[1]; const r=document.documentElement;
+  const t=THEMES.find(x=>x.id===(auto?window.mtSeason():id))||PS2; const r=document.documentElement;
   [...r.classList].filter(c=>c==="th"||c.startsWith("th-")).forEach(c=>r.classList.remove(c));
   if(t.id!=="ps2"){ r.classList.add("th","th-"+t.id); if(t.light) r.classList.add("th-light"); loadFont(t); }
   particles(t.id); decor(t.id);
