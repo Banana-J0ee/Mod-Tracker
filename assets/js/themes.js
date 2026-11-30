@@ -161,9 +161,6 @@ function startWater(id){
     for(let j=0;j<14;j++){ const y0=base+18+j*(H-base)/12; ctx.beginPath();
       for(let x=-20;x<=W+20;x+=14){ const y=y0+7*Math.sin(x*.02+t*1.3+j*1.7)+5*Math.sin(x*.043-t*.9+j); x<0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
       ctx.strokeStyle=`rgba(${P.caus},${(.07+.05*Math.sin(t*1.7+j)).toFixed(3)})`; ctx.lineWidth=2+1.5*Math.sin(t+j); ctx.stroke(); }
-    for(let j=0;j<Math.ceil(W/70);j++){ const x0=j*70; ctx.beginPath();
-      for(let y=base;y<=H;y+=12){ const x=x0+(y-base)*.35+9*Math.sin(y*.03+t*1.1+j*2.1)+5*Math.sin(y*.07-t*1.5+j); y===base?ctx.moveTo(x,y):ctx.lineTo(x,y); }
-      ctx.strokeStyle=`rgba(${P.caus},${(.05+.04*Math.sin(t*1.3+j*.7)).toFixed(3)})`; ctx.lineWidth=1.5; ctx.stroke(); }
     /* bubbles */
     for(const b of bubbles){ if(!still){ b.y-=b.s*dt; } const sy=surf(b.x,t,base,1); if(b.y<sy+4){ b.y=H+10; b.x=Math.random()*W; }
       const bx=b.x+3*Math.sin(t*2+b.ph); ctx.beginPath(); ctx.arc(bx,b.y,b.r,0,7); ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=1; ctx.stroke();
@@ -187,8 +184,13 @@ function bayScene(){
     <g fill="#2f8f3a" transform="translate(24 -190)"><path d="M0 0 C40 -30 90 -20 120 20 C80 0 40 -2 0 0Z"/><path d="M0 0 C-30 -40 -90 -40 -120 0 C-80 -18 -40 -12 0 0Z"/>
     <path d="M0 0 C20 -50 60 -80 100 -70 C60 -60 30 -30 0 0Z"/><path d="M0 0 C-10 -50 -50 -80 -90 -80 C-50 -60 -20 -30 0 0Z"/><path d="M0 0 C30 10 60 50 70 90 C40 50 20 30 0 0Z" fill="#257a30"/>
     <path d="M0 0 C-30 10 -60 50 -66 86 C-40 50 -20 28 0 0Z" fill="#257a30"/><circle cx="-4" cy="6" r="8" fill="#6b4a1e"/><circle cx="8" cy="8" r="7" fill="#5a3c18"/></g></g>`;
-  const car=(x)=>`<g transform="translate(${x} 0)"><rect x="0" y="-34" width="120" height="26" rx="3" fill="#6d4a2c"/><rect x="0" y="-38" width="120" height="6" fill="#4b321d"/>
-    <path d="M10 -40 C30 -78 92 -78 112 -44 C92 -60 34 -60 10 -40Z" fill="#ffd93a" stroke="#8a5a10" stroke-width="3"/><circle cx="20" cy="-6" r="7" fill="#2b2b2b"/><circle cx="100" cy="-6" r="7" fill="#2b2b2b"/></g>`;
+  /* flatbed car stacked with wooden banana crates */
+  const crate=(x,y,w,h)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" fill="#c08a4e" stroke="#6b4320" stroke-width="2.5"/>
+    <path d="M3 ${h*.33}H${w-3}M3 ${h*.66}H${w-3}" stroke="#8f6232" stroke-width="2"/><path d="M3 3L${w-3} ${h-3}" stroke="#7a5228" stroke-width="3"/>
+    <rect x="${w/2-9}" y="${h/2-5}" width="18" height="10" fill="#ffd93a" stroke="#6b4320" stroke-width="1.5"/></g>`;
+  const car=(x,k)=>`<g transform="translate(${x} 0)"><rect x="0" y="-22" width="120" height="14" rx="2" fill="#6d4a2c"/><rect x="0" y="-26" width="120" height="6" fill="#4b321d"/>
+    ${k?crate(6,-62,52,36)+crate(62,-62,52,36)+crate(34,-94,52,32):crate(6,-62,52,36)+crate(62,-62,52,36)+crate(20,-94,40,32)}
+    <circle cx="20" cy="-6" r="7" fill="#2b2b2b"/><circle cx="100" cy="-6" r="7" fill="#2b2b2b"/></g>`;
   return `<svg class="bay" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice">
   <defs><linearGradient id="vol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8f8a"/><stop offset="1" stop-color="#9fbcb0"/></linearGradient></defs>
   <g class="volcano"><path d="M760 470 L900 300 L930 296 L990 380 L1050 260 L1080 256 L1230 470Z" fill="url(#vol)" opacity=".85"/>
@@ -198,7 +200,7 @@ function bayScene(){
     <rect x="0" y="-52" width="130" height="44" rx="5" fill="#b8383b"/><rect x="88" y="-74" width="42" height="26" fill="#8e2a2d"/><rect x="96" y="-68" width="26" height="14" fill="#cfe9f5"/>
     <rect x="18" y="-70" width="14" height="20" fill="#3a2a22"/><rect x="-10" y="-20" width="12" height="12" fill="#3a2a22"/>
     <circle cx="24" cy="-6" r="9" fill="#2b2b2b"/><circle cx="64" cy="-6" r="9" fill="#2b2b2b"/><circle cx="106" cy="-6" r="9" fill="#2b2b2b"/></g>
-    ${car(-130)}${car(-260)}${car(-390)}</g></g>
+    ${car(-130,1)}${car(-260,0)}${car(-390,1)}</g></g>
   <g class="cliff red"><path d="M0 500 L0 170 C40 150 90 160 120 200 C160 250 150 300 210 340 C240 380 230 440 280 500Z" fill="#8a3126"/>
     <path d="M0 170 C40 150 90 160 120 200 C100 190 60 180 0 196Z" fill="#5a8f3a"/><path d="M60 260 L120 300 L90 360Z" fill="#6e2219" opacity=".7"/></g>
   <g class="cliff blu"><path d="M1600 500 L1600 160 C1560 140 1505 155 1480 195 C1440 250 1455 300 1395 345 C1365 385 1375 440 1325 500Z" fill="#3d5f7d"/>
