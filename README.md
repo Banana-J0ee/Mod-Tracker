@@ -8,8 +8,10 @@ A personal tracker for fan PC ports and mods, with plain-language update notes a
 
 ```
 index.html             the page
-assets/css/style.css   look and feel
+assets/css/style.css   look and feel (the default PS2 theme)
+assets/css/themes.css  theme picker and the seasonal / dashboard themes
 assets/js/app.js       renders the tracker and the newsletter
+assets/js/themes.js    theme picker, snow, leaves, bats, fireworks and other effects
 assets/img/            card images
 data/projects.js       every tracked project and its update notes
 newsletters/           one file per weekly issue (issue-01.js, issue-02.js, ...)

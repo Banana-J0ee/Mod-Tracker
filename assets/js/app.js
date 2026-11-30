@@ -138,6 +138,4 @@ document.querySelectorAll("section.project").forEach(sec=>{
   }));
 });
 
-(function(){const fx=document.getElementById("fx"); if(!fx) return; let h="";
-for(let i=0;i<28;i++){const sz=(3+Math.random()*9).toFixed(1); h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-duration:${(10+Math.random()*16).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s"></i>`;}
-fx.innerHTML=h;})();
+
