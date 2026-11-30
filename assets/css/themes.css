@@ -14,7 +14,7 @@
 .themepick .sw{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
 .themepick .menu{position:absolute;right:0;top:calc(100% + 8px);width:250px;padding:8px;border-radius:16px;border:1px solid var(--line);
   background:rgba(12,16,40,.96);box-shadow:0 18px 50px rgba(0,0,0,.6);display:none}
-.themepick.open .menu{display:block}
+.themepick.open .menu{display:block;max-height:72vh;overflow:auto}
 .themepick .menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid transparent;
   background:none;color:#e8eeff;font:600 14px "Exo 2",sans-serif;cursor:pointer}
 .themepick .menu button:hover{background:rgba(255,255,255,.08)}
@@ -32,6 +32,11 @@
 .sw-wii{background:linear-gradient(135deg,#fff 0 55%,#29b2e8 55%)}
 .sw-xbox{background:radial-gradient(circle at 35% 30%,#fff,#9fe25b 45%,#2f7a1a)}
 .sw-ps3{background:linear-gradient(160deg,#051c44,#1f5fae 60%,#cfe3ff)}
+.sw-auto{background:conic-gradient(#6fd1ff 0 30deg,#ff4f8b 30deg 60deg,#7ed321 60deg 90deg,#ffb3e6 90deg 120deg,#5fd3ff 120deg 150deg,#ffd93a 150deg 180deg,
+  #e63946 180deg 210deg,#1f5fae 210deg 240deg,#8a6bff 240deg 270deg,#ff8a1f 270deg 300deg,#d9822b 300deg 330deg,#1f7a46 330deg 360deg)}
+.sw-valentine{background:linear-gradient(135deg,#ff4f8b 0 50%,#2b0b2a 50%);border-radius:2px!important}
+.sw-aero{background:radial-gradient(circle at 35% 30%,#fff 0 15%,#8fe0ff 35%,#1aa3e8 60%,#5cc337 61%)}
+.sw-bananabay{background:linear-gradient(135deg,#ffd93a 0 40%,#3fd6c8 40% 70%,#b8383b 70%)}
 
 /* ---------- decoration layer + particles (all themes) ---------- */
 #decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -308,6 +313,111 @@ html.th-wii .wiibar{background:linear-gradient(180deg,#f7f9fa,#d6dce1)}
 .wiibar i:first-child{left:6%}.wiibar i:last-child{right:6%}
 .wiibar i::after{content:"";position:absolute;inset:16px;border-radius:50%;border:3px solid #29b2e8}
 .wiibtn{width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#fff,#e6eaee);border:3px solid #29b2e8;box-shadow:0 2px 0 #c9ced3,0 0 14px rgba(41,178,232,.4)}
+
+/* ================= VALENTINE'S (8-bit) ================= */
+html.th-valentine{--accent:#ff4f8b;--violet:#ffd23f;--text:#fff1f6;--muted:#f5bfd3;--dim:#c48aa4;--line:#ff77a8;
+  --edge2:#ff77a8;--hi:#ffd23f;--glow:rgba(255,79,139,.4);--link:#ffd23f;
+  --p1:#4a1546;--p2:#2b0b2a;--sel1:#6b1d5e;--pl1:#5e1a55;--pl2:#3a0f37;
+  --btn:linear-gradient(180deg,#ff77a8 0 50%,#e0306f 50%);--menu:#240a24;
+  --tg:linear-gradient(180deg,#ffffff 0 50%,#ffb3cf 50%);--fh:"Press Start 2P",monospace;--fs:"Press Start 2P",monospace;
+  --bgimg:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/8px 8px,
+    linear-gradient(180deg,#14041a 0%,#2d0a30 45%,#521443 100%)}
+html.th-valentine *,html.th-valentine *::before,html.th-valentine *::after{border-radius:0!important}
+html.th-valentine header h1{font-size:28px;letter-spacing:.02em;line-height:1.3;filter:drop-shadow(3px 3px 0 #000)}
+html.th-valentine header .tag{font-family:"Press Start 2P",monospace;font-size:9px;color:#ffd23f}
+html.th-valentine .ph h2,html.th-valentine .nl-mast h2{font-size:18px;line-height:1.4;letter-spacing:0;filter:drop-shadow(2px 2px 0 #000)}
+html.th-valentine .ov h3{font-size:11px;line-height:1.6;letter-spacing:0;text-shadow:2px 2px 0 #000}
+html.th-valentine .nl-lead h3,html.th-valentine .nl-story h4{font-family:"Press Start 2P",monospace;font-size:12px;line-height:1.6}
+html.th-valentine .rel>summary .t,html.th-valentine .fcard h4,html.th-valentine .roster h4,html.th-valentine .block h5{font-size:10px;line-height:1.6;letter-spacing:0}
+html.th-valentine .tab,html.th-valentine .views button{font-size:10px;letter-spacing:0;border:none;
+  box-shadow:0 -3px 0 #ff77a8,0 3px 0 #ff77a8,-3px 0 0 #ff77a8,3px 0 0 #ff77a8,5px 6px 0 3px rgba(0,0,0,.45);background:var(--pl1)}
+html.th-valentine .tab.on,html.th-valentine .views button.on{background:var(--btn);color:#fff;
+  box-shadow:0 -3px 0 #ffd23f,0 3px 0 #ffd23f,-3px 0 0 #ffd23f,3px 0 0 #ffd23f,5px 6px 0 3px rgba(0,0,0,.45);text-shadow:2px 2px 0 #7a0f35}
+html.th-valentine .pill{font-family:"Press Start 2P",monospace;font-size:8px;letter-spacing:0;padding:5px 7px;line-height:1}
+html.th-valentine .ov,html.th-valentine section.project,html.th-valentine .nl{border:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:0 -4px 0 #ff77a8,0 4px 0 #ff77a8,-4px 0 0 #ff77a8,4px 0 0 #ff77a8,8px 10px 0 4px rgba(0,0,0,.45)}
+html.th-valentine .ov:hover{box-shadow:0 -4px 0 #ffd23f,0 4px 0 #ffd23f,-4px 0 0 #ffd23f,4px 0 0 #ffd23f,8px 10px 0 4px rgba(0,0,0,.45)}
+html.th-valentine .ov.sel{background:var(--sel1);box-shadow:0 -4px 0 #ffd23f,0 4px 0 #ffd23f,-4px 0 0 #ffd23f,4px 0 0 #ffd23f,0 0 0 8px rgba(255,210,63,.25),8px 10px 0 4px rgba(0,0,0,.45)}
+html.th-valentine .ov.sel::after{background:#ffd23f;border-color:#ffd23f;box-shadow:none}
+html.th-valentine .thumb{image-rendering:pixelated}
+html.th-valentine .thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+html.th-valentine .rel,html.th-valentine .fcard,html.th-valentine .roster,html.th-valentine .nl-stat,html.th-valentine .nl-story,html.th-valentine .nl-newc{border:2px solid #ff77a8;background:var(--pl2)}
+html.th-valentine .themepick>button{font-family:"Press Start 2P",monospace;font-size:8px}
+html.th-valentine .themepick .menu{border:3px solid #ff77a8}
+.pxh{image-rendering:pixelated}
+.star.px{width:3px;height:3px;background:#fff;box-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff;animation:twinkle 1.6s steps(2) infinite}
+.pxhills{position:absolute;left:0;right:0;bottom:0;width:100%;height:18vh;opacity:.9}
+.hud{position:absolute;left:18px;bottom:16px;font:10px/1.6 "Press Start 2P",monospace;color:#ffd23f;text-shadow:2px 2px 0 #000;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.hud b{display:flex;gap:6px}.hud b i{width:12px;height:11px;background:#ff4f8b;clip-path:polygon(0 25%,25% 0,50% 25%,75% 0,100% 25%,100% 55%,50% 100%,0 55%)}
+.hud .blink{color:#fff;animation:twinkle 1.2s steps(1) infinite}
+.pxicon{width:5px;height:5px;margin:-14px 0 0 -16px;animation:beat 1s steps(2) infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+@media (max-width:1320px){.hud{display:none}}
+@media (max-width:640px){html.th-valentine header h1{font-size:18px!important}}
+
+/* ================= FRUTIGER AERO (light) ================= */
+html.th-aero{--accent:#1aa3e8;--violet:#2fa84f;--text:#17364d;--muted:#46667c;--dim:#7d97a8;--line:rgba(255,255,255,.75);--ink:#0e2b42;
+  --edge2:rgba(255,255,255,.9);--shade:rgba(30,110,160,.22);--hi:#1aa3e8;--glow:rgba(40,170,240,.38);--link:#0a74b8;--soft:rgba(232,248,255,.85);--softedge:#b5e2f7;
+  --p1:rgba(255,255,255,.66);--p2:rgba(222,243,255,.52);--sel1:rgba(255,255,255,.9);--pl1:rgba(255,255,255,.75);--pl2:rgba(205,236,255,.6);
+  --btn:linear-gradient(180deg,#9fe6ff 0%,#3bbcf2 48%,#0f8fd6 50%,#2fb0ee 100%);--menu:rgba(240,250,255,.97);
+  --tg:linear-gradient(180deg,#5cc8ff,#0a6fb0);--fh:"Segoe UI","Open Sans",sans-serif;--fs:"Segoe UI","Open Sans",sans-serif;
+  --bgimg:radial-gradient(700px 420px at 10% -4%,rgba(255,255,255,.95),rgba(255,255,255,.35) 40%,transparent 65%),
+    radial-gradient(500px 300px at 92% 8%,rgba(255,255,255,.55),transparent 60%),
+    linear-gradient(180deg,#3fb2ec 0%,#86d4f7 40%,#cdeefc 68%,#f2fbff 100%)}
+html.th-aero body{font-family:"Segoe UI","Open Sans",sans-serif}
+html.th-aero header h1{font-weight:300;text-transform:none;letter-spacing:.01em;font-size:40px;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 8px rgba(0,80,140,.3))}
+html.th-aero .ph h2,html.th-aero .nl-mast h2{font-weight:400;text-transform:none;letter-spacing:0}
+html.th-aero .ov h3{font-weight:600;letter-spacing:0}
+html.th-aero .ov,html.th-aero section.project,html.th-aero .nl{border:1px solid rgba(255,255,255,.95);border-radius:18px;
+  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.55) 48%,rgba(225,245,255,.45) 52%,rgba(240,251,255,.62) 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.4),0 8px 26px rgba(10,90,150,.18)}
+html.th-aero .ov:hover{box-shadow:inset 0 1px 0 #fff,0 0 0 3px rgba(26,163,232,.35),0 10px 30px rgba(10,90,150,.25)}
+html.th-aero .ov.sel{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(220,244,255,.75));box-shadow:inset 0 1px 0 #fff,0 0 0 3px #1aa3e8,0 0 30px rgba(40,170,240,.45)}
+html.th-aero .tab,html.th-aero .views button,html.th-aero .themepick>button{border-radius:999px;border:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(240,249,255,.8) 48%,rgba(210,236,250,.75) 52%,rgba(235,248,255,.9) 100%);
+  box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(10,90,150,.18)}
+html.th-aero .tab.on,html.th-aero .views button.on{background:var(--btn);border-color:#7fd6ff;text-shadow:0 1px 1px rgba(0,60,110,.5)}
+html.th-aero .rel,html.th-aero .fcard,html.th-aero .roster,html.th-aero .nl-stat,html.th-aero .nl-story,html.th-aero .nl-newc{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.95)}
+html.th-aero .pill:not(.new):not(.recent):not(.quiet):not(.dormant){background:linear-gradient(180deg,#fff,#e3f4fd);border-color:#bfe4f7}
+.aerohill{position:absolute;left:0;right:0;bottom:14vh;width:100%;height:20vh}
+canvas.water{position:absolute;left:0;bottom:0;width:100%;height:26vh;display:block}
+.abub{border-radius:50%;background:radial-gradient(circle at 30% 26%,#fff 0 9%,rgba(255,255,255,.35) 22%,rgba(255,255,255,.06) 55%,rgba(150,225,255,.3) 80%,rgba(255,255,255,.7) 100%);
+  box-shadow:inset 0 0 6px rgba(255,255,255,.6),0 2px 8px rgba(0,90,160,.12)}
+.aeroorb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 18%,rgba(255,255,255,.95) 0 22%,transparent 42%),
+  radial-gradient(circle at 50% 70%,#8fe8ff,#1aa3e8 55%,#0a5fa8);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 4px 14px rgba(10,100,170,.4)}
+
+/* ================= BANANA BAY (light, tropical) ================= */
+html.th-bananabay{--accent:#b8383b;--violet:#3e6f93;--text:#3a2817;--muted:#6b5238;--dim:#977f64;--line:rgba(90,60,30,.25);--ink:#2b1c10;
+  --edge2:#cfae7c;--shade:#a9865a;--hi:#b8383b;--glow:rgba(240,170,40,.4);--link:#a2302f;--soft:#fcefc9;--softedge:#e8cd8e;
+  --p1:#fdf5e1;--p2:#f4e4c0;--sel1:#fff9e8;--pl1:#fcf0d6;--pl2:#ecd5a3;
+  --btn:linear-gradient(180deg,#dd6457,#b8383b 55%,#7e2224);--menu:rgba(253,245,225,.98);
+  --tg:linear-gradient(180deg,#fff27a 0%,#ffd21f 50%,#f0a80b 100%);--fh:"Bowlby One SC",sans-serif;--fs:"Oswald",sans-serif;
+  --bgimg:radial-gradient(circle at 80% 13%,#fffbe2 0 54px,rgba(255,240,170,.75) 58px,rgba(255,220,120,.28) 150px,transparent 320px),
+    radial-gradient(900px 300px at 20% 70%,rgba(255,230,180,.45),transparent 70%),
+    linear-gradient(180deg,#1f9fd6 0%,#5cc4e6 38%,#a9e3ec 60%,#f6e2b2 80%,#f1cf92 100%)}
+html.th-bananabay header h1{font-size:40px;letter-spacing:.03em;-webkit-text-stroke:1.5px #5a3412;filter:drop-shadow(0 4px 0 #5a3412)}
+html.th-bananabay .ph h2,html.th-bananabay .nl-mast h2{-webkit-text-stroke:1px #5a3412;filter:drop-shadow(0 3px 0 #5a3412);letter-spacing:.02em}
+html.th-bananabay header .tag{color:#fff;text-shadow:0 2px 0 rgba(60,30,10,.5)}
+html.th-bananabay .ov h3{font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+html.th-bananabay .ov,html.th-bananabay section.project,html.th-bananabay .nl{border:3px solid #a9865a;border-radius:6px;
+  box-shadow:inset 0 0 0 2px #fff6dc,0 4px 0 #7a5a33,0 12px 24px rgba(60,30,0,.22)}
+html.th-bananabay .ov:hover{border-color:#b8383b}
+html.th-bananabay .ov.sel{border-color:#b8383b;box-shadow:inset 0 0 0 2px #fff6dc,0 4px 0 #7e2224,0 0 0 4px rgba(255,210,31,.55),0 12px 24px rgba(60,30,0,.25)}
+html.th-bananabay .tab,html.th-bananabay .views button{border-radius:4px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:2px solid #a9865a}
+html.th-bananabay .tab.on,html.th-bananabay .views button.on{border-color:#7e2224}
+html.th-bananabay .views button:nth-child(2).on{background:linear-gradient(180deg,#7aa6c4,#3e6f93 55%,#274b66);border-color:#274b66}
+.bay{position:absolute;left:0;right:0;bottom:19vh;width:100%;height:44vh}
+.bay .train{animation:train 26s linear infinite}
+@keyframes train{0%{transform:translateX(-120px)}55%,100%{transform:translateX(2150px)}}
+.bay .smoke{animation:puff 7s ease-in-out infinite;transform-origin:1080px 230px}
+@keyframes puff{50%{transform:translate(14px,-10px) scale(1.12);opacity:.5}}
+canvas.water.bb{height:24vh}
+.gull{display:block;position:relative;width:26px;height:10px;animation:flap .6s ease-in-out infinite}
+.gull::before,.gull::after{content:"";position:absolute;top:0;width:13px;height:10px;border-top:3px solid #fff;border-radius:50% 50% 0 0}
+.gull::before{left:0;transform:rotate(-12deg)}.gull::after{right:0;transform:rotate(12deg)}
+.banana{font-size:34px;filter:drop-shadow(0 3px 0 #5a3412)}
+@media (max-width:640px){.bay{height:30vh}}
 
 /* header icon swap */
 :where(html.th) header .cube{background:none;box-shadow:none;animation:bob 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;border-radius:0}

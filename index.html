@@ -8,7 +8,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/themes.css">
-<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("mt-theme");if(t==="dash")t="ps3";if(t==="x360")t="xbox";if(t&&t!=="ps2"){document.documentElement.classList.add("th","th-"+t);if(t==="wii"||t==="thanksgiving")document.documentElement.classList.add("th-light")}}catch(e){}</script>
+<script>
+/* Seasonal theme for a date: one theme per month, with Easter following its real date. Shared with themes.js. */
+window.mtLight=["wii","thanksgiving","aero","bananabay"];
+window.mtSeason=function(d){d=d||new Date();var y=d.getFullYear(),m=d.getMonth(),day=d.getDate();
+var a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,
+l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,k=Math.floor((a+11*h+22*l)/451),em=Math.floor((h+l-7*k+114)/31)-1,ed=(h+l-7*k+114)%31+1;
+var diff=Math.round((new Date(y,em,ed)-new Date(y,m,day))/864e5);
+if(diff<=14&&diff>=-1)return"easter";
+if(m===3&&em===2)return"aero";
+if(m===11)return day<=26?"xmas":"wii";
+return["wii","valentine","xbox","easter","aero","bananabay","july","ps3","ps2","halloween","thanksgiving"][m];};
+try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("mt-theme")||"auto";if(t==="dash")t="ps3";if(t==="x360")t="xbox";
+if(t==="auto")t=mtSeason();if(t!=="ps2"){document.documentElement.classList.add("th","th-"+t);if(mtLight.indexOf(t)>-1)document.documentElement.classList.add("th-light")}}catch(e){}
+</script>
 
 </head>
 <body>
