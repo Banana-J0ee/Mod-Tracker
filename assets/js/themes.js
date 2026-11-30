@@ -74,9 +74,8 @@ function decor(id){
   else if(id==="easter"){const C=["#ffb3e6","#bff5df","#fff3a8","#d6c4ff","#ffd1b3","#9fd8ff"]; h='<div class="eggs">';
     for(let i=0;i<9;i++){const a=C[i%6],b=C[(i+2)%6]; h+=`<b style="background:repeating-linear-gradient(0deg,${a} 0 6px,${b} 6px 9px,${a} 9px 14px,#fff 14px 16px);animation-delay:-${i*.35}s"></b>`;} h+='</div>';}
   else if(id==="wii"){h='<div class="wiibar"><i></i><i></i></div>';}
-  else if(id==="ps3"){h='<svg class="xmbwave" viewBox="0 0 1600 600" preserveAspectRatio="none"><defs><filter id="xg" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>'+
-    '<linearGradient id="xf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
-    '<path class="fill" fill="url(#xf)"/><path class="fill" fill="url(#xf)" opacity=".7"/><g filter="url(#xg)"></g><g></g></svg>';}
+  else if(id==="ps3"){h='<svg class="xmbwave" viewBox="0 0 1600 600" preserveAspectRatio="none">'+
+    '<path class="fill" fill="#fff" fill-opacity=".08"/><path class="line" stroke-width="14" stroke-opacity=".18"/><path class="line" stroke-width="3" stroke-opacity=".38"/><path class="line" stroke-width="1.5" stroke-opacity=".22"/></svg>';}
   else if(id==="xbox"){h='<div class="ring"></div>';}
   else if(id==="july"){const C=["#e63946","#ffffff","#2f5bd8"]; h='<div class="bunting">'; for(let i=0;i<60;i++) h+=`<b style="background:${C[i%3]};animation-delay:-${(i%6)*.3}s"></b>`; h+='</div>';}
   d.innerHTML=h;
@@ -87,27 +86,22 @@ let waveRAF=null;
 function stopWave(){ if(waveRAF) cancelAnimationFrame(waveRAF); waveRAF=null; }
 function startWave(){
   stopWave(); const svg=document.querySelector(".xmbwave"); if(!svg) return;
-  const N=14, still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const glow=svg.querySelectorAll("g")[0], crisp=svg.querySelectorAll("g")[1], fills=svg.querySelectorAll("path.fill");
-  let gl="",cr=""; for(let k=0;k<N;k++){ const o=(.18+.5*Math.sin(k/N*Math.PI)).toFixed(2);
-    gl+=`<path class="line" stroke-width="5" stroke-opacity="${(o*.35).toFixed(2)}"/>`; cr+=`<path class="line" stroke-width="${k%4?1:1.6}" stroke-opacity="${o}"/>`; }
-  glow.innerHTML=gl; crisp.innerHTML=cr; const G=glow.children, C=crisp.children;
-  const W=1600, step=16, t0=performance.now();
-  function line(t,k){ let d=""; const u=k/(N-1)-.5;
-    for(let x=0;x<=W;x+=step){ const p=x/W*Math.PI*2;
-      const twist=Math.sin(p*1.1 - t*.35);                        // where the ribbon pinches and spreads
-      const y=300 + 95*Math.sin(p*1.3 + t*.45) + 45*Math.sin(p*2.7 - t*.6 + 1.3)
-              + u*(150*twist + 30*Math.sin(p*3.4 + t*.8));
-      d+=(x?"L":"M")+x+" "+y.toFixed(1); }
-    return d; }
-  function fill(t,a,ph){ let d="M0 600"; for(let x=0;x<=W;x+=step){ const p=x/W*Math.PI*2;
-      d+=`L${x} ${(330+a*Math.sin(p*1.2+t*.3+ph)+40*Math.sin(p*2.3-t*.5+ph)).toFixed(1)}`; } return d+"L1600 600Z"; }
+  const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [fillP,band,line,line2]=svg.querySelectorAll("path"); const W=1600, step=16, t0=performance.now();
+  /* each wave keeps its place but its crests rise, fall and roll gently, like water */
+  const wave=(t,base,a1,f1,s1,a2,f2,s2,ph)=>{ const pts=[]; for(let x=0;x<=W;x+=step){ const p=x/W*Math.PI*2;
+      const swell=1+.35*Math.sin(t*.4+ph);
+      pts.push([x, base + swell*a1*Math.sin(p*f1 + Math.sin(t*s1+ph)*1.6) + a2*Math.sin(p*f2 - t*s2 + ph) ]); } return pts; };
+  const path=pts=>pts.map((q,i)=>(i?"L":"M")+q[0]+" "+q[1].toFixed(1)).join("");
   function frame(now){ const t=(now-t0)/1000;
-    for(let k=0;k<N;k++){ const d=line(t,k); G[k].setAttribute("d",d); C[k].setAttribute("d",d); }
-    fills[0].setAttribute("d",fill(t,80,0)); fills[1].setAttribute("d",fill(t,110,2.1));
+    const f=wave(t,330,70,1.4,.32,30,2.6,.25,0); fillP.setAttribute("d",path(f)+"L1600 600L0 600Z");
+    band.setAttribute("d",path(wave(t,300,60,2.1,.28,22,1.1,.18,1.7)));
+    line.setAttribute("d",path(wave(t,270,85,1.6,.36,26,3.1,.22,3.1)));
+    line2.setAttribute("d",path(wave(t,285,70,1.7,.33,30,2.8,.2,3.6)));
     if(!still) waveRAF=requestAnimationFrame(frame); }
   frame(t0);
 }
+
 const ICON={xmas:'<span class="gift">🎁</span>',halloween:'<span class="pumpkin">🎃</span>',thanksgiving:'<span class="turkey">🦃</span>',
   easter:'<span class="chick">🐣</span>',july:'<span class="boom">🎆</span>',xbox:'<span class="orb"></span>',ps3:'<span class="xmb"></span>',wii:'<span class="wiibtn"></span>',ps2:''};
 
