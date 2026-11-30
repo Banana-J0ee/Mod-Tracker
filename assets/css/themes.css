@@ -31,7 +31,7 @@
 .sw-july{background:linear-gradient(135deg,#e63946 0 33%,#fff 33% 66%,#2f5bd8 66%)}
 .sw-wii{background:linear-gradient(135deg,#fff 0 55%,#29b2e8 55%)}
 .sw-xbox{background:radial-gradient(circle at 35% 30%,#fff,#9fe25b 45%,#2f7a1a)}
-.sw-ps3{background:linear-gradient(160deg,#9e2836,#e06470 60%,#ffe1e4)}
+.sw-ps3{background:linear-gradient(160deg,#051c44,#1f5fae 60%,#cfe3ff)}
 
 /* ---------- decoration layer + particles (all themes) ---------- */
 #decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -199,12 +199,12 @@ html.th-july .ph h2,html.th-july .nl-mast h2{font-weight:400;letter-spacing:.08e
 .boom{font-size:34px;filter:drop-shadow(0 0 12px rgba(255,120,140,.6))}
 
 /* ================= PS3 (XMB) ================= */
-html.th-ps3{--accent:#ffffff;--violet:#ffd0d6;--text:#ffffff;--muted:#ffe1e4;--dim:#f2b3ba;--line:rgba(255,255,255,.3);
-  --edge2:rgba(255,255,255,.3);--hi:rgba(255,255,255,.9);--glow:rgba(255,255,255,.3);--link:#fff0d8;
-  --p1:rgba(255,255,255,.16);--p2:rgba(90,8,22,.38);--sel1:rgba(255,255,255,.26);--pl1:rgba(255,255,255,.2);--pl2:rgba(255,255,255,.06);
-  --btn:linear-gradient(180deg,#f07a86,#c8323f 55%,#8f1a26);--menu:rgba(120,20,34,.97);
-  --tg:linear-gradient(180deg,#ffffff,#ffe9eb);--fh:"Open Sans",sans-serif;--fs:"Open Sans",sans-serif;
-  --bgimg:radial-gradient(1200px 700px at 50% -20%,rgba(255,220,220,.35),transparent 60%),linear-gradient(180deg,#c8424f 0%,#e06470 42%,#d24d5a 68%,#9e2836 100%)}
+html.th-ps3{--accent:#ffffff;--violet:#a9d6ff;--text:#ffffff;--muted:#d3dceb;--dim:#9aaac2;--line:rgba(255,255,255,.25);
+  --edge2:rgba(255,255,255,.24);--hi:rgba(255,255,255,.85);--glow:rgba(255,255,255,.28);--link:#d4e9ff;
+  --p1:rgba(255,255,255,.13);--p2:rgba(0,12,36,.45);--sel1:rgba(255,255,255,.24);--pl1:rgba(255,255,255,.16);--pl2:rgba(255,255,255,.05);
+  --btn:linear-gradient(180deg,#6fb1f0,#2a6fc2 55%,#163f7a);--menu:rgba(6,22,50,.97);
+  --tg:linear-gradient(180deg,#ffffff,#e3ecf8);--fh:"Open Sans",sans-serif;--fs:"Open Sans",sans-serif;
+  --bgimg:radial-gradient(1200px 700px at 50% -20%,rgba(130,190,255,.25),transparent 60%),linear-gradient(180deg,#051c44 0%,#0b3a78 45%,#082f62 70%,#031330 100%)}
 html.th-ps3 body{font-family:"Open Sans",sans-serif}
 html.th-ps3 header h1{font-weight:300;letter-spacing:.03em;text-transform:none;font-size:38px}
 html.th-ps3 .ph h2,html.th-ps3 .nl-mast h2{font-weight:300;text-transform:none;letter-spacing:.02em}
