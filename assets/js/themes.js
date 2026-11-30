@@ -9,7 +9,7 @@ const THEMES = [
   {id:"july",         name:"Fourth of July",   note:"Fireworks and bunting",          font:"Bebas+Neue"},
   {id:"wii",          name:"Wii",              note:"Bright white Wii Menu style",    font:"Nunito:wght@600;700;800", light:true},
   {id:"xbox",         name:"Xbox",             note:"Dark with the classic green glow",   font:"Open+Sans:wght@300;400;600"},
-  {id:"ps3",          name:"PS3",              note:"XMB waves on deep blue",         font:"Open+Sans:wght@300;400;600"}
+  {id:"ps3",          name:"PS3",              note:"XMB waves on light red",         font:"Open+Sans:wght@300;400;600"}
 ];
 const KEY = "mt-theme";
 const rnd = (a,b) => a + Math.random()*(b-a);
