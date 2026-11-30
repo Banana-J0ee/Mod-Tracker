@@ -941,6 +941,147 @@ const PROJECTS = [
   ]
 },
 {
+  id:"wiicompiled",
+  name:"WiiCompiled",
+  repo:"patchzyy/wiicompiled",
+  lastActivity:"2026-11-28",
+  game:"Mario Kart Wii · Windows, Linux, macOS",
+  blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
+  status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
+  features:[
+    ["Higher frame rates","Interpolated frames above 60 FPS on high-refresh monitors (experimental)."],
+    ["Any window, any resolution","Any aspect ratio, resized live, and several times the console's resolution."],
+    ["Retro Rewind","Supports the Retro Rewind track pack."],
+    ["F10 settings bar","Resolution, FPS counter, per-controller button mapping (Dolphin-style input import), vibration and volume."],
+    ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
+    ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
+  ],
+  coming:"Recent work on main: faster installs and updates, and support for CPUs without FMA3.",
+  releases:[
+    {v:"v0.9.5",date:"2026-11-23",title:"Correctness and speed",
+     lead:"Under-the-hood fixes to the translator and runtime, plus faster translation.",
+     highlights:["Simple button mappings are saved per controller port."],
+     perf:["Faster runtime and translation."],heads:[],
+     fixes:["Runtime and translator correctness fixes","Safer handling of save-file paths"]},
+    {v:"v0.9.4",date:"2026-11-10",title:"Aspect ratios and controller fixes",
+     lead:"An aspect ratio selector, better Steam controller handling, and performance fixes from forks.",
+     highlights:["Aspect ratio selector for non-widescreen monitors.","Shaking the controller does a trick.","A self-extracting Wheel Wizard setup on macOS."],
+     perf:["Performance fixes ported back from community forks."],heads:[],
+     fixes:["Lap counting after respawning near the finish line","The Steam controller's B opening the exit prompt","PDP Afterglow Wave controller not detected"]}
+  ]
+},
+{
+  id:"mkw100",
+  name:"MKW100",
+  repo:"vinichenzo279-wq/mkw100",
+  lastActivity:"2026-11-28",
+  game:"Mario Kart Wii (PAL) · Windows",
+  blurb:"A fork of WiiCompiled built for giant offline races: up to 255 racers in VS, Team VS, Battle and Grand Prix. It can also build versions of popular Mario Kart Wii mods that support huge fields, including Retro Rewind (up to 160 racers), Item Fever, Insane Kart Wii, Formula Kart Wii and 8-player split screen.",
+  status:"<b>Active, offline only.</b> There are no releases: you build it on your PC from an installed WiiCompiled (with its full build kit), the .NET SDK and Git. Daily work. The newest changes make Item Fever's items work past 12 racers.",
+  features:[
+    ["255 racers","VS, Team VS (2-12 teams), Balloon Battle and Grand Prix with up to 255 racers, and points scaled to the field."],
+    ["Mod builds","Retro Rewind (160 racers), Item Fever 1.1.2, Retro Rewind + Item Fever (experimental), Insane Kart Wii, Formula Kart Wii and 8-player split screen."],
+    ["200cc & tough CPUs","200cc in place of Mirror, plus Hard, Very Hard and Impossible CPUs with a speed-boost slider."],
+    ["Long races","1 to 99 laps, and Lap KO modes."],
+    ["Split screen","2 to 4 local players (5 to 8 with the 8-player build), with CPUs filling the field."]
+  ],
+  coming:"Recent work: Item Fever's freeze, Penguin Suit, Pull Star and Boo items made to work past 12 racers.",
+  releases:[
+    {v:"main",date:"2026-11-27",title:"Item Fever, Insane Kart and 8-player split screen",
+     lead:"A busy week of updates in the code (the project doesn't publish releases).",
+     highlights:["<b>Item Fever 1.1.2</b> builds, alone or combined with Retro Rewind, with its items working in races past 12.","Insane Kart Wii 3.4.1 as its own build.","8-player split screen: 5 to 8 local players race with CPUs past 12.","Laps up to 99, a CPU difficulty slider, and Lap KO past lap 12."],
+     heads:["To update: git pull, git submodule update --init, then run Install-MKW100.cmd again."],fixes:[]}
+  ]
+},
+{
+  id:"retro-rewind",
+  name:"Retro Rewind (rr-pulsar)",
+  repo:"Retro-Rewind-Team/rr-pulsar",
+  lastActivity:"2026-11-30",
+  game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
+  blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
+  status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
+  features:[
+    ["Retro tracks","Every retro track from Super Mario Kart to Mario Kart 7, plus Mario Kart 8, Tour and Arcade GP tracks."],
+    ["Online","Its own Wiimmfi-style online servers (Retro WFC)."],
+    ["Time Trial practice","Practice mode with checkpoint display, item boxes, frozen hazards, and ghost replays at different speeds."],
+    ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
+    ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
+  ],
+  coming:"Time Trial practice mode is being finished and cleaned up.",
+  releases:[
+    {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
+     lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
+     highlights:["Practice mode for Time Trials: checkpoint display, optional item boxes, frozen rocks and hazards.","Watch ghost replays slower or faster, with the music following the speed.","A golden timer background."],
+     heads:[],fixes:["Practice mode no longer turns off item boxes in other modes","Offline KO survivors keep their own controller, skin and transmission"]}
+  ]
+},
+{
+  id:"bravely-emerald",
+  name:"Bravely Emerald",
+  repo:"marcoscodas/bravely-emerald",
+  img:"assets/img/bravely.jpg",
+  game:"Pokémon Emerald (GBA) · Windows, Steam Deck",
+  blurb:"Pokémon Emerald reimagined in the look of Square Enix's HD-2D games (Octopath Traveler, Bravely Default): lighting, shadows, depth blur and weather over the original pixel art. It's the same game with the same saves, compiled natively from the decompilation rather than emulated. A builder program makes it from your own ROM.",
+  status:"<b>New and moving fast:</b> started Nov 13, with v1.0.0 on Nov 27. Works on Windows and Steam Deck; Linux elsewhere is less tested. The first build takes 30-60 minutes and about 15 GB. The developer says the Windows and Deck code was written with an AI assistant.",
+  features:[
+    ["HD-2D lighting","Sun shadows, ambient occlusion, drifting cloud shadows, and lit windows at night."],
+    ["Depth & atmosphere","Depth blur, bloom, colour grading, wind in trees and grass, water glints."],
+    ["Weather & sound","Rain, mist, fireflies, falling leaves, and ambient sounds that fit each place."],
+    ["Battles","On a blurred 3D backdrop, with glows when moves hit."],
+    ["Your choice","Every effect can be set off, low, medium or high. All off gives you the original picture."],
+    ["Builder","A small Windows 95-style app that downloads the tools and builds the game from your ROM."]
+  ],
+  coming:"Builder fixes for more PCs. Check KNOWN_ISSUES in the repo for current problems.",
+  releases:[
+    {v:"Builder 1.0.3",date:"2026-11-29",title:"NVIDIA on Linux fix",
+     lead:"Fixes very low frame rates on Linux with NVIDIA's driver. Rebuild the game to get it.",
+     highlights:[],heads:["Linux with NVIDIA needs the 32-bit NVIDIA libraries installed."],
+     fixes:["Game drawn on the CPU on Linux with NVIDIA (very low FPS)","Logs now show version and graphics driver"]},
+    {v:"Builder 1.0.0 – 1.0.2",date:"2026-11-28",title:"Version 1.0",
+     lead:"The 1.0 release, then two builder fixes for Windows downloads.",
+     highlights:["Linux folders with spaces now work, including RecompLauncher's default folder."],
+     heads:["The \"NEW UI (TEST)\" preview is switched off for everyone."],
+     fixes:["Certificate errors downloading MSYS2 on Windows","MSYS2 keyring errors (\"unknown trust\")"]},
+    {v:"Builder 0.2.0",date:"2026-11-20",title:"Major visual upgrade",
+     lead:"The big lighting update.",
+     highlights:["Ambient occlusion, cloud shadows, lit windows with light rays at night, rounded tree shading.","Flying Pokémon cast shadows shaped like their sprites.","Battle scenery: focus band, colour grade, bloom, light shafts and bokeh."],
+     heads:[],fixes:[]}
+  ]
+},
+{
+  id:"eidos",
+  name:"Eidos (Pokémon Black & White)",
+  repo:"Project-Holon/eidos",
+  img:"assets/img/eidos.jpg",
+  game:"Pokémon Black / White (DS) · Windows, macOS, Linux, Android, iOS (Switch & Vita experimental)",
+  blurb:"A native port of Pokémon Black and White, compiled from the aletheia decompilation instead of emulating the DS, with game data loaded from your own ROM. It can play in one widescreen window or the classic two screens, and its \"remaster battles\" take place right in the overworld map, in 3D.",
+  status:"<b>Very active:</b> over 900 commits since September and releases every few days. The main story is playable, though crashes and visual glitches can still happen. English, French, German, Italian and Spanish ROMs are supported; Japanese and Korean aren't yet.",
+  features:[
+    ["One screen or two","A widescreen single-screen mode with reworked menus, or the classic DS layout."],
+    ["Remaster battles","Battles in the surrounding 3D map, with camera spots tuned for about 150 locations."],
+    ["3D upgrades","High-resolution 3D with fog and anti-aliasing, 3D buildings, props and seasonal grass."],
+    ["Speed controls","Instant text and 2x, 4x or uncapped fast-forward."],
+    ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
+    ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
+  ],
+  coming:"Continued bug fixing and more 3D battle locations.",
+  releases:[
+    {v:"0.2.7",date:"2026-11-26",title:"Mod manager and RetroAchievements",
+     lead:"Hotfixes, an in-game mod manager, RecompLauncher support and RetroAchievements.",
+     highlights:["<b>In-game Mod Manager</b> on the title menu: browse, install and update mods from the official list.","Switch between Black and White from the title menu without restarting.","Catching a new species shows a proper Pokédex registration screen.","A redesigned on-screen keyboard, and RetroAchievements support."],
+     heads:[],fixes:["UI scaling now consistent at every resolution"]},
+    {v:"0.2.6",date:"2026-11-23",title:"Real 3D in battles",
+     lead:"Overhauled 3D battle scenes, plus more multiplayer, randomizer and Archipelago support.",
+     highlights:["Flat sprites replaced with 3D models for rocks, props and furniture, with proper doors and back walls on buildings.","3D seasonal grass that Pokémon stand inside.","Randomizer and Archipelago support, and Mod API v6."],
+     heads:[],fixes:[]},
+    {v:"0.2.5",date:"2026-11-12",title:"Interface styles",
+     lead:"Three selectable UI styles, and about half the CPU time per frame.",
+     highlights:["Interface styles: Kosmos, Plasma (a modern take) and Harmonia (closest to the DS)."],
+     perf:["CPU frame times cut by about 50% across all renderers."],heads:[],fixes:["Multi-part animated Pokémon sprites"]}
+  ]
+},
+{
   id:"ctr-nf-pc",
   img:"assets/img/ctr.jpg",
   name:"CTR Nitro-Fueled PC",
