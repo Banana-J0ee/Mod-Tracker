@@ -1383,7 +1383,7 @@ const PROJECTS = [
   id:"ttt2-ultimate",
   img:"assets/img/ttt2.jpg",
   name:"Tekken Tag 2 Ultimate Edition",
-  repo:"Petexy/Tekken-Tag-2-Ultimate-Edition",
+  repo:"Petexy/Golden-Fist-Launcher",
   game:"Tekken Tag Tournament 2 Wii U Edition · Linux, Windows",
   blurb:"A native PC port of TTT2 Wii U Edition by static recompilation: no emulator, Vulkan graphics. Adds 120 fps, high resolutions, Tekken 8-style practice tools, and Tekken 7 and Tekken 8 fighters imported from your own Steam copies.",
   status:"<b>Fully playable</b> from boot through Arcade, VS, Practice and Ghost Battle. Still missing: online play and the GamePad's second screen. Only the EU Wii U release with update 16 is supported. <b>Imported characters are in beta:</b> 17 Tekken 7 and 6 Tekken 8 fighters work, but Rage Arts, Rage Drives, power crush armour and some held weapons are left out.",

@@ -46,3 +46,4 @@ The date logic lives in `window.mtSeason` in the `<head>` of `index.html`. Add `
 
 - **Calendar** (`#calendar`, or `#calendar-2026-11` / `#calendar-2026-11-30`): a month grid of every recorded release. Several releases from one project on the same day are combined into one entry.
 - **Where updates come from**: `data/sources.js` lists where each project is tracked (GitHub, GitLab, itch.io, Steam, GameBanana, website) and flags projects that also post news on Discord. Projects not listed fall back to their repo or link.
+- **Dead link check**: during each refresh every project link, update source and card image is checked. Broken ones go in `data/linkcheck.js`, which puts a DEAD LINK badge on the card and a note in its "Where updates come from" box. Projects with working links show nothing. Moved links (such as a renamed repo) are fixed in the project data instead.

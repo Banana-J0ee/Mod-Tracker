@@ -11,7 +11,7 @@ document.getElementById("overview").innerHTML = PROJECTS.map(p=>{
   const art = p.img ? `<div class="thumb" style="background-image:url('${p.img}')"></div>` : `<div class="thumb ph" style="${phColor(p.id)}"><span>${p.name}</span></div>`;
   return `<div class="ov" role="button" tabindex="0" data-go="${p.id}">${art}
     <h3>${p.name}</h3>
-    <div class="latest"><div class="row">${(()=>{const age=daysAgo(p.lastActivity||r.date); return fresh?'<span class="pill new">NEW</span>':age>100?'<span class="pill dormant">DORMANT</span>':age>14?'<span class="pill quiet">QUIET</span>':'<span class="pill recent">RECENT</span>';})()}<span class="pill ver">${r.v}</span><span class="pill">${ago(r.date)}</span></div></div></div>`;
+    <div class="latest"><div class="row">${(()=>{const age=daysAgo(p.lastActivity||r.date); return fresh?'<span class="pill new">NEW</span>':age>100?'<span class="pill dormant">DORMANT</span>':age>14?'<span class="pill quiet">QUIET</span>':'<span class="pill recent">RECENT</span>';})()}${deadLinks(p).length?'<span class="pill deadlink" title="A link for this project stopped working">DEAD LINK</span>':''}<span class="pill ver">${r.v}</span><span class="pill">${ago(r.date)}</span></div></div></div>`;
 }).join("");
 
 const list = (items)=> items.map(i=>`<li>${i}</li>`).join("");
@@ -45,10 +45,13 @@ document.getElementById("projects").innerHTML = PROJECTS.map(p=>{
   </section>`;
 }).join("");
 
+function deadLinks(p){ return (typeof LINKCHECK!=="undefined" && LINKCHECK.dead[p.id]) || []; }
 function srcBox(p){
-  const srcs=sourcesFor(p), dc=srcs.some(x=>x.type==="discord");
+  const srcs=sourcesFor(p), dc=srcs.some(x=>x.type==="discord"), dead=deadLinks(p);
+  const deadNote = u => { const d=dead.find(x=>x.url===u); return d?`<span class="deadnote">Dead link: ${d.reason}, since ${fmt(d.since)}</span>`:""; };
   return `<div class="srcbox"><div class="srch">Where updates come from</div>
-    ${srcs.map(x=>`<div class="srcrow">${x.url?`<a class="pill src-${x.type}" href="${x.url}" target="_blank" rel="noopener">${SOURCE_TYPES[x.type].label} ↗</a>`:`<span class="pill src-${x.type}">${SOURCE_TYPES[x.type].label}</span>`}<span>${x.note}</span></div>`).join("")}
+    ${srcs.map(x=>`<div class="srcrow">${x.url?`<a class="pill src-${x.type}" href="${x.url}" target="_blank" rel="noopener">${SOURCE_TYPES[x.type].label} ↗</a>`:`<span class="pill src-${x.type}">${SOURCE_TYPES[x.type].label}</span>`}<span>${x.note}</span>${deadNote(x.url)}</div>`).join("")}
+    ${dead.filter(d=>!srcs.some(x=>x.url===d.url)).map(d=>`<div class="srcrow"><span class="pill deadlink">DEAD LINK</span><span>${d.url}</span><span class="deadnote">${d.reason}, since ${fmt(d.since)}</span></div>`).join("")}
     ${dc?`<div class="srcwarn">This project also posts news on Discord, which the tracker can't read, so this page may lag behind until the news reaches its public pages.</div>`:""}
   </div>`;
 }
