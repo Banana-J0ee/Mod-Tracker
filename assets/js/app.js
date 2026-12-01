@@ -8,7 +8,9 @@ PROJECTS.sort((a,b)=> b.releases[0].date.localeCompare(a.releases[0].date));
 
 document.getElementById("overview").innerHTML = PROJECTS.map(p=>{
   const r=p.releases[0], fresh=daysAgo(r.date)<=7;
-  const art = p.img ? `<div class="thumb" style="background-image:url('${p.img}')"></div>` : `<div class="thumb ph" style="${phColor(p.id)}"><span>${p.name}</span></div>`;
+  const srcs=sourcesFor(p), main=srcs.find(x=>x.type!=="discord")||srcs[0], dc=srcs.some(x=>x.type==="discord");
+  const badge=`<small class="srcb">${SOURCE_TYPES[main.type].label}${dc?'<i title="Also posts news on Discord, which the tracker can\'t read">+ Discord</i>':''}</small>`;
+  const art = p.img ? `<div class="thumb" style="background-image:url('${p.img}')">${badge}</div>` : `<div class="thumb ph" style="${phColor(p.id)}"><span>${p.name}</span>${badge}</div>`;
   return `<div class="ov" role="button" tabindex="0" data-go="${p.id}">${art}
     <h3>${p.name}</h3>
     <div class="latest"><div class="row">${(()=>{const age=daysAgo(p.lastActivity||r.date); return fresh?'<span class="pill new">NEW</span>':age>100?'<span class="pill dormant">DORMANT</span>':age>14?'<span class="pill quiet">QUIET</span>':'<span class="pill recent">RECENT</span>';})()}<span class="pill ver">${r.v}</span><span class="pill">${ago(r.date)}</span></div></div></div>`;
@@ -37,6 +39,7 @@ document.getElementById("projects").innerHTML = PROJECTS.map(p=>{
       <div class="row"><span class="pill ver">${p.releases[0].v}</span><a class="pill" href="${p.link||'https://github.com/'+p.repo}">${p.source||'GitHub'} ↗</a></div></div>
     <p class="blurb">${p.blurb}</p>
     <div class="statusbox">${p.status}</div>
+    ${srcBox(p)}
     <div class="tabs"><button class="tab on" data-t="f">Main features</button><button class="tab" data-t="u">Recent updates</button></div>
     <div class="pane" data-p="f"><div class="feat">${feats}</div>${roster}
       ${p.coming?`<div class="coming"><b>Coming next:</b> ${p.coming}</div>`:""}</div>
@@ -44,6 +47,13 @@ document.getElementById("projects").innerHTML = PROJECTS.map(p=>{
   </section>`;
 }).join("");
 
+function srcBox(p){
+  const srcs=sourcesFor(p), dc=srcs.some(x=>x.type==="discord");
+  return `<div class="srcbox"><div class="srch">Where updates come from</div>
+    ${srcs.map(x=>`<div class="srcrow">${x.url?`<a class="pill src-${x.type}" href="${x.url}" target="_blank" rel="noopener">${SOURCE_TYPES[x.type].label} ↗</a>`:`<span class="pill src-${x.type}">${SOURCE_TYPES[x.type].label}</span>`}<span>${x.note}</span></div>`).join("")}
+    ${dc?`<div class="srcwarn">This project also posts news on Discord, which the tracker can't read, so this page may lag behind until the news reaches its public pages.</div>`:""}
+  </div>`;
+}
 function phColor(id){ const list=PROJECTS.filter(x=>!x.img).map(x=>x.id).sort(); const i=list.indexOf(id);
   const hue=Math.round(150+i*360/Math.max(list.length,1))%360;
   return `background:radial-gradient(120% 140% at 20% 0%,hsl(${hue} 85% 62%) 0%,hsl(${hue} 70% 38%) 45%,hsl(${(hue+25)%360} 65% 16%) 100%)`; }
@@ -125,21 +135,81 @@ function renderNews(id){
   v.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{ showView("tracker"); select(b.dataset.open,true); }));
   v.querySelectorAll("[data-issue]").forEach(b=>b.addEventListener("click",()=>{ renderNews(b.dataset.issue); try{history.replaceState(null,"","#news-"+nlSlug(NEWS.find(x=>x.id===b.dataset.issue)));}catch(e){} }));
 }
+/* ---------- Release calendar: one entry per project per day ---------- */
+const CAL={};
+PROJECTS.forEach(p=>p.releases.forEach(r=>{ const d=CAL[r.date]||(CAL[r.date]={}); (d[p.id]||(d[p.id]={p,rels:[]})).rels.push(r); }));
+const calDay = d => Object.values(CAL[d]||{}).sort((a,b)=>a.p.name.localeCompare(b.p.name));
+const ymd = (y,m,d) => `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+const todayStr = (()=>{ const t=new Date(); return ymd(t.getFullYear(),t.getMonth(),t.getDate()); })();
+const calMonths = [...new Set(Object.keys(CAL).map(d=>d.slice(0,7)))].sort();
+let calYM = todayStr.slice(0,7), calSel = null;
+function calShift(ym,n){ let [y,m]=ym.split("-").map(Number); m+=n; while(m<1){m+=12;y--;} while(m>12){m-=12;y++;} return `${y}-${String(m).padStart(2,"0")}`; }
+function calEntryText(e){ const r=e.rels; return r.length>1 ? `${r.length} releases · ${r[r.length-1].v} → ${r[0].v}` : r[0].v; }
+function renderCal(ym, day){
+  calYM = ym; const [y,m] = ym.split("-").map(Number), mi=m-1;
+  const first = new Date(y,mi,1).getDay(), n = new Date(y,m,0).getDate();
+  const days = []; for(let d=1; d<=n; d++) days.push(ymd(y,mi,d));
+  const active = days.filter(d=>CAL[d]);
+  const entries = active.reduce((a,d)=>a+calDay(d).length,0);
+  const projects = new Set(active.flatMap(d=>calDay(d).map(e=>e.p.id))).size;
+  const busiest = active.slice().sort((a,b)=>calDay(b).length-calDay(a).length)[0];
+  calSel = day && day.startsWith(ym) ? day : (active.includes(calSel) ? calSel : (active.includes(todayStr)?todayStr:active[active.length-1]||null));
+  const label = new Date(y,mi,1).toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  const prev = calShift(ym,-1), next = calShift(ym,1);
+  const canPrev = prev >= (calMonths[0]||ym), canNext = next <= todayStr.slice(0,7);
+  let cells = "";
+  for(let i=0;i<first;i++) cells += `<div class="cal-day empty"></div>`;
+  for(const d of days){
+    const es = calDay(d), num = Number(d.slice(8));
+    cells += `<div class="cal-day${es.length?" has":""}${d===todayStr?" today":""}${d===calSel?" sel":""}"${es.length?` role="button" tabindex="0" data-day="${d}"`:""}>
+      <div class="cal-num">${num}${es.length?`<span class="cal-count">${es.length}</span>`:""}</div>
+      ${es.slice(0,3).map(e=>`<div class="cal-chip" title="${e.p.name} · ${calEntryText(e)}"><span class="t" style="${nlPic(e.p)}"></span><span class="n">${e.p.name}</span></div>`).join("")}
+      ${es.length>3?`<div class="cal-more">+${es.length-3} more</div>`:""}
+    </div>`;
+  }
+  const sel = calSel ? calDay(calSel) : [];
+  const v = document.getElementById("view-cal");
+  v.innerHTML = `<div class="nl cal">
+    <div class="nl-mast cal-mast">
+      <div class="kick">Release calendar</div>
+      <div class="cal-nav">
+        <button data-ym="${prev}" ${canPrev?"":"disabled"} aria-label="Previous month">◀</button>
+        <h2>${label}</h2>
+        <button data-ym="${next}" ${canNext?"":"disabled"} aria-label="Next month">▶</button>
+      </div>
+      <div class="sub">${entries?`${entries} update${entries>1?"s":""} from ${projects} project${projects>1?"s":""}${busiest?` · busiest day ${fmt(busiest).replace(/, \d{4}$/,"")} (${calDay(busiest).length})`:""}`:"No releases recorded this month yet"}</div>
+      ${ym!==todayStr.slice(0,7)?`<div class="nl-issues"><button data-ym="${todayStr.slice(0,7)}">Back to this month</button></div>`:""}
+    </div>
+    <div class="nl-body">
+      <div class="cal-grid">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(w=>`<div class="cal-wd">${w}</div>`).join("")}${cells}</div>
+      <p class="cal-foot">One entry per project per day: several releases on the same day are combined. Dates are release dates as recorded by the tracker; days before a project joined the tracker may be incomplete.</p>
+      ${calSel?`<div class="nl-h">${new Date(calSel+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</div>
+      <div class="nl-new">${sel.map(e=>`<button class="nl-newc" data-open="${e.p.id}"><span class="t" style="${nlPic(e.p)}"></span><span><b>${e.p.name}</b><span class="cal-v">${calEntryText(e)}</span><span>${e.rels.map(r=>r.title).join(" · ")}</span></span></button>`).join("")}</div>`:""}
+    </div></div>`;
+  v.querySelectorAll("[data-ym]").forEach(b=>b.addEventListener("click",()=>{ renderCal(b.dataset.ym); try{history.replaceState(null,"","#calendar-"+calYM);}catch(e){} }));
+  v.querySelectorAll("[data-day]").forEach(c=>{ const go=()=>{ renderCal(calYM,c.dataset.day); try{history.replaceState(null,"","#calendar-"+c.dataset.day);}catch(e){} document.querySelector("#view-cal .nl-h")?.scrollIntoView({behavior:"smooth",block:"nearest"}); };
+    c.addEventListener("click",go); c.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); });
+  v.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{ showView("tracker"); select(b.dataset.open,true); }));
+}
+
 let view="tracker";
 function showView(v){
   view=v;
   document.getElementById("view-tracker").hidden = v!=="tracker";
   document.getElementById("view-news").hidden = v!=="news";
+  document.getElementById("view-cal").hidden = v!=="cal";
   document.querySelector("footer").hidden = v!=="tracker";
   document.querySelectorAll(".views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   if(v==="news"){ select(null); try{history.replaceState(null,"","#news");}catch(e){} window.scrollTo({top:0}); }
+  else if(v==="cal"){ select(null); renderCal(calYM); try{history.replaceState(null,"","#calendar");}catch(e){} window.scrollTo({top:0}); }
   else if(!current){ try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} }
 }
 document.querySelectorAll(".views button").forEach(b=>b.addEventListener("click",()=>{ showView(b.dataset.v); if(b.dataset.v==="news") b.querySelector(".dot")?.remove(); }));
 renderNews(NEWS[0].id);
 
 function route(){ const h=location.hash.slice(1);
-  if(h.startsWith("news")){ const m=h.match(/^news-(.+)$/); showView("news"); if(m) renderNews(/^\d+$/.test(m[1])?"issue-"+m[1]:m[1]); }
+  if(h.startsWith("calendar")){ const m=h.match(/^calendar-(\d{4}-\d{2})(-\d{2})?$/); showView("cal"); if(m){ renderCal(m[1], m[2]?m[1]+m[2]:null); try{history.replaceState(null,"","#"+h);}catch(e){} } }
+  else if(h.startsWith("news")){ const m=h.match(/^news-(.+)$/); showView("news"); if(m) renderNews(/^\d+$/.test(m[1])?"issue-"+m[1]:m[1]); }
   else { if(view!=="tracker") showView("tracker"); if(h!==current) select(h); } }
 window.addEventListener("hashchange",route);
 route();

@@ -41,3 +41,8 @@ New visitors get **Auto (seasonal)**, which picks a theme from the date. Picking
 | Dec | Christmas (Dec 1–26) |
 
 The date logic lives in `window.mtSeason` in the `<head>` of `index.html`. Add `?theme=<id>` to the URL to preview any theme.
+
+## Calendar and update sources
+
+- **Calendar** (`#calendar`, or `#calendar-2026-11` / `#calendar-2026-11-30`): a month grid of every recorded release. Several releases from one project on the same day are combined into one entry.
+- **Where updates come from**: `data/sources.js` lists where each project is tracked (GitHub, GitLab, itch.io, Steam, GameBanana, website) and flags projects that also post news on Discord. Projects not listed fall back to their repo or link.

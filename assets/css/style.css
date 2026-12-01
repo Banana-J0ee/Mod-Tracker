@@ -286,3 +286,49 @@ footer{font-family:"Share Tech Mono",monospace;color:var(--dim);letter-spacing:.
 .nl-sign{margin-top:30px;padding-top:18px;border-top:1px dashed var(--line);color:var(--muted);font-style:italic}
 .nl-sign b{font:12px "Share Tech Mono",monospace;font-style:normal;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
 @media (max-width:700px){.nl-body{padding:22px 18px}.nl-mast{padding:24px 18px 18px}.nl-story{grid-template-columns:1fr}.nl-story .pic{min-height:120px}}
+
+/* ---------- Where updates come from ---------- */
+.thumb{position:relative}
+.srcb{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;align-items:center;font:600 10.5px/1 "Share Tech Mono",monospace;letter-spacing:.06em;
+  color:#fff;background:rgba(6,10,28,.72);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 8px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.srcb i{font-style:normal;color:#c7b8ff}
+.srcbox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(20,28,70,.35)}
+.srch{font:800 11.5px Orbitron,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.srcrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;margin:6px 0}
+.srcrow a.pill:hover{text-decoration:none;border-color:var(--accent)}
+.pill.src-discord{color:#c7b8ff;border-color:rgba(160,140,255,.5)}
+.srcwarn{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.45}
+
+/* ---------- Release calendar ---------- */
+.cal-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 2px}
+.cal-nav h2{margin:0;min-width:220px}
+.cal-nav button{font:16px/1 sans-serif;color:var(--text);background:rgba(20,28,70,.6);border:1px solid var(--line);border-radius:999px;width:38px;height:38px;cursor:pointer}
+.cal-nav button:hover:not(:disabled){border-color:var(--accent)}
+.cal-nav button:disabled{opacity:.3;cursor:default}
+.cal-mast .nl-issues{margin-top:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-wd{text-align:center;font:700 11px Orbitron,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:4px 0}
+.cal-day{min-height:104px;border:1px solid var(--line);border-radius:12px;padding:6px;background:rgba(20,28,70,.3);display:flex;flex-direction:column;gap:4px;min-width:0}
+.cal-day.empty{visibility:hidden}
+.cal-day:not(.has){opacity:.55}
+.cal-day.has{cursor:pointer;background:rgba(24,34,86,.6)}
+.cal-day.has:hover{border-color:rgba(140,190,255,.6)}
+.cal-day.today{box-shadow:inset 0 0 0 1px var(--accent)}
+.cal-day.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 16px rgba(90,209,255,.35)}
+.cal-num{display:flex;justify-content:space-between;align-items:center;font:700 13px "Share Tech Mono",monospace;color:var(--text)}
+.cal-count{font:700 10.5px "Share Tech Mono",monospace;color:#fff;background:var(--accent);border-radius:99px;padding:1px 7px}
+.cal-chip{display:flex;align-items:center;gap:5px;min-width:0;font-size:11.5px;line-height:1.2;color:var(--text)}
+.cal-chip .t{flex:none;width:22px;height:14px;border-radius:3px;background-size:cover;background-position:center}
+.cal-chip .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-more{font-size:11px;color:var(--muted)}
+.cal-foot{margin:12px 2px 0;font-size:12.5px;color:var(--muted)}
+.nl-newc .cal-v{font:12px "Share Tech Mono",monospace;color:var(--accent)!important;margin-top:2px}
+@media (max-width:640px){
+  .cal-grid{gap:3px}
+  .cal-day{min-height:52px;padding:4px;border-radius:8px}
+  .cal-chip,.cal-more{display:none}
+  .cal-num{flex-direction:column;gap:4px;font-size:12px}
+  .cal-nav h2{min-width:0;font-size:20px!important}
+  .cal-wd{font-size:9px;letter-spacing:.05em}
+}
+.thumb small.srcb{position:absolute;left:8px;bottom:8px;margin:0;text-transform:none;font:600 10.5px/1 "Share Tech Mono",monospace;letter-spacing:.06em;text-shadow:none}
