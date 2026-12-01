@@ -193,19 +193,44 @@ function renderCal(ym, day){
   v.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{ showView("tracker"); select(b.dataset.open,true); }));
 }
 
+/* ---------- Tracker sort: recent (default) or grouped by franchise ---------- */
+const SORT_KEY="mt-sort";
+let sortMode="recent"; try{ if(localStorage.getItem(SORT_KEY)==="franchise") sortMode="franchise"; }catch(e){}
+function applySort(mode, save){
+  sortMode = mode==="franchise" ? "franchise" : "recent";
+  const grid=document.getElementById("overview");
+  if(current) document.getElementById("projects").appendChild(document.getElementById(current));
+  grid.querySelectorAll(".ov-h").forEach(h=>h.remove());
+  const card = id => grid.querySelector(`.ov[data-go="${id}"]`);
+  if(sortMode==="recent"){ PROJECTS.forEach(p=>grid.appendChild(card(p.id))); }
+  else {
+    const groups={}; PROJECTS.forEach(p=>{ const f=(typeof FRANCHISE!=="undefined"&&FRANCHISE[p.id])||"Other"; (groups[f]||(groups[f]=[])).push(p); });
+    Object.keys(groups).sort((a,b)=> a==="Other"?1:b==="Other"?-1:a.localeCompare(b)).forEach(f=>{
+      const h=document.createElement("div"); h.className="ov-h nl-h"; h.innerHTML=`${f}<span class="ov-hn">${groups[f].length}</span>`; grid.appendChild(h);
+      groups[f].forEach(p=>grid.appendChild(card(p.id)));   // PROJECTS is newest-first, so each group stays newest-first
+    });
+  }
+  document.querySelectorAll(".sortpick button").forEach(b=>b.classList.toggle("on",b.dataset.sort===sortMode));
+  if(save){ try{ localStorage.setItem(SORT_KEY,sortMode); }catch(e){} }
+  place();
+}
+document.querySelectorAll(".sortpick button").forEach(b=>b.addEventListener("click",()=>applySort(b.dataset.sort,true)));
+applySort(sortMode);
+
 let view="tracker";
 function showView(v){
   view=v;
+  document.querySelector(".sortpick").hidden = v!=="tracker";
   document.getElementById("view-tracker").hidden = v!=="tracker";
   document.getElementById("view-news").hidden = v!=="news";
   document.getElementById("view-cal").hidden = v!=="cal";
   document.querySelector("footer").hidden = v!=="tracker";
-  document.querySelectorAll(".views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  document.querySelectorAll(".views > button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   if(v==="news"){ select(null); try{history.replaceState(null,"","#news");}catch(e){} window.scrollTo({top:0}); }
   else if(v==="cal"){ select(null); renderCal(calYM); try{history.replaceState(null,"","#calendar");}catch(e){} window.scrollTo({top:0}); }
   else if(!current){ try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} }
 }
-document.querySelectorAll(".views button").forEach(b=>b.addEventListener("click",()=>{ showView(b.dataset.v); if(b.dataset.v==="news") b.querySelector(".dot")?.remove(); }));
+document.querySelectorAll(".views > button").forEach(b=>b.addEventListener("click",()=>{ showView(b.dataset.v); if(b.dataset.v==="news") b.querySelector(".dot")?.remove(); }));
 renderNews(NEWS[0].id);
 
 function route(){ const h=location.hash.slice(1);

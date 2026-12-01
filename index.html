@@ -35,6 +35,7 @@ if(t==="auto")t=mtSeason();if(t!=="ps2"){document.documentElement.classList.add(
   <button data-v="tracker" class="on" role="tab">Tracker</button>
   <button data-v="cal" role="tab">Calendar</button>
   <button data-v="news" role="tab">Newsletter<span class="dot" title="New issue"></span></button>
+  <div class="sortpick" role="group" aria-label="Sort projects"><span class="lbl">Sort</span><button data-sort="recent" class="on">Recent</button><button data-sort="franchise">Franchise</button></div>
 </nav>
 <div id="view-tracker">
 <div class="overview" id="overview"></div>
@@ -53,6 +54,7 @@ if(t==="auto")t=mtSeason();if(t!=="ps2"){document.documentElement.classList.add(
 <script src="newsletters/monthly-2026-11.js"></script>
 <script src="data/sources.js"></script>
 <script src="data/linkcheck.js"></script>
+<script src="data/franchises.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/themes.js"></script>
 
