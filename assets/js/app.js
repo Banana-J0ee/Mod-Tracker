@@ -39,11 +39,11 @@ document.getElementById("projects").innerHTML = PROJECTS.map(p=>{
       <div class="row"><span class="pill ver">${p.releases[0].v}</span><a class="pill" href="${p.link||'https://github.com/'+p.repo}">${p.source||'GitHub'} ↗</a></div></div>
     <p class="blurb">${p.blurb}</p>
     <div class="statusbox">${p.status}</div>
-    ${srcBox(p)}
     <div class="tabs"><button class="tab on" data-t="f">Main features</button><button class="tab" data-t="u">Recent updates</button></div>
     <div class="pane" data-p="f"><div class="feat">${feats}</div>${roster}
       ${p.coming?`<div class="coming"><b>Coming next:</b> ${p.coming}</div>`:""}</div>
     <div class="pane" data-p="u" hidden>${rels}</div>
+    ${srcBox(p)}
   </section>`;
 }).join("");
 
