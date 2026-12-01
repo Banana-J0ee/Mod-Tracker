@@ -8,9 +8,7 @@ PROJECTS.sort((a,b)=> b.releases[0].date.localeCompare(a.releases[0].date));
 
 document.getElementById("overview").innerHTML = PROJECTS.map(p=>{
   const r=p.releases[0], fresh=daysAgo(r.date)<=7;
-  const srcs=sourcesFor(p), main=srcs.find(x=>x.type!=="discord")||srcs[0], dc=srcs.some(x=>x.type==="discord");
-  const badge=`<small class="srcb">${SOURCE_TYPES[main.type].label}${dc?'<i title="Also posts news on Discord, which the tracker can\'t read">+ Discord</i>':''}</small>`;
-  const art = p.img ? `<div class="thumb" style="background-image:url('${p.img}')">${badge}</div>` : `<div class="thumb ph" style="${phColor(p.id)}"><span>${p.name}</span>${badge}</div>`;
+  const art = p.img ? `<div class="thumb" style="background-image:url('${p.img}')"></div>` : `<div class="thumb ph" style="${phColor(p.id)}"><span>${p.name}</span></div>`;
   return `<div class="ov" role="button" tabindex="0" data-go="${p.id}">${art}
     <h3>${p.name}</h3>
     <div class="latest"><div class="row">${(()=>{const age=daysAgo(p.lastActivity||r.date); return fresh?'<span class="pill new">NEW</span>':age>100?'<span class="pill dormant">DORMANT</span>':age>14?'<span class="pill quiet">QUIET</span>':'<span class="pill recent">RECENT</span>';})()}<span class="pill ver">${r.v}</span><span class="pill">${ago(r.date)}</span></div></div></div>`;
