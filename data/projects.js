@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-11-30";
+const CHECKED="2026-12-03";
 
 const PROJECTS = [
 {
@@ -62,6 +62,11 @@ const PROJECTS = [
   ],
   coming:"Known issue: a delay after downloading updates on Linux isn't fixed yet. Longer term: a full campaign check, Steam Deck sign-off, and story co-op graduating from beta.",
   releases:[
+    {v:"v0.8.0-mapmaker.3",date:"2026-12-01",title:"MapMaker Preview update, and launchers 1.8.2 – 1.8.4",
+     lead:"Another MapMaker Preview build, plus three launcher updates. The stable game is still v0.7.2.",
+     highlights:["MapMaker Preview: better previews and controls, and more reliable custom map downloads.","Launcher 1.8.2 spots new game and Preview builds while it stays open, and gains the MapMaker controls.","Launchers 1.8.3 – 1.8.4: clearer offline setup, and an option to play offline when an update check fails."],
+     heads:["The MapMaker Preview is opt-in; everyone in a match needs the same Preview build."],
+     fixes:[]},
     {v:"v0.8.0-mapmaker.1",date:"2026-11-30",title:"MapMaker Preview: bigger maps, shared online with music",
      lead:"An opt-in preview build of an expanded MapMaker. The stable version is still v0.7.2, which comes bundled.",
      highlights:["<b>Bigger maps:</b> raise MapMaker's original limits in the launcher settings, with an editor that fits wide screens.","<b>Custom maps online:</b> hosts can pick saved maps for Community, Private and LAN matches, and guests can accept or decline.","Hosts can share a map's custom music (up to 64 MB) for the session.","Export and import map files with their music, plus separate keyboard and mouse hints in the editor."],
@@ -574,7 +579,8 @@ const PROJECTS = [
     ["Saves","Autosave plus 100 manual slots, and import or export with PCSX2 memory cards."],
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
-  coming:"Next: bug fixes from player reports, then the Time Trial beta.",
+  coming:"On main since v0.11.0: a fix for music looping in levels. Next: bug fixes from player reports, then the Time Trial beta.",
+  lastActivity:"2026-12-03",
   releases:[
     {v:"v0.11.0",date:"2026-11-28",title:"Subtitles and the jetpack's N. Hanced treatment",
      lead:"NuWorld now has subtitles, and the jetpack levels get tighter, faster controls.",
@@ -626,7 +632,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-11-24",
+  lastActivity:"2026-12-02",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -640,6 +646,11 @@ const PROJECTS = [
   ],
   coming:"Steady fixes on main, including run-ahead work. Linux and macOS are still experimental.",
   releases:[
+    {v:"v0.5.6",date:"2026-12-01",title:"0.5.5 – 0.5.6: online fixes, crash fixes and smoother offline play",
+     lead:"Two updates in one day: fixes for how online matches end and for crashes, then a hotfix that restores offline frame rates.",
+     highlights:["Online matches no longer end as a disconnection (with no results and a leaver penalty) when the other player's game finishes first.","The most common offline crash is fixed.","<b>0.5.6:</b> offline matches no longer stutter: in one test, 53 to 60 fps at a 60 fps cap."],
+     heads:["Update from the launcher's Update button. If it says you're already up to date, download the new OpenSmash.exe, replace yours and press Update."],
+     fixes:["Updates failing when the OpenSmash folder was moved or copied from another PC","Offline stutter introduced in 0.5.5"]},
     {v:"v0.5.4",date:"2026-11-27",title:"0.5.0 – 0.5.4: one account, three regions, less lag",
      lead:"The biggest update yet: one shared account with SSBU Arena, official lobbies on three continents, much lower input lag, then four quick fix releases.",
      highlights:["<b>One account with SSBU Arena:</b> sign in once in the launcher (Discord). Epic Online Services is gone, and matches go through the project's own relays.","Official lobbies in Europe, North America and now <b>South America</b>.","Mastery Points (GMP) replace GSP, with per-fighter leaderboards on the website.","Rollback: input is sent a frame earlier (shallower rollbacks), a smarter Auto input delay, and an in-match ping overlay.","Battle Arena IDs work again."],
@@ -725,6 +736,11 @@ const PROJECTS = [
   ],
   coming:"Releases are landing several times a day, mostly battle fixes, Android polish and more online options.",
   releases:[
+    {v:"0.8.14",date:"2026-12-03",title:"0.8.11 – 0.8.14: better models, safer saves and battle fixes",
+     lead:"Four more releases, mostly fixes for the Gen 5-7 pack, saves and older PCs.",
+     highlights:["Ultra Sun / Ultra Moon packs remade (twice): Kyogre, Ho-Oh and shiny Gen 4 Pokémon look right, and Gen 5-7 Pokémon can learn their proper TMs and tutor moves.","<b>Safer saves:</b> every save is written in one step, so a power cut can't leave half a file, and backups restore all or nothing.","Pokédex per playthrough, the prize desk in every language, and Android texture packs.","Randomizer: the trainer level option now raises Shadow Pokémon too."],
+     heads:["Remake the Ultra Sun / Ultra Moon packs in the launcher (Extra assets) to get the model fixes."],
+     fixes:["Crash when a trapping move (like Magma Storm) hits","An Unown battle freeze","Online double battles","Old Intel graphics and Android issues"]},
     {v:"0.8.10",date:"2026-11-30",title:"0.8.2 – 0.8.10: home-network play, XG options and a pile of battle fixes",
      lead:"Nine releases in three days. The headline is local play: two PCs on the same Wi-Fi can now battle and trade without the internet.",
      highlights:["<b>Same-network play</b> for battles and trades, with automatic discovery (0.8.10).","Gen 5-7 online rooms, plus more level-up moves for Gen 4 to 7 Pokémon (0.8.4 – 0.8.6).","Pokémon XG: a level cap choice, critical captures and Mega Evolution fixes, so Megas stay Mega (0.8.4 – 0.8.7).","European discs are now supported (0.8.7).","Fitted shiny colours and real shiny models, Mega Rayquaza, and Battle Bingo fixed (0.8.2 – 0.8.8).","Android: a disc picker, finished touch buttons, and readable letters on phones that showed blocks."],
@@ -791,7 +807,7 @@ const PROJECTS = [
   img:"assets/img/sc2.jpg",
   game:"Soulcalibur II (Xbox) · Windows, macOS, Linux, Android",
   blurb:"A native port of Soulcalibur II made by statically recompiling the Xbox version. Its headline feature is all three console exclusives in one game: Spawn from the Xbox disc, plus Link and Heihachi converted on your PC from your own GameCube and PS2 discs. It adds a training mode, rollback online play, widescreen and a free camera.",
-  status:"<b>Beta, very active:</b> started Nov 2, with releases every few days. The Xbox disc (USA or European) is all you need to play. Link and Heihachi are optional extras from your own GameCube and PS2 discs.",
+  status:"<b>1.0, and still very active:</b> started Nov 2 and left beta on Nov 30. You need your own USA Xbox disc image. Link and Heihachi are optional extras built from your own GameCube and PS2 discs. The main platforms are macOS, Linux and Steam Deck; the Windows build is marked untested by the developer.",
   features:[
     ["Spawn, Link & Heihachi","All three guests in every mode, with their models, moves, voices, art and endings."],
     ["Training","Hit boxes, frame data with a frame meter, input display, combo readout, a recording dummy and save states."],
@@ -800,9 +816,14 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"In the code for the next release: a Direct3D 11 renderer option on Windows, 5.1 surround sound, a tabbed in-game menu, Link's GameCube music, and the guests in Team Battle and Records.",
-  lastActivity:"2026-11-30",
+  coming:"Nothing announced after 1.0 yet. Expect fixes as more people play it.",
+  lastActivity:"2026-12-03",
   releases:[
+    {v:"1.0.0",date:"2026-11-30",title:"1.0: out of beta",
+     lead:"The first release out of beta, bringing everything that was waiting in the code.",
+     highlights:["<b>New in-game menu</b> in tabs.","<b>5.1 surround sound</b>, and a Direct3D 11 renderer on Windows.","The picture fills the screen's height, and the select and versus screens keep their proper shape in widescreen.","Link and Heihachi now appear in the Records, Team Battle and Weapon Master's shops, and Link has his own Zelda theme.","An app icon, and builds for macOS, Linux and Steam Deck, Windows and Android."],
+     heads:["Rebuild the guest characters after updating; the launcher asks.","The developer notes the Windows build hasn't been tried on a Windows PC yet."],
+     fixes:[]},
     {v:"0.8.0-beta.1",date:"2026-11-27",title:"0.7.0 – 0.8.0: guests in Survival, and proper widescreen menus",
      lead:"Link and Heihachi finally show up in Survival, Time Attack and Extra Arcade, and widescreen menus stop stretching.",
      highlights:["Assign each gamepad to a player in the launcher. A Steam Deck's own controls can be set to Not used.","Link and Heihachi now appear in Extra Survival, Extra Time Attack and Extra Arcade, on their own stage, as on GameCube and PS2.","In widescreen, menus and select screens now show in 4:3 with black sides, so portraits aren't squashed; fights stay 16:9."],
@@ -891,7 +912,7 @@ const PROJECTS = [
   name:"BLACK (2006) Recomp",
   repo:"portingpete/Black-2006-Recomp",
   img:"assets/img/black.jpg",
-  lastActivity:"2026-11-22",
+  lastActivity:"2026-12-02",
   game:"BLACK (Xbox, 2006) · Windows (Linux via Wine/Proton)",
   blurb:"A Windows recompilation of Criterion's shooter BLACK, made from the original Xbox release. It has a Direct3D 11 renderer, keyboard and mouse, XInput controllers and video settings. A launcher copies your own disc, installs the build tools and compiles the game on your PC.",
   status:"<b>Experimental alpha:</b> the last release was alpha.5 (Oct 22), but work continues on main (latest Nov 22). Only the original Xbox release is supported, not PS2. Building takes several minutes and an internet connection the first time.",
@@ -902,7 +923,7 @@ const PROJECTS = [
     ["Gameplay options","Bullet damage, enemy health, instant-kill headshots and optional secondary objectives."],
     ["Add to Steam","Adds the built game to your Steam library."]
   ],
-  coming:"Recent work on main includes a portable launcher command line. Experimental ray tracing and split screen are in progress.",
+  coming:"Recent work on main (Dec 2): custom missions with a guide, optional red hit effects, HUD that keeps its shape on wide screens, and a sturdier Linux installer.",
   releases:[
     {v:"alpha.5",date:"2026-10-22",title:"BLACK Launcher",
      lead:"A graphical launcher to import your disc, build and play.",
@@ -978,7 +999,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-11-28",
+  lastActivity:"2026-12-03",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -990,8 +1011,13 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"Recent work on main: faster installs and updates, and support for CPUs without FMA3.",
+  coming:"Work continues on main every few days.",
   releases:[
+    {v:"v0.9.6",date:"2026-12-02",title:"Lower input lag and smoother frame pacing",
+     lead:"Faster installs, less input lag and frame pacing fixes.",
+     highlights:["A late tick start cuts input lag.","Frame pacing fixes, plus a debug overlay.","Much faster first installs and updates.","Works properly on CPUs without FMA3."],
+     heads:[],
+     fixes:["Interrupted macOS setup updates","L and R on the raphnet classic controller adapter"]},
     {v:"v0.9.5",date:"2026-11-23",title:"Correctness and speed",
      lead:"Under-the-hood fixes to the translator and runtime, plus faster translation.",
      highlights:["Simple button mappings are saved per controller port."],
@@ -1008,7 +1034,7 @@ const PROJECTS = [
   id:"mkw100",
   name:"MKW100",
   repo:"vinichenzo279-wq/mkw100",
-  lastActivity:"2026-11-28",
+  lastActivity:"2026-12-02",
   game:"Mario Kart Wii (PAL) · Windows",
   blurb:"A fork of WiiCompiled built for giant offline races: up to 255 racers in VS, Team VS, Battle and Grand Prix. It can also build versions of popular Mario Kart Wii mods that support huge fields, including Retro Rewind (up to 160 racers), Item Fever, Insane Kart Wii, Formula Kart Wii and 8-player split screen.",
   status:"<b>Active, offline only.</b> There are no releases: you build it on your PC from an installed WiiCompiled (with its full build kit), the .NET SDK and Git. Daily work. The newest changes make Item Fever's items work past 12 racers.",
@@ -1019,7 +1045,7 @@ const PROJECTS = [
     ["Long races","1 to 99 laps, and Lap KO modes."],
     ["Split screen","2 to 4 local players (5 to 8 with the 8-player build), with CPUs filling the field."]
   ],
-  coming:"Recent work: Item Fever's freeze, Penguin Suit, Pull Star and Boo items made to work past 12 racers.",
+  coming:"Recent work: merged WiiCompiled 0.9.5, Thunder Cloud and Retro Rewind + Item Fever items working past 12 racers, and CPU character skins from Retro Rewind or Character Expansion.",
   releases:[
     {v:"main",date:"2026-11-27",title:"Item Fever, Insane Kart and 8-player split screen",
      lead:"A busy week of updates in the code (the project doesn't publish releases).",
@@ -1031,7 +1057,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-11-30",
+  lastActivity:"2026-12-02",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1042,7 +1068,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Time Trial practice mode is being finished and cleaned up.",
+  coming:"Time Trial practice fixes (a checkpoint freeze), full time gaps in online Time Trial splits, and fixes for Grand Prix and an online random scenario seed.",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1099,8 +1125,8 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"In the code for the next release: a fast-forward button, the game's Options menu opening the port's settings, a rebuilt Hall of Fame, and Android and touch fixes.",
-  lastActivity:"2026-11-30",
+  coming:"Version 0.2.8 is being prepared (its release notes are already in the code): one-screen versions of the Town Map, Pokédex, PC boxes and C-Gear pages, battle maps that use less memory, and progress on the experimental Switch and Vita builds.",
+  lastActivity:"2026-12-03",
   releases:[
     {v:"0.2.7",date:"2026-11-26",title:"Mod manager and RetroAchievements",
      lead:"Hotfixes, an in-game mod manager, RecompLauncher support and RetroAchievements.",
@@ -1178,7 +1204,7 @@ const PROJECTS = [
   repo:"openkumite/openkumite",
   game:"Tekken 3 (PS1), plus Tekken 2, Tekken Tag Tournament (PS2) and more · Windows, macOS, Linux, Android, browser",
   blurb:"An open-source 3D fighting game engine, written in Rust, that plays Tekken 3 as the original does, converted from your own PS1 disc. It isn't an emulator: the game data is turned into standard files and run by its own engine, natively or in a web browser. Optional packs add Tekken 2's fighters, Tekken 3's arcade stages, Counter-Strike levels as arenas, and Tekken Tag Tournament from your PS2 disc as a game of its own. It has local and online play with rollback netcode.",
-  status:"<b>Very active:</b> started in late October, with releases every few days (v0.7.2 on Nov 29). Accuracy is checked against the original games, frame for frame in places. You need your own Tekken 3 disc image (USA); the game converts it in about a minute. There's also a browser version, and builds for Android.",
+  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.7.5 on Dec 3). Accuracy is checked against the original games, frame for frame in places. You need your own Tekken 3 disc image (USA); the game converts it in about a minute. There's also a browser version, and builds for Android.",
   features:[
     ["Tekken 3, faithfully","Arcade, VS, Team Battle, Time Attack, Survival, Tekken Force, Practice and more, matched closely to the PS1."],
     ["Optional packs","Tekken 2's fighters join the roster, the arcade version's 3D stages replace the flat backdrops, and Counter-Strike levels become arenas and Force stages."],
@@ -1190,6 +1216,11 @@ const PROJECTS = [
   ],
   coming:"Releases are landing every few days, mostly accuracy work on Tekken 3 and Tekken Tag and fixes from testers.",
   releases:[
+    {v:"v0.7.5",date:"2026-12-03",title:"0.7.3 – 0.7.5: shadows everywhere and lighting like the originals",
+     lead:"Three releases: browser fixes, a big look-and-feel pass, then Tekken Tag win pose fixes.",
+     highlights:["<b>Shadows everywhere:</b> every fighter casts a shadow on every arena of every game, by default.","<b>Lighting like the originals</b> on Tekken 3's arcade stages and Tekken 2's floors (Hong Kong's neon lights the fighters red and green).","Tekken 3: Fight Count and Round Time options work, win poses play to the end, and King's helicopter flies by after the round as in the arcade.","Tekken Tag in the browser: each fight gets its own arena again."],
+     heads:[],
+     fixes:["Tekken Tag's graphics options screen showing black","Partner win poses distorting faces in Tekken Tag","Xiaoyu's school uniform doing the wrong win pose"]},
     {v:"v0.7.2",date:"2026-11-29",title:"Browser fix and A NEW CHALLENGER",
      lead:"The browser version works again, and a second player can now join an Arcade run mid-game.",
      highlights:["The browser version draws again: since v0.6.0 it showed only a black screen in Chrome, Edge and Safari.","<b>A NEW CHALLENGER:</b> in Tekken 3 and Tekken Tag, player 2 presses START to join an Arcade run, and the winner carries on."],
@@ -1257,8 +1288,12 @@ const PROJECTS = [
     ["Graphics options","Higher frame rates, widescreen and a performance HUD."],
     ["Auto-updater","The client updates itself, and there's an offline mode and a guest login."]
   ],
-  coming:"New community tracks keep arriving: Arcade (Nov 27) is the newest, and Skater's Retreat and Cubic Circuit were updated this week.",
+  coming:"New community tracks keep arriving: Crop Circles (Nov 30) is the newest, and Cortex Vortex was updated on Dec 3.",
   releases:[
+    {v:"Track updates",date:"2026-12-03",title:"New track Crop Circles, and Cortex Vortex updated",
+     lead:"No new client, but the track list keeps moving.",
+     highlights:["<b>New:</b> Crop Circles by Late_One (Nov 30).","<b>Updated:</b> Cortex Vortex by Lockheart to v1.2.0 (Dec 3), one of the site's best-rated tracks at 9.2/10."],
+     heads:[],fixes:[]},
     {v:"Track updates",date:"2026-11-29",title:"New track Arcade, and two tracks updated",
      lead:"No new client this month, but the track list keeps moving (from the site's track activity page).",
      highlights:["<b>New:</b> Arcade by PanchoPew (Nov 27) and Gossamer's Castle by Anfrost (Nov 2).","<b>Updated:</b> Skater's Retreat by Boxic to v1.1.1 (Nov 29), now with Relic Race, CTR Challenge, Arcade and Ring Rally, and Cubic Circuit by MisterM to v1.1.2 (Nov 26)."],
@@ -1316,6 +1351,10 @@ const PROJECTS = [
   ],
   coming:"November alone added the Garden of Tranquility and Elemental Workshop II quests, Mort'ton's shade catacombs, underwater areas and a new scaling XP rate option.",
   releases:[
+    {v:"master",date:"2026-12-01",title:"More Treasure Trails clues and armour sounds",
+     lead:"A quieter few days in the server code that singleplayer is built from.",
+     highlights:["Sextant, chart and watch, plus more Treasure Trails coordinate clues.","Armour-specific block sounds."],
+     heads:[],fixes:[]},
     {v:"master",date:"2026-11-30",title:"November: two new quests and Mort'ton's shades",
      lead:"A busy month in the server code, which singleplayer is built from (the project doesn't publish version numbers).",
      highlights:["New quests: Garden of Tranquility and Elemental Workshop II.","Mort'ton's shade catacombs with shade burning, and populated underwater areas.","A new 'scaling' XP rate option.","Brimhaven Dungeon NPCs now walk around, the fletching skillcape has its effect, and two new Treasure Trails map clues."],
@@ -1402,8 +1441,13 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"There's no formal roadmap. In progress on main: Kunimitsu II's back-turned attacks restored and hit range improved (her weapon grip is a known separate issue).",
+  coming:"There's no formal roadmap. Work continues on main almost daily.",
   releases:[
+    {v:"v0.9.1",date:"2026-12-03",title:"0.9.0 – 0.9.1: Golden Fist Launcher, six languages and Gon",
+     lead:"The launcher gets a new name and a new look, the game can be played in six more languages, and Gon from Tekken 3 joins the added fighters.",
+     highlights:["<b>Golden Fist Launcher</b> replaces Ultimate Launcher: one program for Linux and Windows, styled like the game's menus, fully usable with a controller (including on Steam Deck).","<b>One button updates everything:</b> the launcher, the game build and your added fighters.","<b>Game languages:</b> French, German, Italian, Spanish, Russian and Polish, and the launcher itself in seven languages.","<b>Gon</b> from Tekken 3 joins (from your own Tekken 3 disc), plus your own player name in the game and subtitles for added fighters.","Fighters page: Add All Owned in one click, Tekken 8 DLC fighters in their own group, and portraits."],
+     heads:["0.9.1: on Linux with an AMD card and Mesa 26.3, update the launcher and then let it rebuild the game to fix a crash after the title screen."],
+     fixes:["Crash right after the title screen on Linux with AMD graphics (Mesa 26.3)","Team Battle, Mushroom Battle and Tekken Ball with added fighters","The Windows launcher's missing icon"]},
     {v:"v0.8.0",date:"2026-11-24",title:"Customize for added fighters",
      lead:"20 added fighters can now wear TTT2's shop outfits, fitted to their own bodies, and memory use is far lower.",
      highlights:["<b>CUSTOMIZE for added fighters:</b> every human-sized one can wear the shop's upper and lower body outfits, with colours, PAINT and five saved slots each. No hair or head items yet.","PAINT works without a Wii U GamePad: mouse, touch screen, or controller.","Added fighters keep their own rank and win/loss record.","Azazel can crouch and guard normally, and roars instead of using Lars's voice.","A second round of beta-tester fixes for Clive Rosfield and Miary Zo."],
