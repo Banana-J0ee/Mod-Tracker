@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-03";
+const CHECKED="2026-12-04";
 
 const PROJECTS = [
 {
@@ -579,9 +579,14 @@ const PROJECTS = [
     ["Saves","Autosave plus 100 manual slots, and import or export with PCSX2 memory cards."],
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
-  coming:"On main since v0.11.0: a fix for music looping in levels. Next: bug fixes from player reports, then the Time Trial beta.",
+  coming:"Next: more bug fixes from player reports, then the Time Trial beta.",
   lastActivity:"2026-12-03",
   releases:[
+    {v:"v0.11.1",date:"2026-12-03",title:"Retuned N. Hanced movement and stronger relic colours",
+     lead:"Bug fixes and new default values for N. Hanced movement on Crash and the plane.",
+     highlights:["New N. Hanced defaults for Crash: a lower jump, longer but slower slides with gentler steering, and no double jump at any height.","The plane's shots can now fly faster and further (Tornado Alley, Atmospheric Pressure).","Sapphire and gold relics get stronger colours with Enhanced gems and relics."],
+     heads:["Your saved settings keep their old values. Press N. Hanced at the top of any N. Hanced Movement panel to take the new ones."],
+     fixes:["Fog in Fahrenheit Frenzy's X-ray sequences","Music looping in levels"]},
     {v:"v0.11.0",date:"2026-11-28",title:"Subtitles and the jetpack's N. Hanced treatment",
      lead:"NuWorld now has subtitles, and the jetpack levels get tighter, faster controls.",
      highlights:["<b>Subtitles:</b> on under Settings > Audio > Subtitles, and optionally on the title screen too. Built by community member brigandier.","<b>Jetpack movement</b> (Fahrenheit Frenzy, Ice Station Bandicoot): quicker acceleration and braking, faster flight, a faster turnaround, and the rotor now breaks crates above Crash.","Every boss pad in the Warp Room shows its own boss, and warp pads in Warp Rooms 1 to 5 have new, sharper previews. You can add your own as PNGs.","Coco can double jump once you've earned it (can be turned off).","New glider options: speed (150% by default) and fire rate."],
@@ -632,7 +637,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-12-02",
+  lastActivity:"2026-12-04",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -646,6 +651,11 @@ const PROJECTS = [
   ],
   coming:"Steady fixes on main, including run-ahead work. Linux and macOS are still experimental.",
   releases:[
+    {v:"v0.5.7",date:"2026-12-04",title:"New Play page and ranked 1v1 through SSBU Arena",
+     lead:"The launcher gets a proper Play page, and ranked matches arrive through a companion app.",
+     highlights:["<b>Play page:</b> Play Vanilla, Play Modded, or Host / Join a private room by code.","<b>Ranked 1v1:</b> a Ranked card installs and updates SSBU Arena next to OpenSmash, using the same game files and account.","The launcher explains SSBU Arena's error codes and offers fixes."],
+     heads:["Update from the launcher's Update button."],
+     fixes:["Right-clicking a setting's list closing the launcher","Window drawing errors closing the launcher"]},
     {v:"v0.5.6",date:"2026-12-01",title:"0.5.5 – 0.5.6: online fixes, crash fixes and smoother offline play",
      lead:"Two updates in one day: fixes for how online matches end and for crashes, then a hotfix that restores offline frame rates.",
      highlights:["Online matches no longer end as a disconnection (with no results and a leaver penalty) when the other player's game finishes first.","The most common offline crash is fixed.","<b>0.5.6:</b> offline matches no longer stutter: in one test, 53 to 60 fps at a 60 fps cap."],
@@ -687,6 +697,11 @@ const PROJECTS = [
   ],
   coming:"Fixes for specific setups keep landing daily, such as dual-GPU laptops and older game versions.",
   releases:[
+    {v:"1.2.35",date:"2026-12-04",title:"1.2.34 – 1.2.35: trophies, cheats and launcher fixes",
+     lead:"A round of tested launcher fixes, then a feature update with trophies and an in-game cheats menu.",
+     highlights:["<b>Trophies:</b> local PlayStation-style trophy tracking with a Trophies tab in the launcher and in-game unlock pop-ups.","<b>Cheats and an F10 menu:</b> optional jump height, infinite glide, invincibility, movement speed and coin multiplier, switchable in game.","Set the window size separately from the render resolution.","1.2.34: nine launcher and build fixes for Windows and Linux, including keeping settings when update checks finish."],
+     heads:["Update from the launcher's Update button; settings and saves are kept."],
+     fixes:["Linux not remembering windowed mode or custom display sizes","Shader preparation using a different environment from the game"]},
     {v:"1.2.33",date:"2026-11-29",title:"1.2.32 – 1.2.33: new launcher look and 20 community fixes",
      lead:"A redesigned black and blue launcher, then a big batch of community fixes aimed at 4 to 6-core CPUs and AMD graphics.",
      highlights:["<b>New launcher (1.2.32):</b> slim icon rail, full-window key art read from your own game files, and a big Play button. Settings and saves carry over.","<b>20 community fixes (1.2.33):</b> crash and memory-pressure fixes, less CPU spinning, smarter CPU use on 4 and 6-core chips, and faster async staging on AMD.","DualSense speaker volume setting, and DLSS now recognised on RTX workstation cards."],
@@ -816,7 +831,7 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"Nothing announced after 1.0 yet. Expect fixes as more people play it.",
+  coming:"Since 1.0 on main: Weapon Master's guest opponents, including their place in the European release, and Link's item weapons.",
   lastActivity:"2026-12-03",
   releases:[
     {v:"1.0.0",date:"2026-11-30",title:"1.0: out of beta",
@@ -1125,8 +1140,8 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"Version 0.2.8 is being prepared (its release notes are already in the code): one-screen versions of the Town Map, Pokédex, PC boxes and C-Gear pages, battle maps that use less memory, and progress on the experimental Switch and Vita builds.",
-  lastActivity:"2026-12-03",
+  coming:"Version 0.2.8 is being prepared: one-screen versions of the Town Map, Pokédex, PC boxes and C-Gear pages, story scenes that work on wide screens, battle maps that use less memory, and progress on the experimental Switch and Vita builds.",
+  lastActivity:"2026-12-04",
   releases:[
     {v:"0.2.7",date:"2026-11-26",title:"Mod manager and RetroAchievements",
      lead:"Hotfixes, an in-game mod manager, RecompLauncher support and RetroAchievements.",
@@ -1214,7 +1229,8 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"Releases are landing every few days, mostly accuracy work on Tekken 3 and Tekken Tag and fixes from testers.",
+  coming:"Big news on main: Tekken 4 is being added (Survival and Practice modes so far, checked frame by frame against the PS2), and Virtua Fighter 4 Evolution (PS2) has arrived as a fourth main game in alpha. Neither is in a release yet.",
+  lastActivity:"2026-12-04",
   releases:[
     {v:"v0.7.5",date:"2026-12-03",title:"0.7.3 – 0.7.5: shadows everywhere and lighting like the originals",
      lead:"Three releases: browser fixes, a big look-and-feel pass, then Tekken Tag win pose fixes.",
