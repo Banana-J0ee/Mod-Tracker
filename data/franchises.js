@@ -19,5 +19,6 @@ const FRANCHISE = {
   "tf2-classified":"Team Fortress 2", "mann-vs-zombies":"Team Fortress 2",
   "portal-reloaded":"Portal",
   "better-than-adventure":"Minecraft",
+  "legacy-unbound":"Gauntlet",
   "kh1-recom":"Kingdom Hearts", "khdays-port":"Kingdom Hearts"
 };

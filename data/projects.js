@@ -1538,5 +1538,30 @@ const PROJECTS = [
      lead:"The first downloadable launcher (AppImage), which builds the game on your PC from your own Wii U files.",
      highlights:["The AppImage launcher runs on any x86-64 CPU and older distros."],heads:[],fixes:[]}
   ]
+},
+{
+  id:"legacy-unbound",
+  name:"Legacy Unbound",
+  repo:"trailerparktycoon/Legacy-Unbound",
+  game:"Gauntlet Dark Legacy (Xbox) · Windows, Linux & Steam Deck, macOS (Apple Silicon), Switch (homebrew)",
+  blurb:"An unofficial native port of Gauntlet Dark Legacy, the 2002 Midway dungeon crawler, made from the original Xbox version and built on a decompilation of the game. You play from your own US Xbox disc image or its extracted files, with no emulator, on Windows, Linux and the Steam Deck, Apple Silicon Macs and a homebrew Switch.",
+  status:"<b>Beta, just launched:</b> the source went public on Nov 26 and 0.9.0 is the first release (Dec 4). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
+  features:[
+    ["Widescreen & 60 fps","Real widescreen with more of the world at the sides, and 60 fps from frames drawn between the game's own, so it still plays exactly like the original."],
+    ["The game's movies","The opening, level and boss movies and the ending play as on the Xbox."],
+    ["HD textures","The launcher makes an upscaled texture pack from your own disc, for PC and Switch."],
+    ["Four players","Up to four on one screen, with button remapping for each player in the game's own menus."],
+    ["Crossplay","Two to four PCs, Macs, Steam Decks or Switches in any mix, over a LAN or online with room codes and a public room list."],
+    ["Updates itself","The launcher or start screen offers new releases, and saves and settings are kept separate."]
+  ],
+  coming:"Nothing announced yet. Known issues: unsigned builds trigger SmartScreen and Gatekeeper warnings, and a Switch that sleeps more than 20 seconds drops out of a multiplayer game.",
+  lastActivity:"2026-12-04",
+  releases:[
+    {v:"0.9.0",date:"2026-12-04",title:"First release (beta)",
+     lead:"The first public build: one download each for Windows, Linux and the Steam Deck, Apple Silicon Macs and the Switch.",
+     highlights:["<b>Native on four platforms:</b> Windows 10/11, Linux and the Steam Deck, macOS 13+ on Apple Silicon, and Switch with Atmosphère.","Widescreen, 60 fps, higher resolutions, anti-aliasing and the game's movies.","<b>HD textures</b> made from your own disc by the launcher.","<b>Crossplay</b> for up to four players on a LAN or online, with each player keeping their own saved characters.","Updates install themselves and never touch saves, settings or game files."],
+     heads:["Bring your own US Xbox disc image (gdl.iso) or extracted files; other releases won't work.","Builds are unsigned, so Windows and macOS warn the first time you run them."],
+     fixes:[]}
+  ]
 }
 ];

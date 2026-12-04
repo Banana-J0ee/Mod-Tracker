@@ -3,6 +3,6 @@
    Each entry: {url, reason, since}. Moved links are fixed in the project data instead of listed here. */
 const LINKCHECK = {
   checked: "2026-12-04",
-  links: 94,
+  links: 95,
   dead: {}
 };
