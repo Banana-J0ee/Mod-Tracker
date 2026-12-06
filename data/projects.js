@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-04";
+const CHECKED="2026-12-06";
 
 const PROJECTS = [
 {
@@ -60,7 +60,8 @@ const PROJECTS = [
     ["Enhanced textures","An optional 2× texture pack based on the original art."],
     ["Launcher with channels","Stable, Preview and Beta channels. It updates itself and keeps your saves."]
   ],
-  coming:"Known issue: a delay after downloading updates on Linux isn't fixed yet. Longer term: a full campaign check, Steam Deck sign-off, and story co-op graduating from beta.",
+  coming:"On main: the last black bars removed from campaign cinematics, and launcher 1.8.5 prepared. Known issue: a delay after downloading updates on Linux. Longer term: a full campaign check, Steam Deck sign-off, and story co-op graduating from beta.",
+  lastActivity:"2026-12-04",
   releases:[
     {v:"v0.8.0-mapmaker.3",date:"2026-12-01",title:"MapMaker Preview update, and launchers 1.8.2 – 1.8.4",
      lead:"Another MapMaker Preview build, plus three launcher updates. The stable game is still v0.7.2.",
@@ -458,8 +459,14 @@ const PROJECTS = [
     ["Third-party add-ons","Other people's add-ons can be built in. TMST's add-on brings a jukebox, photo mode, tournament mode and Tekken 2 content."],
     ["Quality of life","Everything unlocked, arcade difficulty levels, 16:9 fixes, steadier 3D (no texture swim), Steam Deck and Android builds."]
   ],
-  coming:"More TTT endings, PS2 hit sparks for the rest of the cast, and <b>Devil Jin with his Tekken 5 moveset</b>.",
+  coming:"More Tekken 5 DR fighters now that Devil Jin has opened the DR page, more TTT endings, and PS2 hit sparks for the rest of the cast.",
+  lastActivity:"2026-12-05",
   releases:[
+    {v:"v1.6.0",date:"2026-12-05",title:"Devil Jin, the arcade's 2D art and round-by-round music",
+     lead:"Devil Jin joins from Tekken 5: Dark Resurrection, Paul gets his DR moveset, two more TTT endings, and the arcade's look and music.",
+     highlights:["<b>Devil Jin</b>, the first Tekken 5 DR fighter, on a new DARK RESURRECTION page of the character select, with his lasers and wings, made from your PSP disc and TTT arcade ROM.","<b>Paul's DR moveset</b> as a third choice on his MOVESET card, and a <b>DR BALANCE</b> option that brings DR moves in line with Tekken Tag (on by default).","<b>Ganryu's and Unknown's TTT endings:</b> thirteen endings in all.","<b>The arcade's 2D art</b> (fonts, timer, logo, character select) and <b>round-by-round music</b> that moves on each round, as on the arcade.","A screen shape for every display (4:3, 16:10 or 16:9), and the announcer calls your fighter's name."],
+     heads:["Coming from 1.5.x: copy the new files over your install and click Update & play. The rebuild takes about 5 minutes (up to 8 on a slower PC), about a minute without the DR content.","Android: build the APK in your 1.5.1 install's folder to keep its signing key, or Android refuses the update."],
+     fixes:[]},
     {v:"v1.5.1",date:"2026-11-14",title:"Devil's ending, HD faces and a Tetsujin makeover",
      lead:"Devil's TTT ending, Tekken 3's cast in HD at character select, a proper Tetsujin, and a long list of fixes from player reports. A same-day follow-up fixed a crash on Continue.",
      highlights:["Devil's TTT ending in TTT Cinematics, with his arcade wings: twelve endings in all.","HD faces for Tekken 3's cast at character select, cut from the arcade portraits in your tekken3.zip.","<b>Tetsujin makeover:</b> Yoshimitsu's sword on his borrowed moves, a tail like Mokujin's, a metal shine, and TTT's announcer voice.","The CPU's TTT characters now wear their costumes too, and Xiaoyu's hidden costume can come up at random.","The setup window fits small screens."],
@@ -696,7 +703,13 @@ const PROJECTS = [
     ["Mods","A mods folder, and ZArchive (app0.zar) dumps work as well as normal ones."]
   ],
   coming:"Fixes for specific setups keep landing daily, such as dual-GPU laptops and older game versions.",
+  lastActivity:"2026-12-05",
   releases:[
+    {v:"1.2.36",date:"2026-12-05",title:"Fixed 1080p and 4K render modes, and a long list of fixes",
+     lead:"New render-resolution choices, a 540p preset for handhelds, and fixes for controllers, updates, uninstalling and startup errors.",
+     highlights:["<b>Render profiles:</b> Dynamic, Fixed 1080p, or Fixed 4K with a 50–100% render scale, on Windows and Linux.","A <b>960×540 preset</b> for handhelds and mid-range cards.","Frame Generation can be unlocked on RTX 30-series cards (allowRtx30FgOverride).","<b>Play-AstroBot.bat</b> starts the game directly, and all five cheats are available in RecompLauncher."],
+     heads:["Some fixes (AMD cheat compatibility, the Shift+F2 render overlay and VSync pacing) are in the Linux build now, with the Windows runtime rebuild still to come."],
+     fixes:["Twin-Frog Gloves trigger on Windows and Linux","Access denied errors when uninstalling","Rebuild keeps saves and mods but clears the stale shader cache","Clear messages for missing-DLL startup errors (0xC0000135 / 0xC0000139)","OBS's Vulkan capture layer breaking shader preparation"]},
     {v:"1.2.35",date:"2026-12-04",title:"1.2.34 – 1.2.35: trophies, cheats and launcher fixes",
      lead:"A round of tested launcher fixes, then a feature update with trophies and an in-game cheats menu.",
      highlights:["<b>Trophies:</b> local PlayStation-style trophy tracking with a Trophies tab in the launcher and in-game unlock pop-ups.","<b>Cheats and an F10 menu:</b> optional jump height, infinite glide, invincibility, movement speed and coin multiplier, switchable in game.","Set the window size separately from the render resolution.","1.2.34: nine launcher and build fixes for Windows and Linux, including keeping settings when update checks finish."],
@@ -749,8 +762,13 @@ const PROJECTS = [
     ["Pokémon XG","Plays the fan game XG from your own copy, with separate saves."],
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
-  coming:"Releases are landing several times a day, mostly battle fixes, Android polish and more online options.",
+  coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
   releases:[
+    {v:"0.8.16",date:"2026-12-04",title:"0.8.15 – 0.8.16: Android start, a battle freeze and Seed Flare",
+     lead:"Fixes for Android, stat-changing moves and battle graphics, then a Linux download fix.",
+     highlights:["Android: 0.8.14 closing on Play on some phones is fixed, plus a freeze on some Snapdragon phones with Android 15.","The HD texture maker no longer writes broken pictures, and remakes bad ones it made earlier.","The Purified count on the save screen now includes the extra Shadow Pokémon.","Bug reports can leave out the (very large) session recording.","0.8.16: the Linux download has its model makers and HD texture maker back."],
+     heads:["Online: 0.8.14 and later can battle each other, but 0.8.13 and earlier can't, so everyone who plays online should update."],
+     fixes:["Stat-changing moves (like Acid Spray) freezing battles with move packs","A Pokémon showing another picture on its body in battle","Seed Flare lowering accuracy instead of Sp. Def"]},
     {v:"0.8.14",date:"2026-12-03",title:"0.8.11 – 0.8.14: better models, safer saves and battle fixes",
      lead:"Four more releases, mostly fixes for the Gen 5-7 pack, saves and older PCs.",
      highlights:["Ultra Sun / Ultra Moon packs remade (twice): Kyogre, Ho-Oh and shiny Gen 4 Pokémon look right, and Gen 5-7 Pokémon can learn their proper TMs and tutor moves.","<b>Safer saves:</b> every save is written in one step, so a power cut can't leave half a file, and backups restore all or nothing.","Pokédex per playthrough, the prize desk in every language, and Android texture packs.","Randomizer: the trainer level option now raises Shadow Pokémon too."],
@@ -795,8 +813,8 @@ const PROJECTS = [
     ["Launcher","Installs and repairs, manages saves and shaders, adds the game to Steam with library artwork, and now updates itself."],
     ["Verified installs","Every one of the game's 2,799 files is checked against a verified dump during install."]
   ],
-  coming:"Broader testing toward a stable release.",
-  lastActivity:"2026-11-28",
+  coming:"beta.7 is being prepared: automatic Windows HDR (the game turns Windows' HDR on while its own HDR is on) with Medium as the default, and a Linux launcher that tries the next renderer instead of closing.",
+  lastActivity:"2026-12-05",
   releases:[
     {v:"0.2.0-beta.6",date:"2026-11-28",title:"The official v1.01 update, one-step install and a Character Store",
      lead:"The game's one official update now plays on Cubic.Heroes, and installing is a single step.",
@@ -831,9 +849,14 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"Since 1.0 on main: Weapon Master's guest opponents, including their place in the European release, and Link's item weapons.",
-  lastActivity:"2026-12-03",
+  coming:"Since 1.1.0 on main: borderless full screen and launcher tweaks (a Start up card and a close button that works in full screen).",
+  lastActivity:"2026-12-05",
   releases:[
+    {v:"1.1.0",date:"2026-12-04",title:"Weapon Master guests, a CRT mode and widescreen fixes",
+     lead:"Link and Heihachi as Weapon Master opponents, a cheat to open all of Weapon Master, the game on a real CRT, and many widescreen and online fixes.",
+     highlights:["<b>Weapon Master:</b> Link and Heihachi now turn up as opponents too, with their discs added.","<b>Unlock Weapon Master</b> cheat in the in-game menu: every chapter and stage, leaving characters, weapons and the Museum as they are.","Link and Heihachi now have places in the rankings and records.","Lizardman, Assassin and Berserker get their own scenes at the end of Arcade.","Output to a real CRT TV."],
+     heads:["Rebuild the guest characters after updating; the launcher asks.","The Windows build is still marked untested by the developer."],
+     fixes:["Online matches that only connected when the other player hosted","Squished fighters and pictures in widescreen, and the 4:3 jump at the start of fights","The chapel camera after beating Inferno with Link or Heihachi"]},
     {v:"1.0.0",date:"2026-11-30",title:"1.0: out of beta",
      lead:"The first release out of beta, bringing everything that was waiting in the code.",
      highlights:["<b>New in-game menu</b> in tabs.","<b>5.1 surround sound</b>, and a Direct3D 11 renderer on Windows.","The picture fills the screen's height, and the select and versus screens keep their proper shape in widescreen.","Link and Heihachi now appear in the Records, Team Battle and Weapon Master's shops, and Link has his own Zelda theme.","An app icon, and builds for macOS, Linux and Steam Deck, Windows and Android."],
@@ -993,7 +1016,13 @@ const PROJECTS = [
     ["Quality of life","Adjustable minimap, FPS counter, hold Tab to fast-forward, 21:9 menus, and extra courses from Mario Kart 64 Amped Up and Deluxe."]
   ],
   coming:"In development and not released yet: widescreen menu artwork and more character-set switches.",
+  lastActivity:"2026-12-05",
   releases:[
+    {v:"v0.975",date:"2026-12-05",title:"ZA WARUDO, Shadow, and two new modes",
+     lead:"A time-stop item, a new racer, two modes from Amped Up, and a pile of local-play options.",
+     highlights:["<b>ZA WARUDO:</b> an optional time-stop item with its own spawn settings; several racers can stop time in the same freeze.","<b>Shadow the Hedgehog</b> joins the Ricky Gameplays character pack.","<b>Balloon Race and Elimination Mode</b> from Amped Up (both in beta).","Custom lap counts, a rear-view camera (Left C), racer names on screen and an option to hide the standings portraits."],
+     heads:["Online is still in beta."],
+     fixes:["Race restart positions","The single-player standings display","Track details on several courses"]},
     {v:"v0.97",date:"2026-11-28",title:"Jotaro, DIO and 128-racer Battles",
      lead:"New characters, bigger Battles, and volume controls (Windows only).",
      highlights:["<b>Jotaro and DIO</b> join the roster, with select-screen animations, voice lines and race portraits.","Battle supports up to 128 racers, with separate controls for extra racers.","Track music and player voice volume controls (voices up to 10x)."],
@@ -1014,7 +1043,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-03",
+  lastActivity:"2026-12-05",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1026,7 +1055,7 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"Work continues on main every few days.",
+  coming:"On main since 0.9.6: Discord friend room invites.",
   releases:[
     {v:"v0.9.6",date:"2026-12-02",title:"Lower input lag and smoother frame pacing",
      lead:"Faster installs, less input lag and frame pacing fixes.",
@@ -1049,10 +1078,10 @@ const PROJECTS = [
   id:"mkw100",
   name:"MKW100",
   repo:"vinichenzo279-wq/mkw100",
-  lastActivity:"2026-12-02",
+  lastActivity:"2026-12-06",
   game:"Mario Kart Wii (PAL) · Windows",
   blurb:"A fork of WiiCompiled built for giant offline races: up to 255 racers in VS, Team VS, Battle and Grand Prix. It can also build versions of popular Mario Kart Wii mods that support huge fields, including Retro Rewind (up to 160 racers), Item Fever, Insane Kart Wii, Formula Kart Wii and 8-player split screen.",
-  status:"<b>Active, offline only.</b> There are no releases: you build it on your PC from an installed WiiCompiled (with its full build kit), the .NET SDK and Git. Daily work. The newest changes make Item Fever's items work past 12 racers.",
+  status:"<b>Active, now going online.</b> There are no releases: you build it on your PC from an installed WiiCompiled (with its full build kit), the .NET SDK and Git. Daily work. The newest changes add online lobbies past 12 players and a server you can host yourself.",
   features:[
     ["255 racers","VS, Team VS (2-12 teams), Balloon Battle and Grand Prix with up to 255 racers, and points scaled to the field."],
     ["Mod builds","Retro Rewind (160 racers), Item Fever 1.1.2, Retro Rewind + Item Fever (experimental), Insane Kart Wii, Formula Kart Wii and 8-player split screen."],
@@ -1060,8 +1089,13 @@ const PROJECTS = [
     ["Long races","1 to 99 laps, and Lap KO modes."],
     ["Split screen","2 to 4 local players (5 to 8 with the 8-player build), with CPUs filling the field."]
   ],
-  coming:"Recent work: merged WiiCompiled 0.9.5, Thunder Cloud and Retro Rewind + Item Fever items working past 12 racers, and CPU character skins from Retro Rewind or Character Expansion.",
+  coming:"Online play past 12 racers is the current focus: lobby, results and VR screens for Worldwide races.",
   releases:[
+    {v:"main",date:"2026-12-06",title:"Online races past 12 players",
+     lead:"A burst of online work in the code (the project doesn't publish releases).",
+     highlights:["<b>Online lobbies and race rooms past 12 players</b>, with lobby views, group totals and a working race-end camera.","<b>Worldwide races</b> score VR, and newcomers can join between races.","Host your own server: a standalone mkw100-server, plus Host-OnlineServer.cmd and Play-Online.cmd.","Series totals kept across races, and the track vote's roulette plays out."],
+     heads:["Still built from source: you need an installed WiiCompiled with its build kit, the .NET SDK and Git."],
+     fixes:["Item redo rolls restart from the seed each race"]},
     {v:"main",date:"2026-11-27",title:"Item Fever, Insane Kart and 8-player split screen",
      lead:"A busy week of updates in the code (the project doesn't publish releases).",
      highlights:["<b>Item Fever 1.1.2</b> builds, alone or combined with Retro Rewind, with its items working in races past 12.","Insane Kart Wii 3.4.1 as its own build.","8-player split screen: 5 to 8 local players race with CPUs past 12.","Laps up to 99, a CPU difficulty slider, and Lap KO past lap 12."],
@@ -1072,7 +1106,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-02",
+  lastActivity:"2026-12-05",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1083,7 +1117,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Time Trial practice fixes (a checkpoint freeze), full time gaps in online Time Trial splits, and fixes for Grand Prix and an online random scenario seed.",
+  coming:"A competitive mode is being built (first version on Dec 5), and team results now show disconnected teammates.",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1140,9 +1174,14 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"Version 0.2.8 is being prepared: one-screen versions of the Town Map, Pokédex, PC boxes and C-Gear pages, story scenes that work on wide screens, battle maps that use less memory, and progress on the experimental Switch and Vita builds.",
-  lastActivity:"2026-12-04",
+  coming:"Work continues daily on one-screen menus, real-map battles and the experimental Switch and Vita builds.",
+  lastActivity:"2026-12-06",
   releases:[
+    {v:"0.2.9",date:"2026-12-06",title:"0.2.8 – 0.2.9: ROM hacks, mods and smoother Windows play",
+     lead:"Two releases in a day: ROM hack and translation support with bigger modding, then fixes for a battle freeze and Windows stutter.",
+     highlights:["<b>ROM hacks and fan translations</b> of a supported language now play, and damaged dumps are labelled in Settings.","Modding for custom Pokémon and battle effects, <b>unlimited save slots</b> and rebindable fast-forward.","One-screen upgrades, faster loading and big speed-ups on Switch and PS Vita.","The launcher scales properly at 1080p, 1440p and 4K.","0.2.9: drifting clouds past the map's edge at the Pokémon League on wide screens, and the gender mark on the nickname screen."],
+     heads:[],
+     fixes:["A short freeze after the first move of a battle with the Smart Trainers mod","30–75 ms stutters on 64-bit Windows from the system timer","The DS item list flashing in the one-screen Y menu"]},
     {v:"0.2.7",date:"2026-11-26",title:"Mod manager and RetroAchievements",
      lead:"Hotfixes, an in-game mod manager, RecompLauncher support and RetroAchievements.",
      highlights:["<b>In-game Mod Manager</b> on the title menu: browse, install and update mods from the official list.","Switch between Black and White from the title menu without restarting.","Catching a new species shows a proper Pokédex registration screen.","A redesigned on-screen keyboard, and RetroAchievements support."],
@@ -1545,7 +1584,7 @@ const PROJECTS = [
   repo:"trailerparktycoon/Legacy-Unbound",
   game:"Gauntlet Dark Legacy (Xbox) · Windows, Linux & Steam Deck, macOS (Apple Silicon), Switch (homebrew)",
   blurb:"An unofficial native port of Gauntlet Dark Legacy, the 2002 Midway dungeon crawler, made from the original Xbox version and built on a decompilation of the game. You play from your own US Xbox disc image or its extracted files, with no emulator, on Windows, Linux and the Steam Deck, Apple Silicon Macs and a homebrew Switch.",
-  status:"<b>Beta, just launched:</b> the source went public on Nov 26 and 0.9.0 is the first release (Dec 4). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
+  status:"<b>Beta, moving fast:</b> the source went public on Nov 26 and four releases have followed since Dec 4 (latest 0.9.3). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
   features:[
     ["Widescreen & 60 fps","Real widescreen with more of the world at the sides, and 60 fps from frames drawn between the game's own, so it still plays exactly like the original."],
     ["The game's movies","The opening, level and boss movies and the ending play as on the Xbox."],
@@ -1555,8 +1594,13 @@ const PROJECTS = [
     ["Updates itself","The launcher or start screen offers new releases, and saves and settings are kept separate."]
   ],
   coming:"Nothing announced yet. Known issues: unsigned builds trigger SmartScreen and Gatekeeper warnings, and a Switch that sleeps more than 20 seconds drops out of a multiplayer game.",
-  lastActivity:"2026-12-04",
+  lastActivity:"2026-12-05",
   releases:[
+    {v:"0.9.3",date:"2026-12-05",title:"0.9.1 – 0.9.3: portable mode and HD textures from gdl.iso",
+     lead:"Three updates in two days: clearer errors, all eight save slots online, then portable mode and simpler HD textures.",
+     highlights:["<b>HD textures straight from gdl.iso:</b> no need to extract the disc first.","<b>Portable mode:</b> put portable.txt next to the game and it keeps saves and settings beside it (handy on a USB stick).","Release notes now show before every update.","0.9.2: online and on LAN, every player gets all 8 of their save slots.","0.9.1: the launcher checks gdl.iso first, and Mac and Linux say what's missing instead of closing silently."],
+     heads:["0.9.3 plays online and on LAN with 0.9.2. Saves and settings carry over."],
+     fixes:[]},
     {v:"0.9.0",date:"2026-12-04",title:"First release (beta)",
      lead:"The first public build: one download each for Windows, Linux and the Steam Deck, Apple Silicon Macs and the Switch.",
      highlights:["<b>Native on four platforms:</b> Windows 10/11, Linux and the Steam Deck, macOS 13+ on Apple Silicon, and Switch with Atmosphère.","Widescreen, 60 fps, higher resolutions, anti-aliasing and the game's movies.","<b>HD textures</b> made from your own disc by the launcher.","<b>Crossplay</b> for up to four players on a LAN or online, with each player keeping their own saved characters.","Updates install themselves and never touch saves, settings or game files."],
