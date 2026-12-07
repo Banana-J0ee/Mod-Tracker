@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-06";
+const CHECKED="2026-12-07";
 
 const PROJECTS = [
 {
@@ -587,8 +587,13 @@ const PROJECTS = [
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
   coming:"Next: more bug fixes from player reports, then the Time Trial beta.",
-  lastActivity:"2026-12-03",
+  lastActivity:"2026-12-06",
   releases:[
+    {v:"v0.11.2",date:"2026-12-06",title:"Christmas in the Warp Room",
+     lead:"A seasonal update: the Warp Room dresses up for December.",
+     highlights:["From December 1 to 31, snow falls in the Warp Room, the hub gets a frosty white tint, and presents are scattered around it.","The menu selection flashes red, green and yellow instead of orange and blue."],
+     heads:["The season follows your computer's date. Turn it off under F1 > Debug > Holiday changes."],
+     fixes:[]},
     {v:"v0.11.1",date:"2026-12-03",title:"Retuned N. Hanced movement and stronger relic colours",
      lead:"Bug fixes and new default values for N. Hanced movement on Crash and the plane.",
      highlights:["New N. Hanced defaults for Crash: a lower jump, longer but slower slides with gentler steering, and no double jump at any height.","The plane's shots can now fly faster and further (Tornado Alley, Atmospheric Pressure).","Sapphire and gold relics get stronger colours with Enhanced gems and relics."],
@@ -702,8 +707,8 @@ const PROJECTS = [
     ["Launcher","Picks settings for your PC on first start, auto-updates, and works with RecompLauncher (including Big Picture mode)."],
     ["Mods","A mods folder, and ZArchive (app0.zar) dumps work as well as normal ones."]
   ],
-  coming:"Fixes for specific setups keep landing daily, such as dual-GPU laptops and older game versions.",
-  lastActivity:"2026-12-05",
+  coming:"1.2.37 is being prepared: controller routing and XeSS fixes, lower overhead when cheats are off, DualSense speaker volume, and a fix for Steam's shader layer slowing pipelines.",
+  lastActivity:"2026-12-07",
   releases:[
     {v:"1.2.36",date:"2026-12-05",title:"Fixed 1080p and 4K render modes, and a long list of fixes",
      lead:"New render-resolution choices, a 540p preset for handhelds, and fixes for controllers, updates, uninstalling and startup errors.",
@@ -813,9 +818,14 @@ const PROJECTS = [
     ["Launcher","Installs and repairs, manages saves and shaders, adds the game to Steam with library artwork, and now updates itself."],
     ["Verified installs","Every one of the game's 2,799 files is checked against a verified dump during install."]
   ],
-  coming:"beta.7 is being prepared: automatic Windows HDR (the game turns Windows' HDR on while its own HDR is on) with Medium as the default, and a Linux launcher that tries the next renderer instead of closing.",
-  lastActivity:"2026-12-05",
+  coming:"Broader testing toward a stable release.",
+  lastActivity:"2026-12-06",
   releases:[
+    {v:"0.2.0-beta.7",date:"2026-12-06",title:"HDR, depth of field and new graphics settings",
+     lead:"Optional real HDR output that turns Windows' HDR on by itself, plus new graphics options and fixes for two temples.",
+     highlights:["<b>HDR output</b> (off by default): HDR10 or scRGB, with an HDR brightness setting and HDR highlights (Medium by default) taken from the game's own high-range lighting.","<b>Windows turns HDR on by itself</b> while the game's HDR is on, and back off when the game ends.","<b>Depth of field strength</b> from 0 to 100%, and fewer stripes in the blur above 720p.","New graphics settings: Sharp scaling, up to 16x anisotropic filtering, High shadow detail and ambient occlusion.","Every boss now runs at the original's 30 updates a second at any frame rate."],
+     heads:["A pre-release for testing: keep your saves backed up.","Ambient occlusion is meant for desktop graphics cards."],
+     fixes:["The blinding light at the Flame Temple and the water and lava in the Flame and Aqua Temples","The Linux launcher closing at start-up when OpenGL (GLX) is refused"]},
     {v:"0.2.0-beta.6",date:"2026-11-28",title:"The official v1.01 update, one-step install and a Character Store",
      lead:"The game's one official update now plays on Cubic.Heroes, and installing is a single step.",
      highlights:["<b>v1.01 support (optional):</b> 51 more characters, including Sackboy, a better New Game+, easier Dash Circuit times and the missing gallery art. The launcher fetches Sony's official package and checks it. You can switch between v1.00 and v1.01 at any time.","<b>One install, one run:</b> pick the version up front and everything happens in one go. Going straight to v1.01 takes about 45% less time.","A simpler two-step install page, and you can choose or drop your disc folder in the launcher.","<b>Characters page and Character Store:</b> keep your custom heroes from saves and files, and browse and download community characters."],
@@ -849,8 +859,8 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"Since 1.1.0 on main: borderless full screen and launcher tweaks (a Start up card and a close button that works in full screen).",
-  lastActivity:"2026-12-05",
+  coming:"On main since 1.1.0: borderless full screen, anisotropic filtering and anti-aliasing on the launcher, Steam Deck speed-ups (compiled shaders kept between launches) and the opening movie's shape in widescreen.",
+  lastActivity:"2026-12-07",
   releases:[
     {v:"1.1.0",date:"2026-12-04",title:"Weapon Master guests, a CRT mode and widescreen fixes",
      lead:"Link and Heihachi as Weapon Master opponents, a cheat to open all of Weapon Master, the game on a real CRT, and many widescreen and online fixes.",
@@ -1106,7 +1116,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-05",
+  lastActivity:"2026-12-06",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1117,7 +1127,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"A competitive mode is being built (first version on Dec 5), and team results now show disconnected teammates.",
+  coming:"A competitive mode is being built (first version on Dec 5), plus fixes for a login leak and the offline Team VS award screen.",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1174,8 +1184,8 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"Work continues daily on one-screen menus, real-map battles and the experimental Switch and Vita builds.",
-  lastActivity:"2026-12-06",
+  coming:"On main since 0.2.9: mod-added species as starters, a fix for Pokémon that faint while trapped turning into Bad Eggs, arrow keys for rotation battles, and a steadier timer on older Windows PCs.",
+  lastActivity:"2026-12-07",
   releases:[
     {v:"0.2.9",date:"2026-12-06",title:"0.2.8 – 0.2.9: ROM hacks, mods and smoother Windows play",
      lead:"Two releases in a day: ROM hack and translation support with bigger modding, then fixes for a battle freeze and Windows stutter.",
@@ -1258,7 +1268,7 @@ const PROJECTS = [
   repo:"openkumite/openkumite",
   game:"Tekken 3 (PS1), plus Tekken 2, Tekken Tag Tournament (PS2) and more · Windows, macOS, Linux, Android, browser",
   blurb:"An open-source 3D fighting game engine, written in Rust, that plays Tekken 3 as the original does, converted from your own PS1 disc. It isn't an emulator: the game data is turned into standard files and run by its own engine, natively or in a web browser. Optional packs add Tekken 2's fighters, Tekken 3's arcade stages, Counter-Strike levels as arenas, and Tekken Tag Tournament from your PS2 disc as a game of its own. It has local and online play with rollback netcode.",
-  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.7.5 on Dec 3). Accuracy is checked against the original games, frame for frame in places. You need your own Tekken 3 disc image (USA); the game converts it in about a minute. There's also a browser version, and builds for Android.",
+  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.7.6 on Dec 6). It now plays Tekken 3 and Tekken Tag, plus Tekken 4 in beta and Virtua Fighter 4 Evolution in alpha. Accuracy is checked against the original games, frame for frame in places. You need your own disc images; the game converts them. There's also a browser version, and builds for Android.",
   features:[
     ["Tekken 3, faithfully","Arcade, VS, Team Battle, Time Attack, Survival, Tekken Force, Practice and more, matched closely to the PS1."],
     ["Optional packs","Tekken 2's fighters join the roster, the arcade version's 3D stages replace the flat backdrops, and Counter-Strike levels become arenas and Force stages."],
@@ -1268,9 +1278,14 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"Big news on main: Tekken 4 is being added (Survival and Practice modes so far, checked frame by frame against the PS2), and Virtua Fighter 4 Evolution (PS2) has arrived as a fourth main game in alpha. Neither is in a release yet.",
-  lastActivity:"2026-12-04",
+  coming:"On main since 0.7.6: experimental Tekken vs. Virtua Fighter 4 crossover matches.",
+  lastActivity:"2026-12-07",
   releases:[
+    {v:"v0.7.6",date:"2026-12-06",title:"Virtua Fighter 4 Evolution (alpha) and Tekken 4 (beta)",
+     lead:"Two new main games: VF4 Evolution in alpha, playable without a Tekken disc, and Tekken 4 in beta.",
+     highlights:["<b>Virtua Fighter 4 Evolution (alpha)</b> stands alone: menus, character select, Arcade, Versus and Free Training, with ring-outs and breakable fences.","VF4 in the <b>browser and on Android</b>: convert your own Evolution disc in the browser, keep it between visits, and play with keyboard, gamepad or touch.","<b>Tekken 4 (beta)</b> joins the game list, with Survival, Practice improvements, throw cameras and stage effects.","Tekken Tag: fixes for Unknown and the final-battle introductions, and Tekken 3's tag modes keep the HUD above all four fighters."],
+     heads:["VF4 is still alpha: Quest, Replay and other modes aren't done, and some cameras, faces and lighting differ from the PS2.","You need your own discs; nothing from the games is included."],
+     fixes:[]},
     {v:"v0.7.5",date:"2026-12-03",title:"0.7.3 – 0.7.5: shadows everywhere and lighting like the originals",
      lead:"Three releases: browser fixes, a big look-and-feel pass, then Tekken Tag win pose fixes.",
      highlights:["<b>Shadows everywhere:</b> every fighter casts a shadow on every arena of every game, by default.","<b>Lighting like the originals</b> on Tekken 3's arcade stages and Tekken 2's floors (Hong Kong's neon lights the fighters red and green).","Tekken 3: Fight Count and Round Time options work, win poses play to the end, and King's helicopter flies by after the round as in the arcade.","Tekken Tag in the browser: each fight gets its own arena again."],
@@ -1405,7 +1420,13 @@ const PROJECTS = [
     ["Your save is yours","If the live server ever shuts down, the team promises to release everyone's saves and a fresh singleplayer build."]
   ],
   coming:"November alone added the Garden of Tranquility and Elemental Workshop II quests, Mort'ton's shade catacombs, underwater areas and a new scaling XP rate option.",
+  lastActivity:"2026-12-07",
   releases:[
+    {v:"master",date:"2026-12-07",title:"Squire, rendering and gardener fixes",
+     lead:"A few small fixes in the server code that singleplayer is built from.",
+     highlights:["The Squire who sends you to and from Pest Control works properly again.","A player rendering bug is fixed.","Gardeners can be talked to again after a regression."],
+     heads:["Refresh singleplayer from the launcher's Singleplayer tab to pick these up."],
+     fixes:[]},
     {v:"master",date:"2026-12-01",title:"More Treasure Trails clues and armour sounds",
      lead:"A quieter few days in the server code that singleplayer is built from.",
      highlights:["Sextant, chart and watch, plus more Treasure Trails coordinate clues.","Armour-specific block sounds."],
@@ -1584,7 +1605,7 @@ const PROJECTS = [
   repo:"trailerparktycoon/Legacy-Unbound",
   game:"Gauntlet Dark Legacy (Xbox) · Windows, Linux & Steam Deck, macOS (Apple Silicon), Switch (homebrew)",
   blurb:"An unofficial native port of Gauntlet Dark Legacy, the 2002 Midway dungeon crawler, made from the original Xbox version and built on a decompilation of the game. You play from your own US Xbox disc image or its extracted files, with no emulator, on Windows, Linux and the Steam Deck, Apple Silicon Macs and a homebrew Switch.",
-  status:"<b>Beta, moving fast:</b> the source went public on Nov 26 and four releases have followed since Dec 4 (latest 0.9.3). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
+  status:"<b>Beta, moving fast:</b> the source went public on Nov 26 and five releases have followed since Dec 4 (latest 0.9.4). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
   features:[
     ["Widescreen & 60 fps","Real widescreen with more of the world at the sides, and 60 fps from frames drawn between the game's own, so it still plays exactly like the original."],
     ["The game's movies","The opening, level and boss movies and the ending play as on the Xbox."],
@@ -1594,8 +1615,13 @@ const PROJECTS = [
     ["Updates itself","The launcher or start screen offers new releases, and saves and settings are kept separate."]
   ],
   coming:"Nothing announced yet. Known issues: unsigned builds trigger SmartScreen and Gatekeeper warnings, and a Switch that sleeps more than 20 seconds drops out of a multiplayer game.",
-  lastActivity:"2026-12-05",
+  lastActivity:"2026-12-06",
   releases:[
+    {v:"0.9.4",date:"2026-12-06",title:"Join games under way, ping and invite links",
+     lead:"A big multiplayer update: you can join a game that has already started, and games that drift out of step fix themselves.",
+     highlights:["<b>Join a game already under way:</b> the new player's game catches up first, then they drop in.","Games that drift out of step <b>fix themselves</b> instead of ending the session, and other players glide into place on slow connections.","<b>Ping in Find a game</b>: the closest rooms come first, and Quick join picks the closest.","<b>Invite links</b> on PC, Mac and Linux: press Ctrl+C (Cmd+C) as host to copy a link to your room.","One-click <b>Make HD textures</b>, and much less CPU use, so laptops and the Steam Deck run cooler."],
+     heads:["Everyone should update: 0.9.4 can't play online or on LAN with 0.9.3 or older."],
+     fixes:["A black box on the title screen on Mac and Switch"]},
     {v:"0.9.3",date:"2026-12-05",title:"0.9.1 – 0.9.3: portable mode and HD textures from gdl.iso",
      lead:"Three updates in two days: clearer errors, all eight save slots online, then portable mode and simpler HD textures.",
      highlights:["<b>HD textures straight from gdl.iso:</b> no need to extract the disc first.","<b>Portable mode:</b> put portable.txt next to the game and it keeps saves and settings beside it (handy on a USB stick).","Release notes now show before every update.","0.9.2: online and on LAN, every player gets all 8 of their save slots.","0.9.1: the launcher checks gdl.iso first, and Mac and Linux say what's missing instead of closing silently."],
