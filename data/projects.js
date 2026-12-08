@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-07";
+const CHECKED="2026-12-08";
 
 const PROJECTS = [
 {
@@ -707,9 +707,14 @@ const PROJECTS = [
     ["Launcher","Picks settings for your PC on first start, auto-updates, and works with RecompLauncher (including Big Picture mode)."],
     ["Mods","A mods folder, and ZArchive (app0.zar) dumps work as well as normal ones."]
   ],
-  coming:"1.2.37 is being prepared: controller routing and XeSS fixes, lower overhead when cheats are off, DualSense speaker volume, and a fix for Steam's shader layer slowing pipelines.",
+  coming:"1.2.39 is out as a pre-release: Bluetooth DualSense motion restored, an updater that works when GitHub's API limits hit, and more Control Centre options. It's held back from the stable updater because of a frame-rate drop that isn't fixed yet.",
   lastActivity:"2026-12-07",
   releases:[
+    {v:"1.2.38",date:"2026-12-07",title:"1.2.37 – 1.2.38: in-game Control Centre, FSR and XeSS restored",
+     lead:"Two stable releases in a day: a big repair release, then a PS5-style Control Centre inside the game.",
+     highlights:["<b>Native in-game Control Centre</b> and console-style activity cards, using the console's own typography and the game's artwork.","1.2.37: the Windows FSR upscaling and frame generation backend missing from 1.2.36 is back, and Intel XeSS is now bundled.","The cheat runtime now works on AMD processors and costs nothing when every cheat is off.","Fixes for DualSense USB speaker volume, memory use and presentation, from nine community pull requests."],
+     heads:["A 1.2.39 pre-release is also out, but its native frame rate is lower than 1.2.38's in the developer's own tests. Stay on 1.2.38 unless you're testing.","Linux gameplay and physical AMD and Intel GPUs weren't tested for 1.2.37."],
+     fixes:["The Windows shader preparation crash on exit (0xC0000409)","A faulty WinMM driver crashing the launcher","Reflex latency reporting and DLSS NGX file paths"]},
     {v:"1.2.36",date:"2026-12-05",title:"Fixed 1080p and 4K render modes, and a long list of fixes",
      lead:"New render-resolution choices, a 540p preset for handhelds, and fixes for controllers, updates, uninstalling and startup errors.",
      highlights:["<b>Render profiles:</b> Dynamic, Fixed 1080p, or Fixed 4K with a 50–100% render scale, on Windows and Linux.","A <b>960×540 preset</b> for handhelds and mid-range cards.","Frame Generation can be unlocked on RTX 30-series cards (allowRtx30FgOverride).","<b>Play-AstroBot.bat</b> starts the game directly, and all five cheats are available in RecompLauncher."],
@@ -769,6 +774,11 @@ const PROJECTS = [
   ],
   coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
   releases:[
+    {v:"0.8.17",date:"2026-12-07",title:"Gen 5-7 Pokémon online, and every form with its own look",
+     lead:"The Gen 5-7 Pokémon can now be used in online rooms, plus a long list of fixes to the Gen 4-7 packs and rules.",
+     highlights:["<b>Gen 5-7 online:</b> free pick, drafts and offers from Gen 1-7, and teams from a save when the room allows it. Both players need the same pack.","Players whose Gen 4 pack came from Battle Revolution and from Ultra Sun / Ultra Moon can now meet online when the data matches.","Every form has its own face and box picture, and Aegislash, Mimikyu, Minior and Zygarde show their alternate forms in battle.","Older Pokémon gain the abilities they got in later generations (109 species).","Randomizer: TM and tutor moves can come from the packs, and a new option gives one Shadow Pokémon per evolution line."],
+     heads:["Make the Gen 5-7 pack again (converter 0.2.16) to get the new pictures and Alolan evolutions.","Players on 0.8.14–0.8.16 are only refused in rooms that use Gen 5-7 Pokémon."],
+     fixes:["21 moves with the wrong target in the Ultra Sun / Ultra Moon Gen 4 pack (Stealth Rock, Trick Room, Roost and more)","The Alola Charm turning Pokémon Alolan that shouldn't be","Crunch and Charge under Gen 4 rules"]},
     {v:"0.8.16",date:"2026-12-04",title:"0.8.15 – 0.8.16: Android start, a battle freeze and Seed Flare",
      lead:"Fixes for Android, stat-changing moves and battle graphics, then a Linux download fix.",
      highlights:["Android: 0.8.14 closing on Play on some phones is fixed, plus a freeze on some Snapdragon phones with Android 15.","The HD texture maker no longer writes broken pictures, and remakes bad ones it made earlier.","The Purified count on the save screen now includes the extra Shadow Pokémon.","Bug reports can leave out the (very large) session recording.","0.8.16: the Linux download has its model makers and HD texture maker back."],
@@ -859,8 +869,8 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"On main since 1.1.0: borderless full screen, anisotropic filtering and anti-aliasing on the launcher, Steam Deck speed-ups (compiled shaders kept between launches) and the opening movie's shape in widescreen.",
-  lastActivity:"2026-12-07",
+  coming:"On main since 1.1.0: <b>Soulcalibur III stages</b> built from your own SC3 disc as a third guest disc, plus Steam Deck speed-ups, borderless full screen, and anti-aliasing and filtering on the launcher.",
+  lastActivity:"2026-12-08",
   releases:[
     {v:"1.1.0",date:"2026-12-04",title:"Weapon Master guests, a CRT mode and widescreen fixes",
      lead:"Link and Heihachi as Weapon Master opponents, a cheat to open all of Weapon Master, the game on a real CRT, and many widescreen and online fixes.",
@@ -925,7 +935,7 @@ const PROJECTS = [
   id:"wipeout-pc",
   name:"WipEout Omega Collection PC",
   repo:"AbdelmoumenDeghbouche/wipeout_pc",
-  lastActivity:"2026-11-28",
+  lastActivity:"2026-12-07",
   game:"WipEout Omega Collection (PS4) · Windows (Linux from source)",
   blurb:"A native PC port of WipEout Omega Collection, which bundles WipEout HD, HD Fury and 2048. The game's code runs directly on your CPU with the PS4 libraries replaced, and graphics translate to Vulkan through shadPS4's video core. You need your own dump of the US or EU version.",
   status:"<b>Playable:</b> menus and races in HD and 2048 run above 60 FPS. Contributions are welcome, and the plan is a new release every Sunday. Last release Nov 14.",
@@ -938,6 +948,11 @@ const PROJECTS = [
   ],
   coming:"Weekly Sunday releases are planned, with community pull requests.",
   releases:[
+    {v:"v0.2.81",date:"2026-12-07",title:"v0.2.78 – v0.2.81: team music, smoother race starts, Intel Arc fix",
+     lead:"The weekly Sunday batch arrived as four releases: new features from contributors, then stutter and Linux fixes.",
+     highlights:["<b>Music for your team:</b> a teams folder in your music folder plays each team's own songs, with per-mode songs too.","<b>Smoother race starts:</b> far less texture uploading in the first seconds of a race (slow frames went from 12 to 5–8 in one test).","A support box in the launcher to send the developer a request, and a freeze report written to user/last_run.log.","Shorter race loads, fewer missing objects, and updates that work on SteamOS.","Linux: Check for updates, and its own data folder (no longer shared with the Knack port)."],
+     heads:["If the picture freezes while the music plays on, wait 30 seconds before Alt+F4 and attach user/last_run.log to an issue."],
+     fixes:["The Intel Arc crash in 2048 Zone races","Stutter while a save profile is chosen (a profiler ran in the background)"]},
     {v:"v0.2.77",date:"2026-11-28",title:"Every dump unlocks everything",
      lead:"Dumps missing a PlayGo file no longer keep HD, Fury and 2048 locked.",
      highlights:["HD, HD Fury and all of 2048 unlock with every dump.","The touchpad skips your own songs in a race, too."],
@@ -960,7 +975,7 @@ const PROJECTS = [
   name:"BLACK (2006) Recomp",
   repo:"portingpete/Black-2006-Recomp",
   img:"assets/img/black.jpg",
-  lastActivity:"2026-12-02",
+  lastActivity:"2026-12-07",
   game:"BLACK (Xbox, 2006) · Windows (Linux via Wine/Proton)",
   blurb:"A Windows recompilation of Criterion's shooter BLACK, made from the original Xbox release. It has a Direct3D 11 renderer, keyboard and mouse, XInput controllers and video settings. A launcher copies your own disc, installs the build tools and compiles the game on your PC.",
   status:"<b>Experimental alpha:</b> the last release was alpha.5 (Oct 22), but work continues on main (latest Nov 22). Only the original Xbox release is supported, not PS2. Building takes several minutes and an internet connection the first time.",
@@ -971,7 +986,7 @@ const PROJECTS = [
     ["Gameplay options","Bullet damage, enemy health, instant-kill headshots and optional secondary objectives."],
     ["Add to Steam","Adds the built game to your Steam library."]
   ],
-  coming:"Recent work on main (Dec 2): custom missions with a guide, optional red hit effects, HUD that keeps its shape on wide screens, and a sturdier Linux installer.",
+  coming:"Recent work on main: a custom campaign slot (Dec 7), custom missions with a guide, optional red hit effects, a HUD that keeps its shape on wide screens, and a sturdier Linux installer.",
   releases:[
     {v:"alpha.5",date:"2026-10-22",title:"BLACK Launcher",
      lead:"A graphical launcher to import your disc, build and play.",
@@ -1053,7 +1068,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-05",
+  lastActivity:"2026-12-08",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1065,7 +1080,7 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"On main since 0.9.6: Discord friend room invites.",
+  coming:"On main since 0.9.6: Discord friend room invites, and a round of speed work (faster translation, fewer mid-frame stalls, quicker texture streaming).",
   releases:[
     {v:"v0.9.6",date:"2026-12-02",title:"Lower input lag and smoother frame pacing",
      lead:"Faster installs, less input lag and frame pacing fixes.",
@@ -1116,7 +1131,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-06",
+  lastActivity:"2026-12-07",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1127,7 +1142,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"A competitive mode is being built (first version on Dec 5), plus fixes for a login leak and the offline Team VS award screen.",
+  coming:"A competitive mode is being built, alongside VR leaderboard work and CPU testing improvements (Dec 7).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1185,7 +1200,7 @@ const PROJECTS = [
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
   coming:"On main since 0.2.9: mod-added species as starters, a fix for Pokémon that faint while trapped turning into Bad Eggs, arrow keys for rotation battles, and a steadier timer on older Windows PCs.",
-  lastActivity:"2026-12-07",
+  lastActivity:"2026-12-08",
   releases:[
     {v:"0.2.9",date:"2026-12-06",title:"0.2.8 – 0.2.9: ROM hacks, mods and smoother Windows play",
      lead:"Two releases in a day: ROM hack and translation support with bigger modding, then fixes for a battle freeze and Windows stutter.",
@@ -1278,8 +1293,8 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"On main since 0.7.6: experimental Tekken vs. Virtua Fighter 4 crossover matches.",
-  lastActivity:"2026-12-07",
+  coming:"v0.7.7 is being prepared: more VF4 combat, training and stage presentation. Also on main: experimental Tekken vs. VF4 crossover matches.",
+  lastActivity:"2026-12-08",
   releases:[
     {v:"v0.7.6",date:"2026-12-06",title:"Virtua Fighter 4 Evolution (alpha) and Tekken 4 (beta)",
      lead:"Two new main games: VF4 Evolution in alpha, playable without a Tekken disc, and Tekken 4 in beta.",
@@ -1358,8 +1373,14 @@ const PROJECTS = [
     ["Graphics options","Higher frame rates, widescreen and a performance HUD."],
     ["Auto-updater","The client updates itself, and there's an offline mode and a guest login."]
   ],
-  coming:"New community tracks keep arriving: Crop Circles (Nov 30) is the newest, and Cortex Vortex was updated on Dec 3.",
+  coming:"New community tracks keep arriving: Crop Circles (Nov 30) is the newest, and Breeze Harbor was updated on Dec 7.",
+  lastActivity:"2026-12-07",
   releases:[
+    {v:"Track updates",date:"2026-12-07",title:"Breeze Harbor updated",
+     lead:"No new client, but another community track got an update.",
+     highlights:["<b>Breeze Harbor</b> by Boxic updated to v1.3.0, playable in Relic Race, CTR Challenge, Arcade and Ring Rally."],
+     heads:[],
+     fixes:[]},
     {v:"Track updates",date:"2026-12-03",title:"New track Crop Circles, and Cortex Vortex updated",
      lead:"No new client, but the track list keeps moving.",
      highlights:["<b>New:</b> Crop Circles by Late_One (Nov 30).","<b>Updated:</b> Cortex Vortex by Lockheart to v1.2.0 (Dec 3), one of the site's best-rated tracks at 9.2/10."],
@@ -1517,7 +1538,8 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"There's no formal roadmap. Work continues on main almost daily.",
+  coming:"On main since 0.9.1: Gon's combat tuning, so his jab strings and repeated inputs give the opponent a chance to act, and his hits react by how long they stun.",
+  lastActivity:"2026-12-07",
   releases:[
     {v:"v0.9.1",date:"2026-12-03",title:"0.9.0 – 0.9.1: Golden Fist Launcher, six languages and Gon",
      lead:"The launcher gets a new name and a new look, the game can be played in six more languages, and Gon from Tekken 3 joins the added fighters.",
