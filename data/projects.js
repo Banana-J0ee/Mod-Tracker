@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-08";
+const CHECKED="2026-12-09";
 
 const PROJECTS = [
 {
@@ -586,8 +586,8 @@ const PROJECTS = [
     ["Saves","Autosave plus 100 manual slots, and import or export with PCSX2 memory cards."],
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
-  coming:"Next: more bug fixes from player reports, then the Time Trial beta.",
-  lastActivity:"2026-12-06",
+  coming:"On main since v0.11.2: the original loading minigame is back, more N. Hanced control changes, and game switches and F1 toggles now come from one settings list. Then the Time Trial beta.",
+  lastActivity:"2026-12-09",
   releases:[
     {v:"v0.11.2",date:"2026-12-06",title:"Christmas in the Warp Room",
      lead:"A seasonal update: the Warp Room dresses up for December.",
@@ -707,8 +707,8 @@ const PROJECTS = [
     ["Launcher","Picks settings for your PC on first start, auto-updates, and works with RecompLauncher (including Big Picture mode)."],
     ["Mods","A mods folder, and ZArchive (app0.zar) dumps work as well as normal ones."]
   ],
-  coming:"1.2.39 is out as a pre-release: Bluetooth DualSense motion restored, an updater that works when GitHub's API limits hit, and more Control Centre options. It's held back from the stable updater because of a frame-rate drop that isn't fixed yet.",
-  lastActivity:"2026-12-07",
+  coming:"1.2.40 is being prepared, combining launcher install guards, new cheats and overlay improvements. The 1.2.39 pre-release is still held back from the stable updater because of a frame-rate drop.",
+  lastActivity:"2026-12-09",
   releases:[
     {v:"1.2.38",date:"2026-12-07",title:"1.2.37 – 1.2.38: in-game Control Centre, FSR and XeSS restored",
      lead:"Two stable releases in a day: a big repair release, then a PS5-style Control Centre inside the game.",
@@ -869,7 +869,7 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"On main since 1.1.0: <b>Soulcalibur III stages</b> built from your own SC3 disc as a third guest disc, plus Steam Deck speed-ups, borderless full screen, and anti-aliasing and filtering on the launcher.",
+  coming:"<b>Soulcalibur III stages</b> are in testing: Linux-only test builds (Dec 8) put 29 SC3 stages on SC2's stage select, built from your own SC3 disc, with ring-outs, ambience and moving textures. Also on main: a feature search in the launcher's Settings and Steam Deck speed-ups.",
   lastActivity:"2026-12-08",
   releases:[
     {v:"1.1.0",date:"2026-12-04",title:"Weapon Master guests, a CRT mode and widescreen fixes",
@@ -1068,7 +1068,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-08",
+  lastActivity:"2026-12-09",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1080,8 +1080,13 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"On main since 0.9.6: Discord friend room invites, and a round of speed work (faster translation, fewer mid-frame stalls, quicker texture streaming).",
+  coming:"On main since 0.9.7: more in-race speed work and fixes for vertex state across display lists.",
   releases:[
+    {v:"v0.9.7",date:"2026-12-08",title:"Discord invites and a round of speed work",
+     lead:"Discord friend room invites, and faster translation and playback.",
+     highlights:["<b>Discord friend room invites</b>.","Faster translation: base translation and build shards now run in one process.","Hot-path optimizations (FMA, paired-single loads, dcbz) and faster THP video playback."],
+     heads:[],
+     fixes:[]},
     {v:"v0.9.6",date:"2026-12-02",title:"Lower input lag and smoother frame pacing",
      lead:"Faster installs, less input lag and frame pacing fixes.",
      highlights:["A late tick start cuts input lag.","Frame pacing fixes, plus a debug overlay.","Much faster first installs and updates.","Works properly on CPUs without FMA3."],
@@ -1131,7 +1136,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-07",
+  lastActivity:"2026-12-08",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1142,7 +1147,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"A competitive mode is being built, alongside VR leaderboard work and CPU testing improvements (Dec 7).",
+  coming:"Competitive mode is filling out: rejoining a competitive lobby, random team colours, and full rooms that stay open a little longer (Dec 8).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1293,8 +1298,8 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"v0.7.7 is being prepared: more VF4 combat, training and stage presentation. Also on main: experimental Tekken vs. VF4 crossover matches.",
-  lastActivity:"2026-12-08",
+  coming:"v0.7.7 is being prepared. Most new work is Tekken 4: arena debris and break sounds, the Laboratory's floor mist, round-result cameras and records. Also on main: experimental Tekken vs. VF4 crossover matches.",
+  lastActivity:"2026-12-09",
   releases:[
     {v:"v0.7.6",date:"2026-12-06",title:"Virtua Fighter 4 Evolution (alpha) and Tekken 4 (beta)",
      lead:"Two new main games: VF4 Evolution in alpha, playable without a Tekken disc, and Tekken 4 in beta.",
@@ -1441,8 +1446,13 @@ const PROJECTS = [
     ["Your save is yours","If the live server ever shuts down, the team promises to release everyone's saves and a fresh singleplayer build."]
   ],
   coming:"November alone added the Garden of Tranquility and Elemental Workshop II quests, Mort'ton's shade catacombs, underwater areas and a new scaling XP rate option.",
-  lastActivity:"2026-12-07",
+  lastActivity:"2026-12-09",
   releases:[
+    {v:"master",date:"2026-12-09",title:"Tramps, teleport jewelry and Pest Control fixes",
+     lead:"A busier few days in the server code that singleplayer is built from.",
+     highlights:["Tramp NPCs are finished.","Fixes for teleportation jewelry and Beast of Burden storage.","Pest Control torchers and defilers attack from the right range.","Interactions no longer fail when your path ends right next to scenery.","The Lumbridge guide no longer turns up in the Kharazi jungle."],
+     heads:["Refresh singleplayer from the launcher's Singleplayer tab to pick these up."],
+     fixes:[]},
     {v:"master",date:"2026-12-07",title:"Squire, rendering and gardener fixes",
      lead:"A few small fixes in the server code that singleplayer is built from.",
      highlights:["The Squire who sends you to and from Pest Control works properly again.","A player rendering bug is fixed.","Gardeners can be talked to again after a regression."],
@@ -1653,6 +1663,42 @@ const PROJECTS = [
      lead:"The first public build: one download each for Windows, Linux and the Steam Deck, Apple Silicon Macs and the Switch.",
      highlights:["<b>Native on four platforms:</b> Windows 10/11, Linux and the Steam Deck, macOS 13+ on Apple Silicon, and Switch with Atmosphère.","Widescreen, 60 fps, higher resolutions, anti-aliasing and the game's movies.","<b>HD textures</b> made from your own disc by the launcher.","<b>Crossplay</b> for up to four players on a LAN or online, with each player keeping their own saved characters.","Updates install themselves and never touch saves, settings or game files."],
      heads:["Bring your own US Xbox disc image (gdl.iso) or extracted files; other releases won't work.","Builds are unsigned, so Windows and macOS warn the first time you run them."],
+     fixes:[]}
+  ]
+},
+{
+  id:"ts2-crystal-cut",
+  name:"TimeSplitters 2: Crystal Cut",
+  repo:"Destinity13/TimeSplitters-2-Native-Recomp-Windows-Linux-SteamDeck",
+  img:"assets/img/ts2-crystal-cut.jpg",
+  game:"TimeSplitters 2 (PS2) · Windows, Linux & Steam Deck, Android (self-built)",
+  blurb:"A native PC port of TimeSplitters 2. The PS2 game's own code is recompiled from your disc into C++ and built on your PC, with no CPU emulation; only graphics and sound come from PCSX2's GS and SPU2. On top of the original it restores content cut before release and adds what the PS2 never had: online lobbies and online Story co-op.",
+  status:"<b>Very active:</b> first release Nov 10 and new versions every few days (stable 1.5.4 on Dec 6, a 1.5.5 beta on Dec 9). Version 1.5 rebuilt the port on a base checked 1:1 against PCSX2, with every extra as its own switch. You need your own USA or PAL disc image; the launcher builds the game from it in about 3 minutes.",
+  features:[
+    ["Original or Crystal Cut","Pick Original for the game exactly as in 2002 (just 60 fps and a sharper picture if you want), or turn on the extras one by one."],
+    ["Restored content","9 Arcade maps, 25 characters, One on One, cut story enemies and more, found on your own disc and switched back on."],
+    ["Online+","Lobbies, a server browser, quick match, map and mode votes, and Arcade for up to 8 players. No account, just a nickname."],
+    ["Story co-op online","Co-op Story for 2 to 4 PCs in one click from the main menu, everyone in full screen."],
+    ["Picture & controls","Locked 60 fps (also in split screen), real 16:9 to 32:9, up to 8x resolution, mouse and keyboard with modern aiming, any gamepad."],
+    ["Light & portable","A Weak PC preset and auto resolution, Steam Deck support, and an Android app your PC builds from your own disc."]
+  ],
+  coming:"1.5.5 is in beta (not offered by the launcher): online co-op fixes so players 2 to 4 control their own characters and everyone can use their own settings, plus mouse fixes in online deathmatch. Still being worked on: the Steam Deck beta test and play over slow connections.",
+  lastActivity:"2026-12-09",
+  releases:[
+    {v:"1.5.4",date:"2026-12-06",title:"1.5.1 – 1.5.4: smooth turning, Android and fixes",
+     lead:"Four updates after the big rework: smoother mouse turning, a way to build an Android app from your own disc, and fixes from player reports.",
+     highlights:["<b>Smooth turning:</b> about every 7th frame took twice as long; in one test skipped frames went from 65 of 466 to 0 of 660.","<b>Android:</b> the launcher's Build Android APK button makes an app from the game you set up (Linux for now; Android 12 or newer, 64-bit).","<b>Achievements</b>, and a Virus option that runs until everyone is infected.","The Crystal Cut menu is split into Restored content, Game modes and Game extensions, each with an all-on switch."],
+     heads:["Update from the launcher: saves and settings are kept and the game is built again once.","The Android APK is never offered as a download, because it would contain the game."],
+     fixes:["Restored content staying off on Windows (the settings were read from the wrong folder)","A freeze on the Chicago hotel stairs after using the free camera","A crash on start on Linux systems with a small /dev/shm","The muzzle flash slider now covers every hand gun"]},
+    {v:"1.5.0",date:"2026-12-04",title:"The Rework",
+     lead:"The whole port taken apart and rebuilt on a base checked 1:1 against PCSX2, with every extra as its own switch.",
+     highlights:["<b>Co-op Story in one click</b>: its own entry in the main menu, 2 to 4 PCs.","Multiplayer in about 11 seconds from Start instead of 40, and USA and PAL discs play together.","All 10 story levels compared against PCSX2 on both discs.","Widescreen fixes everywhere, smoother mouse aiming, and about 7% less CPU.","A new launcher look."],
+     heads:["On 1.3.1 or newer, update from the launcher. On 1.2 or older, extract into a new folder and set it up again."],
+     fixes:[]},
+    {v:"1.4.3",date:"2026-11-30",title:"TimeSplitters 2 goes online",
+     lead:"Online lobbies inside the game and online Story co-op for up to 4 PCs, and a much lighter game for weak PCs.",
+     highlights:["Online+ menu with Quick Match, Server Browser and Create Game, mode and map votes, and joining matches already under way.","Online Story co-op for up to 4 PCs, with cutscenes on every screen.","A sponsored EU gateway built in."],
+     heads:[],
      fixes:[]}
   ]
 }

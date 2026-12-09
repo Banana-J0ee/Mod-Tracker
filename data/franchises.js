@@ -1,6 +1,6 @@
 /* Series each project belongs to, for the Tracker's "Franchise" sort. New projects need an entry here. */
 const FRANCHISE = {
-  "tsfp":"TimeSplitters", "ts-rewind":"TimeSplitters",
+  "tsfp":"TimeSplitters", "ts-rewind":"TimeSplitters", "ts2-crystal-cut":"TimeSplitters",
   "project-reclaimer":"Halo",
   "pokemon-xd-pc":"Pokémon", "eidos":"Pokémon", "bravely-emerald":"Pokémon",
   "2009scape":"RuneScape",
