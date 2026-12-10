@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-09";
+const CHECKED="2026-12-10";
 
 const PROJECTS = [
 {
@@ -233,7 +233,13 @@ const PROJECTS = [
     ["Mod-friendly","Free authoring tools, VScript support and Randomizer mode."]
   ],
   coming:"Seasonal events continue. The Halloween event runs until Nov 1, and a Christmas holiday is already in the code.",
+  lastActivity:"2026-12-09",
   releases:[
+    {v:"3.2.6",date:"2026-12-09",title:"Engine update and security hardening",
+     lead:"Updated to the latest Source engine, with hardened binaries, plus weapon, UI and custom-content fixes.",
+     highlights:["Updated to the latest Source engine, with binaries hardened against future exploits; this should also help performance.","Sniper hold-to-zoom is back (tf2c_hold_zoom_sniper 1), and chat in the console is team-coloured.","The Stickybomb Launcher can detonate while taunting, and the Flamethrower's pilot light is now dynamic.","Narrower Achievements and Options menus and dimmed disabled options."],
+     heads:["Older code that was subtly wrong may now crash where it didn't before; the team asks for reports."],
+     fixes:["Shooting flames through thin walls from inside a teammate","The Coilgun keeping charge or reloading instantly after hauling buildings","Spy bots always disguising as Civilians","Crashes with the Invisibility Watch and item attributes"]},
     {v:"3.2.5",date:"2026-11-12",title:"Steam achievements and weapon tweaks",
      lead:"Adds Steam achievement sets and more captions, tunes several weapons and reworks part of vip_avanti. More balance changes are promised very soon.",
      highlights:["Four Steam achievement sets, one per achievement category.","French and Traditional Chinese closed captions.","Sniper dots glow brighter with charge, and spectators can see scope charge.","Players can roam in Arena while waiting for players.","vip_avanti: an extra setup gate, and the shortcut room near Red's final spawn now stays open as play space."],
@@ -587,7 +593,7 @@ const PROJECTS = [
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
   coming:"On main since v0.11.2: the original loading minigame is back, more N. Hanced control changes, and game switches and F1 toggles now come from one settings list. Then the Time Trial beta.",
-  lastActivity:"2026-12-09",
+  lastActivity:"2026-12-10",
   releases:[
     {v:"v0.11.2",date:"2026-12-06",title:"Christmas in the Warp Room",
      lead:"A seasonal update: the Warp Room dresses up for December.",
@@ -649,7 +655,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-12-04",
+  lastActivity:"2026-12-09",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -661,8 +667,13 @@ const PROJECTS = [
     ["New fighters","Support for up to 16 fighters with their own slots and all eight colours."],
     ["Graphics & settings","Vulkan by default (Direct3D 11 optional), GameCube adapter support, dead zones and a low-latency display mode."]
   ],
-  coming:"Steady fixes on main, including run-ahead work. Linux and macOS are still experimental.",
+  coming:"Steady fixes on main, including Vulkan tear-free options. Linux and macOS are still experimental.",
   releases:[
+    {v:"v0.5.8",date:"2026-12-09",title:"Smoother setup and updates",
+     lead:"A release about getting set up and staying updated, with clearer errors when something goes wrong.",
+     highlights:["Setup finds the right game folder for Ryujinx and the yuzu family, and reports empty or DLC-only folders before the build.","Build reports name the actual cause, each with its own report code.","Damaged objects (after a power cut, say) are compiled again on the next build.","DLC can be added after the install from Settings > DLC, and the team can show notices at start."],
+     heads:["Update from OpenSmash; only the program around the game is rebuilt (a few minutes)."],
+     fixes:["Downloads failing in install folders with [ ] in the name","No compiler (clang-cl.exe) after an update","A crash when a listed font can't be opened (Cascadia Mono)"]},
     {v:"v0.5.7",date:"2026-12-04",title:"New Play page and ranked 1v1 through SSBU Arena",
      lead:"The launcher gets a proper Play page, and ranked matches arrive through a companion app.",
      highlights:["<b>Play page:</b> Play Vanilla, Play Modded, or Host / Join a private room by code.","<b>Ranked 1v1:</b> a Ranked card installs and updates SSBU Arena next to OpenSmash, using the same game files and account.","The launcher explains SSBU Arena's error codes and offers fixes."],
@@ -707,9 +718,14 @@ const PROJECTS = [
     ["Launcher","Picks settings for your PC on first start, auto-updates, and works with RecompLauncher (including Big Picture mode)."],
     ["Mods","A mods folder, and ZArchive (app0.zar) dumps work as well as normal ones."]
   ],
-  coming:"1.2.40 is being prepared, combining launcher install guards, new cheats and overlay improvements. The 1.2.39 pre-release is still held back from the stable updater because of a frame-rate drop.",
-  lastActivity:"2026-12-09",
+  coming:"More hardware-specific fixes; the developer lists the remaining controller, audio and GPU problems openly in each release.",
+  lastActivity:"2026-12-10",
   releases:[
+    {v:"1.2.41",date:"2026-12-10",title:"1.2.40 – 1.2.41: pick an older build, and install path checks",
+     lead:"A maintenance release: the launcher can now go back to earlier builds, and setup catches install folders too deep for the game.",
+     highlights:["<b>Previous-build selection</b> in the Windows and Linux launchers, with release history and package checks.","Setup now spots game file paths too long for the runtime before they crash the game (0xC0000409), and checks again after an install is moved.","More native Control Centre improvements and presentation controls in the launcher.","New Runtime/7 cheats, still opt-in."],
+     heads:["1.2.40 was a pre-release; 1.2.41 is the stable one. Renderer experiments stay off by default."],
+     fixes:["FSR keeping memory after it fails to create a context","Download hash checks and install/launch races","The Installation tab navigation (#540)"]},
     {v:"1.2.38",date:"2026-12-07",title:"1.2.37 – 1.2.38: in-game Control Centre, FSR and XeSS restored",
      lead:"Two stable releases in a day: a big repair release, then a PS5-style Control Centre inside the game.",
      highlights:["<b>Native in-game Control Centre</b> and console-style activity cards, using the console's own typography and the game's artwork.","1.2.37: the Windows FSR upscaling and frame generation backend missing from 1.2.36 is back, and Intel XeSS is now bundled.","The cheat runtime now works on AMD processors and costs nothing when every cheat is off.","Fixes for DualSense USB speaker volume, memory use and presentation, from nine community pull requests."],
@@ -773,7 +789,13 @@ const PROJECTS = [
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
   coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
+  lastActivity:"2026-12-10",
   releases:[
+    {v:"0.9.1",date:"2026-12-10",title:"0.9.0 – 0.9.1: rooms for 8, couch battles and auto save",
+     lead:"0.9.0 is a big one: bigger online rooms, two-player battles on one PC, auto save and new key items. 0.9.1 fixes it up a day later.",
+     highlights:["<b>Online rooms for up to 4 or 8 people</b>, with their own rules (including five clauses from the GameCube games), records, and setups you can share as a code.","<b>Battles on this PC:</b> two players with two controllers, with the same rooms, rules and drafts as online.","<b>Auto save</b> (an option, off by default) at quiet moments, new places, after a catch or every few minutes.","The Reveal Glass and Rotom Catalog key items for the Gen 5-7 Pokémon, and model sources can be changed mid-playthrough.","The port's own screens now look like the game's windows, and downloads now include Linux and Android."],
+     heads:["0.9.0 and 0.9.1 players can battle each other online."],
+     fixes:["A freeze in very big battles with the Gen 4-7 packs","The Safari Zone not being built with a language pack","Replays stopping after talking to your walking Pokémon"]},
     {v:"0.8.17",date:"2026-12-07",title:"Gen 5-7 Pokémon online, and every form with its own look",
      lead:"The Gen 5-7 Pokémon can now be used in online rooms, plus a long list of fixes to the Gen 4-7 packs and rules.",
      highlights:["<b>Gen 5-7 online:</b> free pick, drafts and offers from Gen 1-7, and teams from a save when the room allows it. Both players need the same pack.","Players whose Gen 4 pack came from Battle Revolution and from Ultra Sun / Ultra Moon can now meet online when the data matches.","Every form has its own face and box picture, and Aegislash, Mimikyu, Minior and Zygarde show their alternate forms in battle.","Older Pokémon gain the abilities they got in later generations (109 species).","Randomizer: TM and tutor moves can come from the packs, and a new option gives one Shadow Pokémon per evolution line."],
@@ -870,7 +892,7 @@ const PROJECTS = [
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
   coming:"<b>Soulcalibur III stages</b> are in testing: Linux-only test builds (Dec 8) put 29 SC3 stages on SC2's stage select, built from your own SC3 disc, with ring-outs, ambience and moving textures. Also on main: a feature search in the launcher's Settings and Steam Deck speed-ups.",
-  lastActivity:"2026-12-08",
+  lastActivity:"2026-12-10",
   releases:[
     {v:"1.1.0",date:"2026-12-04",title:"Weapon Master guests, a CRT mode and widescreen fixes",
      lead:"Link and Heihachi as Weapon Master opponents, a cheat to open all of Weapon Master, the game on a real CRT, and many widescreen and online fixes.",
@@ -1068,7 +1090,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-09",
+  lastActivity:"2026-12-10",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1080,7 +1102,7 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"On main since 0.9.7: more in-race speed work and fixes for vertex state across display lists.",
+  coming:"On main since 0.9.7: a big round of speed work on the vertex shadow, async save writes off the game thread, and optional vblank-paced frame interpolation.",
   releases:[
     {v:"v0.9.7",date:"2026-12-08",title:"Discord invites and a round of speed work",
      lead:"Discord friend room invites, and faster translation and playback.",
@@ -1136,7 +1158,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-08",
+  lastActivity:"2026-12-09",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1147,7 +1169,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Competitive mode is filling out: rejoining a competitive lobby, random team colours, and full rooms that stay open a little longer (Dec 8).",
+  coming:"Competitive mode is close: fixes for disconnects, rating sync and rejoining, and a penalty for quitting from pause (Dec 9).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1298,8 +1320,8 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"v0.7.7 is being prepared. Most new work is Tekken 4: arena debris and break sounds, the Laboratory's floor mist, round-result cameras and records. Also on main: experimental Tekken vs. VF4 crossover matches.",
-  lastActivity:"2026-12-09",
+  coming:"v0.7.7 is being prepared, and Tekken 4's extra modes are coming together on main: TEKKEN FORCE (with 2-4 player co-op) and TAG BRAWL. Also on main: experimental Tekken vs. VF4 crossover matches.",
+  lastActivity:"2026-12-10",
   releases:[
     {v:"v0.7.6",date:"2026-12-06",title:"Virtua Fighter 4 Evolution (alpha) and Tekken 4 (beta)",
      lead:"Two new main games: VF4 Evolution in alpha, playable without a Tekken disc, and Tekken 4 in beta.",
@@ -1646,8 +1668,8 @@ const PROJECTS = [
     ["Crossplay","Two to four PCs, Macs, Steam Decks or Switches in any mix, over a LAN or online with room codes and a public room list."],
     ["Updates itself","The launcher or start screen offers new releases, and saves and settings are kept separate."]
   ],
-  coming:"Nothing announced yet. Known issues: unsigned builds trigger SmartScreen and Gatekeeper warnings, and a Switch that sleeps more than 20 seconds drops out of a multiplayer game.",
-  lastActivity:"2026-12-06",
+  coming:"0.9.5 is on main but not released yet: an Android version, quick chat, fewer corrections on slow connections, and sharper textures on Switch.",
+  lastActivity:"2026-12-09",
   releases:[
     {v:"0.9.4",date:"2026-12-06",title:"Join games under way, ping and invite links",
      lead:"A big multiplayer update: you can join a game that has already started, and games that drift out of step fix themselves.",
@@ -1673,7 +1695,7 @@ const PROJECTS = [
   img:"assets/img/ts2-crystal-cut.jpg",
   game:"TimeSplitters 2 (PS2) · Windows, Linux & Steam Deck, Android (self-built)",
   blurb:"A native PC port of TimeSplitters 2. The PS2 game's own code is recompiled from your disc into C++ and built on your PC, with no CPU emulation; only graphics and sound come from PCSX2's GS and SPU2. On top of the original it restores content cut before release and adds what the PS2 never had: online lobbies and online Story co-op.",
-  status:"<b>Very active:</b> first release Nov 10 and new versions every few days (stable 1.5.4 on Dec 6, a 1.5.5 beta on Dec 9). Version 1.5 rebuilt the port on a base checked 1:1 against PCSX2, with every extra as its own switch. You need your own USA or PAL disc image; the launcher builds the game from it in about 3 minutes.",
+  status:"<b>Very active:</b> first release Nov 10 and new versions every few days (1.5.5 on Dec 10, after five betas). Version 1.5 rebuilt the port on a base checked 1:1 against PCSX2, with every extra as its own switch. You need your own USA or PAL disc image; the launcher builds the game from it in about 3 minutes.",
   features:[
     ["Original or Crystal Cut","Pick Original for the game exactly as in 2002 (just 60 fps and a sharper picture if you want), or turn on the extras one by one."],
     ["Restored content","9 Arcade maps, 25 characters, One on One, cut story enemies and more, found on your own disc and switched back on."],
@@ -1682,9 +1704,14 @@ const PROJECTS = [
     ["Picture & controls","Locked 60 fps (also in split screen), real 16:9 to 32:9, up to 8x resolution, mouse and keyboard with modern aiming, any gamepad."],
     ["Light & portable","A Weak PC preset and auto resolution, Steam Deck support, and an Android app your PC builds from your own disc."]
   ],
-  coming:"1.5.5 is in beta (not offered by the launcher): online co-op fixes so players 2 to 4 control their own characters and everyone can use their own settings, plus mouse fixes in online deathmatch. Still being worked on: the Steam Deck beta test and play over slow connections.",
-  lastActivity:"2026-12-09",
+  coming:"Since 1.5.5: sound mixing on its own thread in the PCSX2 bridge. Still being worked on: Steam Deck testing, play over slow connections, and co-op level ends with several players.",
+  lastActivity:"2026-12-10",
   releases:[
+    {v:"1.5.5",date:"2026-12-10",title:"The performance update, and online co-op for up to 4",
+     lead:"The thread that decides your frame rate needs less than half the CPU time it did, and online co-op works properly for 2, 3 and 4 players.",
+     highlights:["<b>Less than half the CPU:</b> the game thread uses 58% less in NeoTokyo and 54% less in Siberia, with picture and sound checked bit for bit against 1.5.4.","The PS2 geometry unit and sound mixing run on their own cores, and loading screens went from 1.15 s to 0.37 s in testing.","<b>Online co-op for 2 to 4 players:</b> everyone controls their own character and can use their own settings.","Fewer double frames in busy scenes: slow frames in Chicago went from dozens per 10 seconds to none.","Four new community servers (Wolfsburg, Frankfurt, Dallas and Singapore)."],
+     heads:["Update from the launcher; the game is built again once. Everyone in an online lobby needs 1.5.5.","Setup now takes about 12 seconds longer, because it finally builds the native sound-processor code it had been skipping."],
+     fixes:["Co-op desyncs from snow and rain particles sharing gameplay's random numbers","Inputs taken from 1024 frames ago after a lag spike","The host not being able to move in Co-op Story"]},
     {v:"1.5.4",date:"2026-12-06",title:"1.5.1 – 1.5.4: smooth turning, Android and fixes",
      lead:"Four updates after the big rework: smoother mouse turning, a way to build an Android app from your own disc, and fixes from player reports.",
      highlights:["<b>Smooth turning:</b> about every 7th frame took twice as long; in one test skipped frames went from 65 of 466 to 0 of 660.","<b>Android:</b> the launcher's Build Android APK button makes an app from the game you set up (Linux for now; Android 12 or newer, 64-bit).","<b>Achievements</b>, and a Virus option that runs until everyone is infected.","The Crystal Cut menu is split into Restored content, Game modes and Game extensions, each with an all-on switch."],
