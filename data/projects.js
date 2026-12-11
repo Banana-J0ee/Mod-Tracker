@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-10";
+const CHECKED="2026-12-11";
 
 const PROJECTS = [
 {
@@ -232,9 +232,14 @@ const PROJECTS = [
     ["Visual upgrade","Improved textures and models, and restored toon-style shading."],
     ["Mod-friendly","Free authoring tools, VScript support and Randomizer mode."]
   ],
-  coming:"Seasonal events continue. The Halloween event runs until Nov 1, and a Christmas holiday is already in the code.",
-  lastActivity:"2026-12-09",
+  coming:"More fixes as reports come in after the 3.2.6 engine update. A Christmas holiday is already in the code.",
+  lastActivity:"2026-12-10",
   releases:[
+    {v:"3.2.7",date:"2026-12-10",title:"A round of crash fixes",
+     lead:"A follow-up to 3.2.6, mostly fixing crashes the stricter engine exposed.",
+     highlights:["Experimental Sentry crash reporting for dedicated servers (opt-in with -sentry).","Sniper hold-to-zoom is now in the options menu.","Bot class counts no longer skip Civilian."],
+     heads:[],
+     fixes:["About twenty crashes: facial flex controllers, removed weapons and cosmetics, invalid team numbers, broken custom HUDs, shadows, Pass Time map changes and more","Father Grigori crashing Hammer's model viewer"]},
     {v:"3.2.6",date:"2026-12-09",title:"Engine update and security hardening",
      lead:"Updated to the latest Source engine, with hardened binaries, plus weapon, UI and custom-content fixes.",
      highlights:["Updated to the latest Source engine, with binaries hardened against future exploits; this should also help performance.","Sniper hold-to-zoom is back (tf2c_hold_zoom_sniper 1), and chat in the console is team-coloured.","The Stickybomb Launcher can detonate while taunting, and the Flamethrower's pilot light is now dynamic.","Narrower Achievements and Options menus and dimmed disabled options."],
@@ -537,7 +542,13 @@ const PROJECTS = [
     ["Self-updating","The game spots new releases and updates itself."]
   ],
   coming:"<b>Linux port</b> first, then macOS, Windows on ARM and Nintendo Switch.",
+  lastActivity:"2026-12-10",
   releases:[
+    {v:"0.1.6-beta.194",date:"2026-12-10",title:"First beta of 0.1.6: KH2 bosses and button icons",
+     lead:"The first public beta builds from the development branch, a month after 0.1.5.",
+     highlights:["<b>Beta builds</b>: betas offer the next beta or a newer stable version; stable versions never offer betas.","Choose the gamepad's button icons: Automatic, Generic, Xbox, PlayStation or Switch.","More of KH2 in Days: the Hostile Program, Shan-Yu and his falcon, Twilight Thorn and The Experiment play as in KH2.","Rendering speed-ups and a Metal fix for macOS."],
+     heads:["A beta, not tested as a release is. Install over your game folder: saves, settings and mods are kept."],
+     fixes:["The heart counter and Menu Overhaul camp with the American ROM"]},
     {v:"v0.1.5",date:"2026-11-06",title:"KH2 models, rooms from other KH games, a mod studio",
      lead:"A huge release (about 200 changes). It turns the port into a platform for building new content.",
      highlights:[
@@ -592,9 +603,14 @@ const PROJECTS = [
     ["Saves","Autosave plus 100 manual slots, and import or export with PCSX2 memory cards."],
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
-  coming:"On main since v0.11.2: the original loading minigame is back, more N. Hanced control changes, and game switches and F1 toggles now come from one settings list. Then the Time Trial beta.",
-  lastActivity:"2026-12-10",
+  coming:"The Time Trial beta, with online leaderboards for times and the new Endless Mode highscores.",
+  lastActivity:"2026-12-11",
   releases:[
+    {v:"v0.11.3",date:"2026-12-11",title:"The original loading minigame returns, and no more phantom crates",
+     lead:"The minigame from the September 2001 prototype is back on loading screens, The Gauntlet's phantom crates are gone, and N. Hanced gets retuned again.",
+     highlights:["<b>The prototype's minigame</b> plays while a level or the Warp Room loads, for as long as the load took on the PS2 (F1 > Extras).","It also replaces the Crunch minigame, which gets an <b>Endless Mode</b> with highscores, headed for online leaderboards with the Time Trial beta.","The Gauntlet now has <b>144 crates</b>: the phantom crates are fixed (under PS2 bug fixes, on by default).","New N. Hanced values: Crash keeps no slide speed into a jump but can double jump at any height; the mech, plane and space fighter are toned down."],
+     heads:[],
+     fixes:["The splash effect not rendering"]},
     {v:"v0.11.2",date:"2026-12-06",title:"Christmas in the Warp Room",
      lead:"A seasonal update: the Warp Room dresses up for December.",
      highlights:["From December 1 to 31, snow falls in the Warp Room, the hub gets a frosty white tint, and presents are scattered around it.","The menu selection flashes red, green and yellow instead of orange and blue."],
@@ -655,7 +671,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-12-09",
+  lastActivity:"2026-12-11",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -669,6 +685,11 @@ const PROJECTS = [
   ],
   coming:"Steady fixes on main, including Vulkan tear-free options. Linux and macOS are still experimental.",
   releases:[
+    {v:"v0.5.9",date:"2026-12-11",title:"Online match fixes, and 0.5.7 copies can update again",
+     lead:"Mastery points for Pyra and Mythra, matches on the game's own netcode counted, and a fix for copies stuck on 0.5.7.",
+     highlights:["Pyra / Mythra matches give mastery points again (the lobby had refused them).","Matches played with the game's own netcode (3–4 players, or rollback off) now count, with a match report.","After a 1-on-1, OpenSmash says so when your opponent disconnects instead of leaving the results hanging."],
+     heads:["Players still on 0.5.8 keep losing their Pyra / Mythra matches until they update.","On Linux the match report isn't sent yet."],
+     fixes:["Copies on 0.5.7 failing every update on a long file path","An unusual file name stopping the update or rebuild","Antivirus blocking the update on a developer test file"]},
     {v:"v0.5.8",date:"2026-12-09",title:"Smoother setup and updates",
      lead:"A release about getting set up and staying updated, with clearer errors when something goes wrong.",
      highlights:["Setup finds the right game folder for Ryujinx and the yuzu family, and reports empty or DLC-only folders before the build.","Build reports name the actual cause, each with its own report code.","Damaged objects (after a power cut, say) are compiled again on the next build.","DLC can be added after the install from Settings > DLC, and the team can show notices at start."],
@@ -789,8 +810,13 @@ const PROJECTS = [
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
   coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
-  lastActivity:"2026-12-10",
+  lastActivity:"2026-12-11",
   releases:[
+    {v:"0.9.2",date:"2026-12-11",title:"Walking Pokémon fixes and New Game as last time",
+     lead:"Fixes for the walking Pokémon mod and language packs, and a New Game option that remembers your setup.",
+     highlights:["Walking Pokémon are sized by length (no more giant Wingull or eels) and now cast a shadow.","New Game: <b>As last time</b> really remembers your last setup between starts, with a fresh seed for randomizers."],
+     heads:["0.9.3 was tagged later the same day."],
+     fixes:["A crash leaving a room with fast-forward held while a Pokémon walks with you","A walking Pokémon taking a person's place in a room (Jovi in Kaminko's house)","Message arrows with European language packs","SETTINGS > Looks opening on Custom"]},
     {v:"0.9.1",date:"2026-12-10",title:"0.9.0 – 0.9.1: rooms for 8, couch battles and auto save",
      lead:"0.9.0 is a big one: bigger online rooms, two-player battles on one PC, auto save and new key items. 0.9.1 fixes it up a day later.",
      highlights:["<b>Online rooms for up to 4 or 8 people</b>, with their own rules (including five clauses from the GameCube games), records, and setups you can share as a code.","<b>Battles on this PC:</b> two players with two controllers, with the same rooms, rules and drafts as online.","<b>Auto save</b> (an option, off by default) at quiet moments, new places, after a catch or every few minutes.","The Reveal Glass and Rotom Catalog key items for the Gen 5-7 Pokémon, and model sources can be changed mid-playthrough.","The port's own screens now look like the game's windows, and downloads now include Linux and Android."],
@@ -1102,7 +1128,7 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"On main since 0.9.7: a big round of speed work on the vertex shadow, async save writes off the game thread, and optional vblank-paced frame interpolation.",
+  coming:"On main since 0.9.7: faster in-race code with profile-guided optimization, a fix for the save stutter, and vblank-paced presents.",
   releases:[
     {v:"v0.9.7",date:"2026-12-08",title:"Discord invites and a round of speed work",
      lead:"Discord friend room invites, and faster translation and playback.",
@@ -1158,7 +1184,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-09",
+  lastActivity:"2026-12-10",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1169,7 +1195,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Competitive mode is close: fixes for disconnects, rating sync and rejoining, and a penalty for quitting from pause (Dec 9).",
+  coming:"Competitive mode is close: rating now saved through the game's I/O, plus fixes for disconnects, rating sync and rejoining (Dec 10).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1226,8 +1252,8 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"On main since 0.2.9: mod-added species as starters, a fix for Pokémon that faint while trapped turning into Bad Eggs, arrow keys for rotation battles, and a steadier timer on older Windows PCs.",
-  lastActivity:"2026-12-08",
+  coming:"0.2.10 is being prepared: a one-screen PC box screen, a fix for the Bag freezing on a Dubious Disc or Razor Claw, and Bad Eggs from the binding-move fault turned back into Pokémon when a save loads.",
+  lastActivity:"2026-12-10",
   releases:[
     {v:"0.2.9",date:"2026-12-06",title:"0.2.8 – 0.2.9: ROM hacks, mods and smoother Windows play",
      lead:"Two releases in a day: ROM hack and translation support with bigger modding, then fixes for a battle freeze and Windows stutter.",
@@ -1320,8 +1346,8 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"v0.7.7 is being prepared, and Tekken 4's extra modes are coming together on main: TEKKEN FORCE (with 2-4 player co-op) and TAG BRAWL. Also on main: experimental Tekken vs. VF4 crossover matches.",
-  lastActivity:"2026-12-10",
+  coming:"v0.7.7 is being prepared, and Tekken 4's extra modes are coming together on main: TEKKEN FORCE (2-4 player co-op) and TAG BRAWL framed across real 16:9. Also on main: experimental Tekken vs. VF4 crossover matches.",
+  lastActivity:"2026-12-11",
   releases:[
     {v:"v0.7.6",date:"2026-12-06",title:"Virtua Fighter 4 Evolution (alpha) and Tekken 4 (beta)",
      lead:"Two new main games: VF4 Evolution in alpha, playable without a Tekken disc, and Tekken 4 in beta.",
@@ -1400,9 +1426,14 @@ const PROJECTS = [
     ["Graphics options","Higher frame rates, widescreen and a performance HUD."],
     ["Auto-updater","The client updates itself, and there's an offline mode and a guest login."]
   ],
-  coming:"New community tracks keep arriving: Crop Circles (Nov 30) is the newest, and Breeze Harbor was updated on Dec 7.",
-  lastActivity:"2026-12-07",
+  coming:"New community tracks keep arriving: Crop Circles (Nov 30) is the newest, and Frozen Depths (Dec 10) and Breeze Harbor (Dec 7) were updated.",
+  lastActivity:"2026-12-10",
   releases:[
+    {v:"Track updates",date:"2026-12-10",title:"Frozen Depths 2.0",
+     lead:"Another of Boxic's tracks got a big update.",
+     highlights:["<b>Frozen Depths</b> updated to v2.0.0, playable in Relic Race, CTR Challenge, Arcade and Ring Rally."],
+     heads:[],
+     fixes:[]},
     {v:"Track updates",date:"2026-12-07",title:"Breeze Harbor updated",
      lead:"No new client, but another community track got an update.",
      highlights:["<b>Breeze Harbor</b> by Boxic updated to v1.3.0, playable in Relic Race, CTR Challenge, Arcade and Ring Rally."],
@@ -1570,8 +1601,8 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"On main since 0.9.1: Gon's combat tuning, so his jab strings and repeated inputs give the opponent a chance to act, and his hits react by how long they stun.",
-  lastActivity:"2026-12-07",
+  coming:"On main since 0.9.1: Angel Jin and Jin's transformation (out of a launcher as early as a tag, never two Jins on screen), plus Gon's combat tuning.",
+  lastActivity:"2026-12-11",
   releases:[
     {v:"v0.9.1",date:"2026-12-03",title:"0.9.0 – 0.9.1: Golden Fist Launcher, six languages and Gon",
      lead:"The launcher gets a new name and a new look, the game can be played in six more languages, and Gon from Tekken 3 joins the added fighters.",
@@ -1659,7 +1690,7 @@ const PROJECTS = [
   repo:"trailerparktycoon/Legacy-Unbound",
   game:"Gauntlet Dark Legacy (Xbox) · Windows, Linux & Steam Deck, macOS (Apple Silicon), Switch (homebrew)",
   blurb:"An unofficial native port of Gauntlet Dark Legacy, the 2002 Midway dungeon crawler, made from the original Xbox version and built on a decompilation of the game. You play from your own US Xbox disc image or its extracted files, with no emulator, on Windows, Linux and the Steam Deck, Apple Silicon Macs and a homebrew Switch.",
-  status:"<b>Beta, moving fast:</b> the source went public on Nov 26 and five releases have followed since Dec 4 (latest 0.9.4). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
+  status:"<b>Beta, moving fast:</b> the source went public on Nov 26 and six releases have followed since Dec 4 (latest 0.9.5, which adds Android). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
   features:[
     ["Widescreen & 60 fps","Real widescreen with more of the world at the sides, and 60 fps from frames drawn between the game's own, so it still plays exactly like the original."],
     ["The game's movies","The opening, level and boss movies and the ending play as on the Xbox."],
@@ -1668,9 +1699,14 @@ const PROJECTS = [
     ["Crossplay","Two to four PCs, Macs, Steam Decks or Switches in any mix, over a LAN or online with room codes and a public room list."],
     ["Updates itself","The launcher or start screen offers new releases, and saves and settings are kept separate."]
   ],
-  coming:"0.9.5 is on main but not released yet: an Android version, quick chat, fewer corrections on slow connections, and sharper textures on Switch.",
-  lastActivity:"2026-12-09",
+  coming:"Nothing announced. Known Android limits: no touch controls yet, and the app closes after a multiplayer game.",
+  lastActivity:"2026-12-10",
   releases:[
+    {v:"0.9.5",date:"2026-12-10",title:"Android, quick chat and a Detailed HD texture style",
+     lead:"Legacy Unbound now runs on Android, and still plays online and on LAN with 0.9.4.",
+     highlights:["<b>Android</b> phones, tablets and handhelds (arm64, Android 7+), with movies, saves and self-updates; buttons work by position.","<b>Quick chat</b>: hold Back and press the D-pad (F1–F5 on a keyboard) for Need food!, Over here, Wait for me, Ready or Good game.","Fewer corrections on slow connections: a frame or two of input delay instead.","HD textures get a <b>Detailed</b> style with much more surface detail, and builds take about 8 minutes instead of 13.","Switch: 16x anisotropic filtering on by default."],
+     heads:["Android has no touch controls yet, and the app closes after a LAN or online game."],
+     fixes:[]},
     {v:"0.9.4",date:"2026-12-06",title:"Join games under way, ping and invite links",
      lead:"A big multiplayer update: you can join a game that has already started, and games that drift out of step fix themselves.",
      highlights:["<b>Join a game already under way:</b> the new player's game catches up first, then they drop in.","Games that drift out of step <b>fix themselves</b> instead of ending the session, and other players glide into place on slow connections.","<b>Ping in Find a game</b>: the closest rooms come first, and Quick join picks the closest.","<b>Invite links</b> on PC, Mac and Linux: press Ctrl+C (Cmd+C) as host to copy a link to your room.","One-click <b>Make HD textures</b>, and much less CPU use, so laptops and the Steam Deck run cooler."],
@@ -1704,8 +1740,8 @@ const PROJECTS = [
     ["Picture & controls","Locked 60 fps (also in split screen), real 16:9 to 32:9, up to 8x resolution, mouse and keyboard with modern aiming, any gamepad."],
     ["Light & portable","A Weak PC preset and auto resolution, Steam Deck support, and an Android app your PC builds from your own disc."]
   ],
-  coming:"Since 1.5.5: sound mixing on its own thread in the PCSX2 bridge. Still being worked on: Steam Deck testing, play over slow connections, and co-op level ends with several players.",
-  lastActivity:"2026-12-10",
+  coming:"Since 1.5.5: an own renderer in the PCSX2 bridge with 1x–4x resolution, texture packs and FXAA/CAS, and a Steam Deck speed-up. Still being worked on: Steam Deck testing, play over slow connections, and co-op level ends with several players.",
+  lastActivity:"2026-12-11",
   releases:[
     {v:"1.5.5",date:"2026-12-10",title:"The performance update, and online co-op for up to 4",
      lead:"The thread that decides your frame rate needs less than half the CPU time it did, and online co-op works properly for 2, 3 and 4 players.",
