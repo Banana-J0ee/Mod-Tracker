@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-11";
+const CHECKED="2026-12-12";
 
 const PROJECTS = [
 {
@@ -810,8 +810,13 @@ const PROJECTS = [
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
   coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
-  lastActivity:"2026-12-11",
+  lastActivity:"2026-12-12",
   releases:[
+    {v:"0.9.6",date:"2026-12-12",title:"0.9.3 – 0.9.6: mod updates, purified trades and fixed flames",
+     lead:"Four releases in a day and a half, mostly about mods and fixes reported by testers.",
+     highlights:["<b>Mod updates</b>: the launcher recognises mods however you installed them, can check for updates at start (it asks first), and updates them from the Installed tab with a Roll back.","The Battle Tower, Safari Zone and More Player Models mods now work on <b>Pokémon XG</b> too.","<b>Purified Shadow Pokémon can be traded online</b>, shiny ones included, and the extra Shadow Pokémon battle online once purified (both players need 0.9.4).","Android gets the mod Browse tab, so mods like the Safari Zone install straight on the phone.","Battle Revolution models animate smoothly and get their flames back (Chimchar, Charizard, Magmar and more)."],
+     heads:["Make the Battle Revolution models again on the launcher's Extra assets page to get the animation and flame fixes."],
+     fixes:["A crash right after Jovi joins with Pokémon Follow","Co-op controllers swapping after Player 2 goes through a door","Getting stuck changing keyboard keys with a controller in your hands","Taking a Pokémon out of a mod on the Save page"]},
     {v:"0.9.2",date:"2026-12-11",title:"Walking Pokémon fixes and New Game as last time",
      lead:"Fixes for the walking Pokémon mod and language packs, and a New Game option that remembers your setup.",
      highlights:["Walking Pokémon are sized by length (no more giant Wingull or eels) and now cast a shadow.","New Game: <b>As last time</b> really remembers your last setup between starts, with a fresh seed for randomizers."],
@@ -917,8 +922,8 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"<b>Soulcalibur III stages</b> are in testing: Linux-only test builds (Dec 8) put 29 SC3 stages on SC2's stage select, built from your own SC3 disc, with ring-outs, ambience and moving textures. Also on main: a feature search in the launcher's Settings and Steam Deck speed-ups.",
-  lastActivity:"2026-12-10",
+  coming:"<b>Soulcalibur III stages</b> are in testing (Linux test builds), and the launcher's library and Waiting Room are being redesigned with the shared recomp library.",
+  lastActivity:"2026-12-11",
   releases:[
     {v:"1.1.0",date:"2026-12-04",title:"Weapon Master guests, a CRT mode and widescreen fixes",
      lead:"Link and Heihachi as Weapon Master opponents, a cheat to open all of Weapon Master, the game on a real CRT, and many widescreen and online fixes.",
@@ -1116,7 +1121,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-10",
+  lastActivity:"2026-12-12",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1128,8 +1133,13 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"On main since 0.9.7: faster in-race code with profile-guided optimization, a fix for the save stutter, and vblank-paced presents.",
+  coming:"On main since 0.9.8: toolkit and sysroot tracking for builds, and stack-order and scalar-store fixes in translation.",
   releases:[
+    {v:"v0.9.8",date:"2026-12-12",title:"Retro Rewind 6.14.0 setup fix",
+     lead:"A quick fix for the latest Retro Rewind pack.",
+     highlights:["Retro Rewind 6.14.0 setup works on US and Japanese copies of Mario Kart Wii."],
+     heads:["If setup stopped at 0x808b6c80, update WiiCompiled and run setup again."],
+     fixes:[]},
     {v:"v0.9.7",date:"2026-12-08",title:"Discord invites and a round of speed work",
      lead:"Discord friend room invites, and faster translation and playback.",
      highlights:["<b>Discord friend room invites</b>.","Faster translation: base translation and build shards now run in one process.","Hot-path optimizations (FMA, paired-single loads, dcbz) and faster THP video playback."],
@@ -1336,7 +1346,7 @@ const PROJECTS = [
   repo:"openkumite/openkumite",
   game:"Tekken 3 (PS1), plus Tekken 2, Tekken Tag Tournament (PS2) and more · Windows, macOS, Linux, Android, browser",
   blurb:"An open-source 3D fighting game engine, written in Rust, that plays Tekken 3 as the original does, converted from your own PS1 disc. It isn't an emulator: the game data is turned into standard files and run by its own engine, natively or in a web browser. Optional packs add Tekken 2's fighters, Tekken 3's arcade stages, Counter-Strike levels as arenas, and Tekken Tag Tournament from your PS2 disc as a game of its own. It has local and online play with rollback netcode.",
-  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.7.6 on Dec 6). It now plays Tekken 3 and Tekken Tag, plus Tekken 4 in beta and Virtua Fighter 4 Evolution in alpha. Accuracy is checked against the original games, frame for frame in places. You need your own disc images; the game converts them. There's also a browser version, and builds for Android.",
+  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.8.0 on Dec 12). It now plays Tekken 3 and Tekken Tag, Tekken 4 in beta, and Virtua Fighter 4 Evolution and Dead or Alive 2 Hardcore in alpha. Accuracy is checked against the original games, frame for frame in places. You need your own disc images; the game converts them. There's also a browser version, and builds for Android.",
   features:[
     ["Tekken 3, faithfully","Arcade, VS, Team Battle, Time Attack, Survival, Tekken Force, Practice and more, matched closely to the PS1."],
     ["Optional packs","Tekken 2's fighters join the roster, the arcade version's 3D stages replace the flat backdrops, and Counter-Strike levels become arenas and Force stages."],
@@ -1346,9 +1356,14 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"v0.7.7 is being prepared, and Tekken 4's extra modes are coming together on main: TEKKEN FORCE (2-4 player co-op) and TAG BRAWL framed across real 16:9. Also on main: experimental Tekken vs. VF4 crossover matches.",
-  lastActivity:"2026-12-11",
+  coming:"On main since 0.8.0: EXTRA FIGHTERS, putting Tekken Tag Tournament's fighters into Tekken 4, plus TEKKEN FORCE and TAG BRAWL.",
+  lastActivity:"2026-12-13",
   releases:[
+    {v:"v0.8.0",date:"2026-12-12",title:"Dead or Alive 2 Hardcore joins (alpha), and Tekken 4's modes fill out",
+     lead:"A fifth main game, plus a big round of Tekken 4 modes.",
+     highlights:["<b>Dead or Alive 2 Hardcore</b> (PS2) joins as an alpha on Windows, macOS and Linux: convert your own disc on the Game data screen.","Tekken 4 gains <b>TEAM BATTLE</b>, <b>TRAINING</b> with drills, and Survival results with records and GREATEST SURVIVORS.","Experimental crossover matches keep growing, now with Kasumi's combos and K.O. replays."],
+     heads:["DOA2 doesn't run or convert in the browser or on Android yet.","VF4 stays alpha; Tekken Tag and Tekken 4 stay beta."],
+     fixes:[]},
     {v:"v0.7.6",date:"2026-12-06",title:"Virtua Fighter 4 Evolution (alpha) and Tekken 4 (beta)",
      lead:"Two new main games: VF4 Evolution in alpha, playable without a Tekken disc, and Tekken 4 in beta.",
      highlights:["<b>Virtua Fighter 4 Evolution (alpha)</b> stands alone: menus, character select, Arcade, Versus and Free Training, with ring-outs and breakable fences.","VF4 in the <b>browser and on Android</b>: convert your own Evolution disc in the browser, keep it between visits, and play with keyboard, gamepad or touch.","<b>Tekken 4 (beta)</b> joins the game list, with Survival, Practice improvements, throw cameras and stage effects.","Tekken Tag: fixes for Unknown and the final-battle introductions, and Tekken 3's tag modes keep the HUD above all four fighters."],
@@ -1601,8 +1616,8 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"On main since 0.9.1: Angel Jin and Jin's transformation (out of a launcher as early as a tag, never two Jins on screen), plus Gon's combat tuning.",
-  lastActivity:"2026-12-11",
+  coming:"<b>0.10.0</b> is being prepared (the changelog is drafted): ARM64 Linux support, exporting added fighters to a file to move them between computers, <b>Angel Jin</b> from Tekken 8, an optional Transform instead of Tag for the Jins, lighter graphics, and Tekken 8 fighters hitting as far as in Tekken 8.",
+  lastActivity:"2026-12-12",
   releases:[
     {v:"v0.9.1",date:"2026-12-03",title:"0.9.0 – 0.9.1: Golden Fist Launcher, six languages and Gon",
      lead:"The launcher gets a new name and a new look, the game can be played in six more languages, and Gon from Tekken 3 joins the added fighters.",
@@ -1740,8 +1755,8 @@ const PROJECTS = [
     ["Picture & controls","Locked 60 fps (also in split screen), real 16:9 to 32:9, up to 8x resolution, mouse and keyboard with modern aiming, any gamepad."],
     ["Light & portable","A Weak PC preset and auto resolution, Steam Deck support, and an Android app your PC builds from your own disc."]
   ],
-  coming:"Since 1.5.5: an own renderer in the PCSX2 bridge with 1x–4x resolution, texture packs and FXAA/CAS, and a Steam Deck speed-up. Still being worked on: Steam Deck testing, play over slow connections, and co-op level ends with several players.",
-  lastActivity:"2026-12-11",
+  coming:"Since 1.5.5: an own renderer in the PCSX2 bridge with 1x–4x resolution, texture packs, FXAA/CAS, a zero-copy picture path and a new in-game menu with preset cards. Still being worked on: Steam Deck testing, play over slow connections, and co-op level ends.",
+  lastActivity:"2026-12-12",
   releases:[
     {v:"1.5.5",date:"2026-12-10",title:"The performance update, and online co-op for up to 4",
      lead:"The thread that decides your frame rate needs less than half the CPU time it did, and online co-op works properly for 2, 3 and 4 players.",
