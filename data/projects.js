@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-12";
+const CHECKED="2026-12-13";
 
 const PROJECTS = [
 {
@@ -922,9 +922,14 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"<b>Soulcalibur III stages</b> are in testing (Linux test builds), and the launcher's library and Waiting Room are being redesigned with the shared recomp library.",
-  lastActivity:"2026-12-11",
+  coming:"<b>Soulcalibur III stages</b> are in testing (Linux test builds, Dec 8), and the launcher keeps being redesigned with the shared recomp library.",
+  lastActivity:"2026-12-13",
   releases:[
+    {v:"v1.2.0",date:"2026-12-13",title:"Steady shadows, a smoother Steam Deck, AA and a borderless window",
+     lead:"Shadows that no longer flicker on slower computers, a steadier Steam Deck, new graphics settings, and a launcher that can start with the computer.",
+     highlights:["<b>Shadows stay dark</b> on the Steam Deck and older PCs, instead of fading or flickering when a frame runs long.","<b>Steam Deck:</b> about a third fewer dropped frames in a fight, and shaders are kept between launches so first-time hitches happen only once.","<b>Anisotropic filtering</b> up to 16x and <b>anti-aliasing</b> (MSAA 2x–8x or SMAA) in the launcher's Settings.","<b>Borderless window</b> full screen, for RTX HDR, overlays and recorders.","<b>Start up</b> options: open the launcher with the computer and go straight into a game, with optional restart and shut-down buttons."],
+     heads:["The start of a fight can still dip below 60 on the Steam Deck.","The Windows build is still marked untested by the developer."],
+     fixes:["The opening movie's shape in 4:3 and widescreen","Flames, smoke and sparks sliding off the fighters in widescreen","An empty console window behind the game on Windows"]},
     {v:"1.1.0",date:"2026-12-04",title:"Weapon Master guests, a CRT mode and widescreen fixes",
      lead:"Link and Heihachi as Weapon Master opponents, a cheat to open all of Weapon Master, the game on a real CRT, and many widescreen and online fixes.",
      highlights:["<b>Weapon Master:</b> Link and Heihachi now turn up as opponents too, with their discs added.","<b>Unlock Weapon Master</b> cheat in the in-game menu: every chapter and stage, leaving characters, weapons and the Museum as they are.","Link and Heihachi now have places in the rankings and records.","Lizardman, Assassin and Berserker get their own scenes at the end of Arcade.","Output to a real CRT TV."],
@@ -1121,7 +1126,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-12",
+  lastActivity:"2026-12-13",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1133,8 +1138,13 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"On main since 0.9.8: toolkit and sysroot tracking for builds, and stack-order and scalar-store fixes in translation.",
+  coming:"Steady speed and stability work on main.",
   releases:[
+    {v:"v0.9.10",date:"2026-12-13",title:"0.9.9 – 0.9.10: faster racing and crash reports",
+     lead:"A speed release, with a quick fix after it.",
+     highlights:["Faster racing, less stutter when saving play records, and vblank pacing.","Wheel Wizard can offer to upload logs after a crash, and the launcher shows a crash dialog."],
+     heads:["0.9.10 fixes a setup failure in 0.9.9 (undeclared fpr_single variables): if local recompilation failed with exit code 1, update and run setup again."],
+     fixes:[]},
     {v:"v0.9.8",date:"2026-12-12",title:"Retro Rewind 6.14.0 setup fix",
      lead:"A quick fix for the latest Retro Rewind pack.",
      highlights:["Retro Rewind 6.14.0 setup works on US and Japanese copies of Mario Kart Wii."],
@@ -1194,7 +1204,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-10",
+  lastActivity:"2026-12-12",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1205,7 +1215,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Competitive mode is close: rating now saved through the game's I/O, plus fixes for disconnects, rating sync and rejoining (Dec 10).",
+  coming:"Competitive mode keeps evolving: a revised rating lifecycle with penalties, CPU rosters generated when rooms start, and custom star and mega music (Dec 12).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1356,7 +1366,7 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"On main since 0.8.0: EXTRA FIGHTERS, putting Tekken Tag Tournament's fighters into Tekken 4, plus TEKKEN FORCE and TAG BRAWL.",
+  coming:"v0.8.1 is being prepared: Tekken 4 with EXTRA FIGHTERS in the browser, Tekken Tag with Tekken 4's arenas, a Windows start fix for Tekken 3, and DOA2 conversion finding its stages on Windows.",
   lastActivity:"2026-12-13",
   releases:[
     {v:"v0.8.0",date:"2026-12-12",title:"Dead or Alive 2 Hardcore joins (alpha), and Tekken 4's modes fill out",
@@ -1616,8 +1626,8 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"<b>0.10.0</b> is being prepared (the changelog is drafted): ARM64 Linux support, exporting added fighters to a file to move them between computers, <b>Angel Jin</b> from Tekken 8, an optional Transform instead of Tag for the Jins, lighter graphics, and Tekken 8 fighters hitting as far as in Tekken 8.",
-  lastActivity:"2026-12-12",
+  coming:"<b>0.10.0</b> is being prepared (the changelog is drafted): ARM64 Linux support (with memory-order fixes landing for it), exporting added fighters to a file, <b>Angel Jin</b> from Tekken 8, an optional Transform instead of Tag for the Jins, and lighter graphics.",
+  lastActivity:"2026-12-13",
   releases:[
     {v:"v0.9.1",date:"2026-12-03",title:"0.9.0 – 0.9.1: Golden Fist Launcher, six languages and Gon",
      lead:"The launcher gets a new name and a new look, the game can be played in six more languages, and Gon from Tekken 3 joins the added fighters.",
