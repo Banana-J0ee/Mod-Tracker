@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-13";
+const CHECKED="2026-12-14";
 
 const PROJECTS = [
 {
@@ -316,7 +316,13 @@ const PROJECTS = [
     ["Theater","Records every game, and exports films as MP4 videos."]
   ],
   coming:"Filling in the missing pieces of Reach, Combat Evolved and Halo 2 (some Reach mission scripts are still missing, and Halo 2's campaign is early). Eventually an open-source release.",
+  lastActivity:"2026-12-13",
   releases:[
+    {v:"0.10.13",date:"2026-12-13",title:"Every game's characters on every map, and Flood Horde",
+     lead:"Fixes first for big games and busy servers, then a big round of features: character packs, Flood Horde and smarter Forge AI.",
+     highlights:["<b>Every game's characters on every game's maps</b>, in character packs (CE, 2, 3, ODST and Reach), with hosts choosing which are off, optional or required.","<b>Flood Horde</b>, a new bundled mode: waves of AI Flood against a team (Halo 3 campaign maps needed).","Forge AI can chase players, get into vehicles and speak; every game's objects are in Forge by default.","Hosts can pick <b>who hosts next</b>, and the next host gets the lobby's map ahead of time.","Third person over either shoulder, player sizes from 10% to 3000%, and File Share on by default."],
+     heads:[],
+     fixes:["Crashes and stalls in big games and on busy servers","Slow PCs dropped while joining","Lobbies and servers stuck when a map can't load","Saved maps refused for missing pieces","Many Host-Authoritative co-op and Halo: Reach mission fixes"]},
     {v:"v0.10.12",date:"2026-11-30",title:"Much faster first start, and every game's objects work on every map",
      lead:"New installs reach the menu far faster, and objects from one Halo now behave and look like their own game on any other game's map.",
      highlights:["<b>Faster first start:</b> a new install no longer spends minutes reading every map before the menu, and Reach and ODST maps load faster too.","<b>Cross-game objects:</b> a Halo CE or Halo 2 weapon, vehicle or character placed on another game's map keeps its own rules, look, effects and HUD. Reach's armor abilities and ODST's troopers work anywhere.","An experimental flashlight option for hosts.","Fixes to the Reclaimer Kit from creators' reports."],
@@ -604,7 +610,7 @@ const PROJECTS = [
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
   coming:"The Time Trial beta, with online leaderboards for times and the new Endless Mode highscores.",
-  lastActivity:"2026-12-11",
+  lastActivity:"2026-12-14",
   releases:[
     {v:"v0.11.3",date:"2026-12-11",title:"The original loading minigame returns, and no more phantom crates",
      lead:"The minigame from the September 2001 prototype is back on loading screens, The Gauntlet's phantom crates are gone, and N. Hanced gets retuned again.",
@@ -671,7 +677,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-12-11",
+  lastActivity:"2026-12-14",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -683,7 +689,7 @@ const PROJECTS = [
     ["New fighters","Support for up to 16 fighters with their own slots and all eight colours."],
     ["Graphics & settings","Vulkan by default (Direct3D 11 optional), GameCube adapter support, dead zones and a low-latency display mode."]
   ],
-  coming:"Steady fixes on main, including Vulkan tear-free options. Linux and macOS are still experimental.",
+  coming:"A big batch on main since 0.5.9 (over 100 commits): HDR Quickplay on the HDR mod's own lobby code, Auto input delay as the only option (the same rule as SSBU Arena), and HDR mod install fixes.",
   releases:[
     {v:"v0.5.9",date:"2026-12-11",title:"Online match fixes, and 0.5.7 copies can update again",
      lead:"Mastery points for Pyra and Mythra, matches on the game's own netcode counted, and a fix for copies stuck on 0.5.7.",
@@ -810,8 +816,13 @@ const PROJECTS = [
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
   coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
-  lastActivity:"2026-12-12",
+  lastActivity:"2026-12-14",
   releases:[
+    {v:"0.9.8",date:"2026-12-14",title:"0.9.7 – 0.9.8: held items at Mt. Battle and every Gen 4–7 move",
+     lead:"Held battle items to buy, and every move from the Gen 4 to 7 packs now works.",
+     highlights:["<b>Held battle items at Mt. Battle</b> (6,000 Poké Coupons each) with Enhanced XD, from Life Orb and Choice Scarf to Assault Vest, depending on your rules' generation.","<b>Every Gen 4 to 7 move works</b>: 206 of the Gen 5-7 pack's moves now do what they do in the games, from Fling to Thousand Arrows.","Partner moves work in double battles (After You, Spotlight, Pollen Puff healing your partner).","Mods can give a Pokémon its hidden ability or change an existing ability."],
+     heads:["Online: 0.9.7 and later only battle the same version."],
+     fixes:["0.9.8: No items in battle, Nuzlocke's one catch per area and the catch-a-trainer's-Pokémon cheat doing nothing in 0.9.7"]},
     {v:"0.9.6",date:"2026-12-12",title:"0.9.3 – 0.9.6: mod updates, purified trades and fixed flames",
      lead:"Four releases in a day and a half, mostly about mods and fixes reported by testers.",
      highlights:["<b>Mod updates</b>: the launcher recognises mods however you installed them, can check for updates at start (it asks first), and updates them from the Installed tab with a Roll back.","The Battle Tower, Safari Zone and More Player Models mods now work on <b>Pokémon XG</b> too.","<b>Purified Shadow Pokémon can be traded online</b>, shiny ones included, and the extra Shadow Pokémon battle online once purified (both players need 0.9.4).","Android gets the mod Browse tab, so mods like the Safari Zone install straight on the phone.","Battle Revolution models animate smoothly and get their flames back (Chimchar, Charizard, Magmar and more)."],
@@ -922,7 +933,7 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"<b>Soulcalibur III stages</b> are in testing (Linux test builds, Dec 8), and the launcher keeps being redesigned with the shared recomp library.",
+  coming:"On main since 1.2.0: a fight's frame takes about a third less CPU, with draws recorded on a second thread, and messages from the developer in the launcher. <b>Soulcalibur III stages</b> are still in testing.",
   lastActivity:"2026-12-13",
   releases:[
     {v:"v1.2.0",date:"2026-12-13",title:"Steady shadows, a smoother Steam Deck, AA and a borderless window",
@@ -1126,7 +1137,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-13",
+  lastActivity:"2026-12-14",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1138,7 +1149,7 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"Steady speed and stability work on main.",
+  coming:"On main since 0.9.10: crash report fixes, closing or restarting the game on console exits, and graphics guards for lost devices.",
   releases:[
     {v:"v0.9.10",date:"2026-12-13",title:"0.9.9 – 0.9.10: faster racing and crash reports",
      lead:"A speed release, with a quick fix after it.",
@@ -1204,7 +1215,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-12",
+  lastActivity:"2026-12-13",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1215,7 +1226,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Competitive mode keeps evolving: a revised rating lifecycle with penalties, CPU rosters generated when rooms start, and custom star and mega music (Dec 12).",
+  coming:"Shiny characters (recoloured character and kart textures, with configurable rules) and Wii Wheel practice controls, alongside competitive mode (Dec 13).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1366,9 +1377,14 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"v0.8.1 is being prepared: Tekken 4 with EXTRA FIGHTERS in the browser, Tekken Tag with Tekken 4's arenas, a Windows start fix for Tekken 3, and DOA2 conversion finding its stages on Windows.",
-  lastActivity:"2026-12-13",
+  coming:"<b>v0.9.0 is being prepared: Bloody Roar 1, 2 and 3</b> are being added on desktop, web and Android, plus fixes for VF4 controller input and DOA2 replays.",
+  lastActivity:"2026-12-14",
   releases:[
+    {v:"v0.8.2",date:"2026-12-13",title:"0.8.1 – 0.8.2: Tekken 4 EXTRA FIGHTERS and DOA2 stages",
+     lead:"Two quick follow-ups to 0.8.0.",
+     highlights:["Tekken 4 <b>EXTRA FIGHTERS</b>: Tekken Tag Tournament's fighters in Tekken 4, with their own select page, VS and Practice.","More of DOA2's stages drawn with their own code, and DOA2 fighters in the experimental crossover.","Tekken 4 in the browser, and Tekken Tag with Tekken 4's arenas."],
+     heads:[],
+     fixes:["Tekken 3 failing to start on Windows","DOA2 conversion not finding its stages on Windows","A thrown Tekken 4 fighter losing its walls"]},
     {v:"v0.8.0",date:"2026-12-12",title:"Dead or Alive 2 Hardcore joins (alpha), and Tekken 4's modes fill out",
      lead:"A fifth main game, plus a big round of Tekken 4 modes.",
      highlights:["<b>Dead or Alive 2 Hardcore</b> (PS2) joins as an alpha on Windows, macOS and Linux: convert your own disc on the Game data screen.","Tekken 4 gains <b>TEAM BATTLE</b>, <b>TRAINING</b> with drills, and Survival results with records and GREATEST SURVIVORS.","Experimental crossover matches keep growing, now with Kasumi's combos and K.O. replays."],
@@ -1765,8 +1781,8 @@ const PROJECTS = [
     ["Picture & controls","Locked 60 fps (also in split screen), real 16:9 to 32:9, up to 8x resolution, mouse and keyboard with modern aiming, any gamepad."],
     ["Light & portable","A Weak PC preset and auto resolution, Steam Deck support, and an Android app your PC builds from your own disc."]
   ],
-  coming:"Since 1.5.5: an own renderer in the PCSX2 bridge with 1x–4x resolution, texture packs, FXAA/CAS, a zero-copy picture path and a new in-game menu with preset cards. Still being worked on: Steam Deck testing, play over slow connections, and co-op level ends.",
-  lastActivity:"2026-12-12",
+  coming:"Bridge 163 on main: the own renderer, at 2x by default on a PC (1x on the Steam Deck), and working screenshots. A devlog on the renderer is up. Still being worked on: Steam Deck testing and play over slow connections.",
+  lastActivity:"2026-12-14",
   releases:[
     {v:"1.5.5",date:"2026-12-10",title:"The performance update, and online co-op for up to 4",
      lead:"The thread that decides your frame rate needs less than half the CPU time it did, and online co-op works properly for 2, 3 and 4 players.",
