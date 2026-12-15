@@ -689,8 +689,13 @@ const PROJECTS = [
     ["New fighters","Support for up to 16 fighters with their own slots and all eight colours."],
     ["Graphics & settings","Vulkan by default (Direct3D 11 optional), GameCube adapter support, dead zones and a low-latency display mode."]
   ],
-  coming:"A big batch on main since 0.5.9 (over 100 commits): HDR Quickplay on the HDR mod's own lobby code, Auto input delay as the only option (the same rule as SSBU Arena), and HDR mod install fixes.",
+  coming:"Turning Linux rollback netcode back on once its first-fight crash is found.",
   releases:[
+    {v:"v0.6.1",date:"2026-12-14",title:"0.6.0 – 0.6.1: new PLAY page, HDR from the launcher, forced updates",
+     lead:"A big launcher update: a new PLAY page, HDR (HewDraw Remix) built in with its own Quickplay, a NEWS page, and online play now requiring 0.6.0. 0.6.1 followed as a Linux hotfix.",
+     highlights:["<b>New PLAY page</b>: Vanilla, Modded and HDR cards, the Ranked panel, launch presets and a count of players online.","<b>HDR from the launcher</b>: install and play HewDraw Remix (pinned to v0.50.12), with <b>HDR Quickplay</b> putting you in an HDR-only queue.","A <b>NEWS page</b> in the launcher and news inside the game.","<b>Forced updates</b>: the launcher updates itself at start and never goes back a version.","Auto input delay only, using SSBU Arena's rule: a little more delay, far fewer rollbacks."],
+     heads:["Online play requires 0.6.0; older versions are refused by the official lobbies.","The first update to 0.6.0 recompiles the game (about 10 minutes).","Elite Smash is off.","0.6.1: rollback netcode is switched off on Linux for now after a crash in 0.6.0."],
+     fixes:["0.6.1: the Linux build failing with newer compilers (Steam Deck, CachyOS)","A stuck update folder stopping the update"]},
     {v:"v0.5.9",date:"2026-12-11",title:"Online match fixes, and 0.5.7 copies can update again",
      lead:"Mastery points for Pyra and Mythra, matches on the game's own netcode counted, and a fix for copies stuck on 0.5.7.",
      highlights:["Pyra / Mythra matches give mastery points again (the lobby had refused them).","Matches played with the game's own netcode (3–4 players, or rollback off) now count, with a match report.","After a 1-on-1, OpenSmash says so when your opponent disconnects instead of leaving the results hanging."],
@@ -816,8 +821,13 @@ const PROJECTS = [
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
   coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
-  lastActivity:"2026-12-14",
+  lastActivity:"2026-12-15",
   releases:[
+    {v:"0.9.10",date:"2026-12-14",title:"0.9.9 – 0.9.10: modding tools and real flames",
+     lead:"New tools for mod makers (nothing changes in play unless a mod uses them), then better flames on the Ultra Sun / Ultra Moon models.",
+     highlights:["Mods can add <b>a mode of their own</b> to the VS MODE page, with its own save, plus their own storage, PC box and bag control, and custom Shadow Pokémon.","Another 52 of the game's functions matched to the original code.","0.9.10: flames on Alolan Marowak, Mega Charizard X and Y and Mega Blaziken look like flames, and Primal Kyogre's glow is coloured (make the models again)."],
+     heads:["0.9.10 still battles 0.9.8 and 0.9.9 online."],
+     fixes:[]},
     {v:"0.9.8",date:"2026-12-14",title:"0.9.7 – 0.9.8: held items at Mt. Battle and every Gen 4–7 move",
      lead:"Held battle items to buy, and every move from the Gen 4 to 7 packs now works.",
      highlights:["<b>Held battle items at Mt. Battle</b> (6,000 Poké Coupons each) with Enhanced XD, from Life Orb and Choice Scarf to Assault Vest, depending on your rules' generation.","<b>Every Gen 4 to 7 move works</b>: 206 of the Gen 5-7 pack's moves now do what they do in the games, from Fling to Thousand Arrows.","Partner moves work in double battles (After You, Spotlight, Pollen Puff healing your partner).","Mods can give a Pokémon its hidden ability or change an existing ability."],
@@ -933,8 +943,8 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"On main since 1.2.0: a fight's frame takes about a third less CPU, with draws recorded on a second thread, and messages from the developer in the launcher. <b>Soulcalibur III stages</b> are still in testing.",
-  lastActivity:"2026-12-13",
+  coming:"On main since 1.2.0: a third less CPU per fight frame, a Quit to launcher key, a hidden mouse pointer, and starting games from a frontend or an arcade stick. <b>Soulcalibur III stages</b> are still in testing.",
+  lastActivity:"2026-12-14",
   releases:[
     {v:"v1.2.0",date:"2026-12-13",title:"Steady shadows, a smoother Steam Deck, AA and a borderless window",
      lead:"Shadows that no longer flicker on slower computers, a steadier Steam Deck, new graphics settings, and a launcher that can start with the computer.",
@@ -1149,8 +1159,13 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"On main since 0.9.10: crash report fixes, closing or restarting the game on console exits, and graphics guards for lost devices.",
+  coming:"Steady speed and stability work on main.",
   releases:[
+    {v:"v0.9.11",date:"2026-12-14",title:"Crash fixes and a faster graphics pipeline",
+     lead:"Stability and speed: fixes for graphics crashes and a faster GX pipeline.",
+     highlights:["Fixes for D3D12, staging overflow and graphics start-up crashes.","The game closes or restarts properly on console exits.","A faster GX/Aurora pipeline, with optional x86-64-v4 builds for newer CPUs.","Crash reports can include memory excerpts."],
+     heads:[],
+     fixes:[]},
     {v:"v0.9.10",date:"2026-12-13",title:"0.9.9 – 0.9.10: faster racing and crash reports",
      lead:"A speed release, with a quick fix after it.",
      highlights:["Faster racing, less stutter when saving play records, and vblank pacing.","Wheel Wizard can offer to upload logs after a crash, and the launcher shows a crash dialog."],
@@ -1215,7 +1230,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-13",
+  lastActivity:"2026-12-14",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1226,7 +1241,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Shiny characters (recoloured character and kart textures, with configurable rules) and Wii Wheel practice controls, alongside competitive mode (Dec 13).",
+  coming:"Shiny and holo character skins, Wii Wheel practice controls, and online pause fixes, alongside competitive mode (Dec 14).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1367,7 +1382,7 @@ const PROJECTS = [
   repo:"openkumite/openkumite",
   game:"Tekken 3 (PS1), plus Tekken 2, Tekken Tag Tournament (PS2) and more · Windows, macOS, Linux, Android, browser",
   blurb:"An open-source 3D fighting game engine, written in Rust, that plays Tekken 3 as the original does, converted from your own PS1 disc. It isn't an emulator: the game data is turned into standard files and run by its own engine, natively or in a web browser. Optional packs add Tekken 2's fighters, Tekken 3's arcade stages, Counter-Strike levels as arenas, and Tekken Tag Tournament from your PS2 disc as a game of its own. It has local and online play with rollback netcode.",
-  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.8.0 on Dec 12). It now plays Tekken 3 and Tekken Tag, Tekken 4 in beta, and Virtua Fighter 4 Evolution and Dead or Alive 2 Hardcore in alpha. Accuracy is checked against the original games, frame for frame in places. You need your own disc images; the game converts them. There's also a browser version, and builds for Android.",
+  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.9.1 on Dec 14). It now plays Tekken 3 and Tekken Tag, Tekken 4 in beta, and Virtua Fighter 4 Evolution, Dead or Alive 2 Hardcore and Bloody Roar 1–3 in alpha. Accuracy is checked against the original games, frame for frame in places. You need your own disc images; the game converts them. There's also a browser version, and builds for Android.",
   features:[
     ["Tekken 3, faithfully","Arcade, VS, Team Battle, Time Attack, Survival, Tekken Force, Practice and more, matched closely to the PS1."],
     ["Optional packs","Tekken 2's fighters join the roster, the arcade version's 3D stages replace the flat backdrops, and Counter-Strike levels become arenas and Force stages."],
@@ -1377,9 +1392,14 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"<b>v0.9.0 is being prepared: Bloody Roar 1, 2 and 3</b> are being added on desktop, web and Android, plus fixes for VF4 controller input and DOA2 replays.",
-  lastActivity:"2026-12-14",
+  coming:"On main since 0.9.1: Tekken 4 Tag Brawl online with teams and CPU slots, plus wall, contact and camera fixes for Tekken 4.",
+  lastActivity:"2026-12-15",
   releases:[
+    {v:"v0.9.1",date:"2026-12-14",title:"Bloody Roar 1, 2 and 3 join (alpha)",
+     lead:"Three new main games on desktop, web and Android, converted from your own discs.",
+     highlights:["<b>Bloody Roar</b>: a versus mode with four fighters and eleven stages, from both US PlayStation discs.","<b>Bloody Roar 2</b> on its own US disc, with optional fighters and stages from the first game.","<b>Bloody Roar 3</b> from US or European PS2 discs (PAL at 50 Hz, timers and movies included).","The experimental crossover adds the 14 Bloody Roar 3 fighters, with Beast transformations.","Better controller input and hit timing in VF4, and DOA2 stage transitions such as the stained-glass window."],
+     heads:["The Bloody Roar games, VF4 and DOA2 are alphas; the project documents the remaining differences."],
+     fixes:[]},
     {v:"v0.8.2",date:"2026-12-13",title:"0.8.1 – 0.8.2: Tekken 4 EXTRA FIGHTERS and DOA2 stages",
      lead:"Two quick follow-ups to 0.8.0.",
      highlights:["Tekken 4 <b>EXTRA FIGHTERS</b>: Tekken Tag Tournament's fighters in Tekken 4, with their own select page, VS and Practice.","More of DOA2's stages drawn with their own code, and DOA2 fighters in the experimental crossover.","Tekken 4 in the browser, and Tekken Tag with Tekken 4's arenas."],
@@ -1539,8 +1559,8 @@ const PROJECTS = [
     ["Customisable","Edit NPC spawns, item stats and shops in the singleplayer config folder (unsupported)."],
     ["Your save is yours","If the live server ever shuts down, the team promises to release everyone's saves and a fresh singleplayer build."]
   ],
-  coming:"November alone added the Garden of Tranquility and Elemental Workshop II quests, Mort'ton's shade catacombs, underwater areas and a new scaling XP rate option.",
-  lastActivity:"2026-12-09",
+  coming:"Telegrab was rewritten on Dec 14. Refresh singleplayer from the launcher to pick up changes.",
+  lastActivity:"2026-12-14",
   releases:[
     {v:"master",date:"2026-12-09",title:"Tramps, teleport jewelry and Pest Control fixes",
      lead:"A busier few days in the server code that singleplayer is built from.",
