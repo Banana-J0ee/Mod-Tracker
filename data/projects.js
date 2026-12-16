@@ -1850,5 +1850,113 @@ const PROJECTS = [
      heads:[],
      fixes:[]}
   ]
-}
-];
+},
+{
+  id:"openpete",
+  name:"OpenPete",
+  repo:"tyscorp/openpete",
+  img:"assets/img/openpete.jpg",
+  game:"Spyro the Dragon, Spyro 2: Ripto's Rage! & Spyro: Year of the Dragon (PS1) · Windows, Linux",
+  blurb:"A PC port of the original PlayStation Spyro trilogy. The games' MIPS code is statically recompiled to C, the PlayStation's system library is replaced with a PC version, and a native Vulkan renderer draws the scene from the game's own state. You play from your own NTSC-U disc images.",
+  status:"<b>Active:</b> public since April, with Spyro 1 releases from v0.2.0. <b>v0.5.0</b> (Dec 15) brought all three games into one launcher. Not accepting contributions; the source is published to read and learn from.",
+  features:[
+    ["The whole trilogy","Spyro the Dragon, Ripto's Rage! and Year of the Dragon in one launcher, each from your own US disc."],
+    ["Native renderer","A Vulkan renderer that draws from gameplay state, with extended LOD, per-pixel fog and a choice of internal resolution."],
+    ["Faithful controls","Analog sticks with the original console's response curve, full key and controller rebinding."],
+    ["Modding SDK","Texture, music and sound packs, and a documented SDK for mods."],
+    ["Display options","Choose the GPU and monitor, variable refresh (G-SYNC, FreeSync) and sector visibility modes."],
+    ["Bug reports","F9 saves a zip of the last 30 to 60 seconds of play with your settings and logs."]
+  ],
+  coming:"Work continues daily on the renderer and the terrain code.",
+  lastActivity:"2026-12-15",
+  releases:[
+    {v:"v0.5.1",date:"2026-12-15",title:"0.5.0 – 0.5.1: all three games, and a faster renderer",
+     lead:"A new launcher for the whole trilogy, a much faster renderer, and a long list of settings.",
+     highlights:["<b>A new launcher supporting all 3 games</b>; the program is now called openpete.","About <b>50% faster on the GPU</b> (up to 75% with extended LOD) and 20% less memory.","New settings: fog, GPU, monitor, VRR, internal resolution and sector visibility.","Controller navigation and rebinding in the advanced menu; holding Start opens settings.","Reads DexDrive, VGS and PSP/PS3 memory cards (read-only), and adds a shader precompilation step."],
+     heads:["You need your own NTSC-U disc images of each game."],
+     fixes:["Sound falling behind after the game slows down","A stutter when taking a screenshot (F12)","0.5.1: a crash on some AMD cards in Icy Flight (Spyro 1)"]}
+  ]
+},
+{
+  id:"openxmb",
+  name:"OpenXMB",
+  repo:"phenom64/OpenXMB",
+  img:"assets/img/openxmb.jpg",
+  game:"PS3 XrossMediaBar (XMB) · Windows, Linux, macOS",
+  blurb:"An open-source reimagining of the PS3's XrossMediaBar as a PC front end, written in C++23 with Vulkan. It gathers your Steam, RPCS3, PCSX2, DuckStation and RetroArch games into one XMB, with the silk-wave backgrounds, gameboot animations and music visualisers of the original.",
+  status:"<b>Beta:</b> first released in May, with Beta 4 on Dec 7 and Beta 4.1 on Dec 8. Emulators, BIOS and firmware aren't included; install them separately.",
+  features:[
+    ["PS3-accurate XMB","Silk ribbon backgrounds with monthly and time-of-day colours, glass icons and PS3-timed navigation."],
+    ["One game library","Finds Steam, RPCS3, PCSX2, DuckStation and RetroArch games, fetches missing art, and plays gameboot animations."],
+    ["In-game XMB","Press Guide or Home over a running game to quit, take screenshots or switch, with trophies from RPCS3 and RetroAchievements."],
+    ["Friends & chat","Steam friends in PS3 order, Discord Rich Presence, and Discord and Steam chat inside the XMB."],
+    ["Remote Play","A Moonlight client and Sunshine host controls, plus Steam Remote Play."],
+    ["Media","Three music visualisers, a video player, photo viewer, web browser and disc playback."]
+  ],
+  coming:"More speed and polish after Beta 4.1; recent work on main defers PPSSPP launches until the gameboot finishes.",
+  lastActivity:"2026-12-13",
+  releases:[
+    {v:"0.4.1-beta.4.1",date:"2026-12-08",title:"Beta 4.1: a steady 60 fps",
+     lead:"A speed release: the XMB now holds 60 fps on the main screen and in Settings.",
+     highlights:["Settings checks moved to a worker, so the menu renders in under a millisecond instead of dropping to 15–38 fps on some machines.","Full frame rate whenever the XMB is on screen; the 30 fps limit applies only when minimised or covered.","Photos and thumbnails use far less memory and no longer freeze column changes.","A rebuilt Initial Setup, a working passcode, PS3-style Date and Time Settings, and calmer interface sounds."],
+     heads:["A beta (pre-release)."],
+     fixes:["Streaks in the background on HDR screens","Layout problems on ultrawide displays"]},
+    {v:"0.4.0-beta.4",date:"2026-12-07",title:"Beta 4",
+     lead:"The big feature release: trophies, friends and chat, Remote Play and system updates.",
+     highlights:["In-game XMB over running games, with a Trophy Collection.","Steam friends, Discord Rich Presence and in-XMB chat.","Remote Play with Moonlight, Sunshine and Steam.","Signed delta system updates and 12 languages."],
+     heads:["A beta (pre-release)."],
+     fixes:[]}
+  ]
+},
+{
+  id:"smashport",
+  name:"Smash T.V. Enhanced",
+  repo:"meathax/smashport",
+  img:"assets/img/smashport.jpg",
+  game:"Smash T.V. (arcade) · Windows, Linux & Steam Deck",
+  blurb:"An enhanced native PC port of the Smash T.V. arcade game, statically recompiled from your own L8 arcade ROM set. Play the arcade-exact 4:3 original, or a rebuilt 16:9 widescreen campaign with hundreds of new weapons, a huge roster of playable characters, AI companions, online play and ray tracing.",
+  status:"<b>Very active:</b> first release Nov 17, with about 30 releases since (v1.0.28 on Dec 14). Available through RecompLauncher and Quiver Launcher. You need your own retail L8 ROM set.",
+  features:[
+    ["Two ways to play","The arcade-exact 4:3 original, or a rebalanced 16:9 widescreen campaign with NORMAL, HARD and INSANE."],
+    ["325 new weapons","Tiered drops, items and 25 deployable turrets, with a Compendium and a live test range."],
+    ["100 contestants","A fighting-game style character select, plus AI companions to fill up to four squad slots."],
+    ["Online & LAN","Public games, drop-in partners, direct IP, LAN and couch co-op."],
+    ["Leaderboards","Global boards with replay-verified VCR playback, and 106 achievements."],
+    ["Looks & sound","Unlocked frame rates, optional DXR ray tracing, CRT presets, persistent gore and chip-exact sound."]
+  ],
+  coming:"Releases come every day or two.",
+  lastActivity:"2026-12-16",
+  releases:[
+    {v:"v1.0.28",date:"2026-12-14",title:"1.0.25 – 1.0.28: Ultra+ effects, co-op fixes and smarter companions",
+     lead:"Four releases in two days: bigger effects, steadier online co-op and smarter AI companions.",
+     highlights:["<b>Ultra+</b> graphics with up to a million GPU particles, and compact explosions.","Online co-op processes inputs before the next frame, fixing desyncs in crowded fights.","<b>Pixel Rim</b> is the new default player marker in widescreen.","AI companions pick their own firing positions and spread out."],
+     heads:["For online co-op, both players need the same version.","Widescreen scores moved to a new leaderboard (wide28)."],
+     fixes:["Widescreen desyncs during crowded fights and death animations"]}
+  ]
+},
+{
+  id:"bros35",
+  name:"bros35",
+  repo:"gminustwo/bros35",
+  img:"assets/img/bros35.jpg",
+  game:"Super Mario Bros. 35 (Switch) · Windows, macOS (Apple Silicon), Linux & Steam Deck, Android (experimental)",
+  blurb:"Super Mario Bros. 35 running natively on PC, statically recompiled from your own copy of the Switch game. Nintendo shut its servers down in 2021; bros35 brings 35-player battles back against real players on a bros35 server, 34 bots on your own PC, or both.",
+  status:"<b>Active:</b> v1.0.0 on Nov 28, latest v1.0.4 (Dec 12). Online works out of the box with a public server, and anyone can run their own. You need your own copy of the game, version 1.0.2.",
+  features:[
+    ["35-player battles","Against real players on a bros35 server, bots filling empty places, or 34 bots on your own PC."],
+    ["Your own server","Point the game at any bros35 server, or run one yourself."],
+    ["Course Practice","Works offline, with every course open."],
+    ["Wait for players","Choose how long to wait in the lobby, from 5 seconds to 1.5 minutes."],
+    ["Bots that replay real runs","Bots replay recorded runs fetched from the server."],
+    ["Many platforms","Windows, Apple Silicon Macs, Linux and the Steam Deck, with an experimental Android build."]
+  ],
+  coming:"Work on main includes a comment filter. An occasional freeze (issue #4) is still being investigated.",
+  lastActivity:"2026-12-13",
+  releases:[
+    {v:"v1.0.4",date:"2026-12-12",title:"Faster setup that catches bad game files",
+     lead:"Setup checks your game files and runs faster.",
+     highlights:["<b>Setup checks your game files</b> and names any that are damaged, changed or not version 1.0.2, instead of crashing every course later.","Faster setup: 172 to 114 seconds on the developer's PC.","A new Use all processor cores option (turn it off if setup fails or your PC freezes).","Solo battles start on the course you picked more often, and logs say more about freezes."],
+     heads:["The start screen offers the update; it recompiles the game once."],
+     fixes:[]}
+  ]
+}];
