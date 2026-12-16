@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-14";
+const CHECKED="2026-12-15";
 
 const PROJECTS = [
 {
@@ -610,7 +610,7 @@ const PROJECTS = [
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
   coming:"The Time Trial beta, with online leaderboards for times and the new Endless Mode highscores.",
-  lastActivity:"2026-12-14",
+  lastActivity:"2026-12-15",
   releases:[
     {v:"v0.11.3",date:"2026-12-11",title:"The original loading minigame returns, and no more phantom crates",
      lead:"The minigame from the September 2001 prototype is back on loading screens, The Gauntlet's phantom crates are gone, and N. Hanced gets retuned again.",
@@ -677,7 +677,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-12-14",
+  lastActivity:"2026-12-15",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -691,6 +691,11 @@ const PROJECTS = [
   ],
   coming:"Turning Linux rollback netcode back on once its first-fight crash is found.",
   releases:[
+    {v:"v0.6.2",date:"2026-12-15",title:"Battle Arena and HDR fixes",
+     lead:"A bug-fix release for online play and the HDR mod.",
+     highlights:["Battle Arenas should no longer end after every match with a false Opponent disconnected (not yet tested in a real match).","PLAY HDR checks and rebuilds HDR's plugins first, and HDR and your own mods are kept apart.","HDR now installs Smashline 2.0 and replaces an old Smashline automatically.","HDR Quickplay always uses netplay version 2."],
+     heads:["On Windows the runtime downloads ready-made; on Linux and macOS a few files are compiled again.","The macOS fixes haven't been tried on a player's Mac yet."],
+     fixes:["A false Opponent disconnected in Quickplay without rollback","plugin probe failed code 3"]},
     {v:"v0.6.1",date:"2026-12-14",title:"0.6.0 – 0.6.1: new PLAY page, HDR from the launcher, forced updates",
      lead:"A big launcher update: a new PLAY page, HDR (HewDraw Remix) built in with its own Quickplay, a NEWS page, and online play now requiring 0.6.0. 0.6.1 followed as a Linux hotfix.",
      highlights:["<b>New PLAY page</b>: Vanilla, Modded and HDR cards, the Ranked panel, launch presets and a count of players online.","<b>HDR from the launcher</b>: install and play HewDraw Remix (pinned to v0.50.12), with <b>HDR Quickplay</b> putting you in an HDR-only queue.","A <b>NEWS page</b> in the launcher and news inside the game.","<b>Forced updates</b>: the launcher updates itself at start and never goes back a version.","Auto input delay only, using SSBU Arena's rule: a little more delay, far fewer rollbacks."],
@@ -823,6 +828,11 @@ const PROJECTS = [
   coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
   lastActivity:"2026-12-15",
   releases:[
+    {v:"0.9.11",date:"2026-12-15",title:"Mod modes and an Android model fix",
+     lead:"Small fixes for mod makers and Android.",
+     highlights:["A mod's own mode now starts straight in its own room, skipping the New Game setup."],
+     heads:["Still battles 0.9.8 to 0.9.10 online."],
+     fixes:["Android: a table is missing the key port_code when making the Ultra Sun / Ultra Moon models"]},
     {v:"0.9.10",date:"2026-12-14",title:"0.9.9 – 0.9.10: modding tools and real flames",
      lead:"New tools for mod makers (nothing changes in play unless a mod uses them), then better flames on the Ultra Sun / Ultra Moon models.",
      highlights:["Mods can add <b>a mode of their own</b> to the VS MODE page, with its own save, plus their own storage, PC box and bag control, and custom Shadow Pokémon.","Another 52 of the game's functions matched to the original code.","0.9.10: flames on Alolan Marowak, Mega Charizard X and Y and Mega Blaziken look like flames, and Primal Kyogre's glow is coloured (make the models again)."],
@@ -943,9 +953,14 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"On main since 1.2.0: a third less CPU per fight frame, a Quit to launcher key, a hidden mouse pointer, and starting games from a frontend or an arcade stick. <b>Soulcalibur III stages</b> are still in testing.",
-  lastActivity:"2026-12-14",
+  coming:"Test builds (Dec 15) turn the second thread on by default on Windows and write vertices straight into upload memory, and play the European disc on Android. Also on main: SC2's reverb, per-shader settings while playing. <b>Soulcalibur III stages</b> are still in testing.",
+  lastActivity:"2026-12-15",
   releases:[
+    {v:"v1.3.0",date:"2026-12-15",title:"A steady 60 on the Steam Deck",
+     lead:"About a third less work per frame for the processor, and a Steam Deck fight that now holds 60.",
+     highlights:["<b>A third less work per frame</b> on the game's main thread; a Steam Deck test fight that missed about 50 frames in 1.2.0 now <b>holds 60</b>.","On Linux and macOS the drawing is prepared on a second thread, with no added delay (RECOMP_RENDER_THREAD=1 tries it on Windows and Android).","Messages from the developer in the launcher (for news like online play being down)."],
+     heads:["The Windows build is still marked untested by the developer."],
+     fixes:[]},
     {v:"v1.2.0",date:"2026-12-13",title:"Steady shadows, a smoother Steam Deck, AA and a borderless window",
      lead:"Shadows that no longer flicker on slower computers, a steadier Steam Deck, new graphics settings, and a launcher that can start with the computer.",
      highlights:["<b>Shadows stay dark</b> on the Steam Deck and older PCs, instead of fading or flickering when a frame runs long.","<b>Steam Deck:</b> about a third fewer dropped frames in a fight, and shaders are kept between launches so first-time hitches happen only once.","<b>Anisotropic filtering</b> up to 16x and <b>anti-aliasing</b> (MSAA 2x–8x or SMAA) in the launcher's Settings.","<b>Borderless window</b> full screen, for RTX HDR, overlays and recorders.","<b>Start up</b> options: open the launcher with the computer and go straight into a game, with optional restart and shut-down buttons."],
@@ -1147,7 +1162,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-14",
+  lastActivity:"2026-12-15",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1202,7 +1217,7 @@ const PROJECTS = [
   id:"mkw100",
   name:"MKW100",
   repo:"vinichenzo279-wq/mkw100",
-  lastActivity:"2026-12-06",
+  lastActivity:"2026-12-15",
   game:"Mario Kart Wii (PAL) · Windows",
   blurb:"A fork of WiiCompiled built for giant offline races: up to 255 racers in VS, Team VS, Battle and Grand Prix. It can also build versions of popular Mario Kart Wii mods that support huge fields, including Retro Rewind (up to 160 racers), Item Fever, Insane Kart Wii, Formula Kart Wii and 8-player split screen.",
   status:"<b>Active, now going online.</b> There are no releases: you build it on your PC from an installed WiiCompiled (with its full build kit), the .NET SDK and Git. Daily work. The newest changes add online lobbies past 12 players and a server you can host yourself.",
@@ -1213,7 +1228,7 @@ const PROJECTS = [
     ["Long races","1 to 99 laps, and Lap KO modes."],
     ["Split screen","2 to 4 local players (5 to 8 with the 8-player build), with CPUs filling the field."]
   ],
-  coming:"Online play past 12 racers is the current focus: lobby, results and VR screens for Worldwide races.",
+  coming:"Online rooms past 12 are filling out: vote pages that count the whole room, other players' Mii names in races and results, and friend rooms (Dec 15).",
   releases:[
     {v:"main",date:"2026-12-06",title:"Online races past 12 players",
      lead:"A burst of online work in the code (the project doesn't publish releases).",
@@ -1230,7 +1245,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-14",
+  lastActivity:"2026-12-16",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1241,7 +1256,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Shiny and holo character skins, Wii Wheel practice controls, and online pause fixes, alongside competitive mode (Dec 14).",
+  coming:"Item rain for every local player, crash guards for missing assets, plus shiny and holo skins and competitive mode (Dec 16).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1382,7 +1397,7 @@ const PROJECTS = [
   repo:"openkumite/openkumite",
   game:"Tekken 3 (PS1), plus Tekken 2, Tekken Tag Tournament (PS2) and more · Windows, macOS, Linux, Android, browser",
   blurb:"An open-source 3D fighting game engine, written in Rust, that plays Tekken 3 as the original does, converted from your own PS1 disc. It isn't an emulator: the game data is turned into standard files and run by its own engine, natively or in a web browser. Optional packs add Tekken 2's fighters, Tekken 3's arcade stages, Counter-Strike levels as arenas, and Tekken Tag Tournament from your PS2 disc as a game of its own. It has local and online play with rollback netcode.",
-  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.9.1 on Dec 14). It now plays Tekken 3 and Tekken Tag, Tekken 4 in beta, and Virtua Fighter 4 Evolution, Dead or Alive 2 Hardcore and Bloody Roar 1–3 in alpha. Accuracy is checked against the original games, frame for frame in places. You need your own disc images; the game converts them. There's also a browser version, and builds for Android.",
+  status:"<b>Very active:</b> started in late October, with releases every day or two (v0.9.2 on Dec 15). It plays Tekken 3, Tekken Tag and Tekken 4 (with online play), plus Virtua Fighter 4 Evolution, Dead or Alive 2 Hardcore and Bloody Roar 1–3 in alpha. Accuracy is checked against the original games, frame for frame in places. You need your own disc images; the game converts them. There's also a browser version, and builds for Android.",
   features:[
     ["Tekken 3, faithfully","Arcade, VS, Team Battle, Time Attack, Survival, Tekken Force, Practice and more, matched closely to the PS1."],
     ["Optional packs","Tekken 2's fighters join the roster, the arcade version's 3D stages replace the flat backdrops, and Counter-Strike levels become arenas and Force stages."],
@@ -1392,9 +1407,14 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"On main since 0.9.1: Tekken 4 Tag Brawl online with teams and CPU slots, plus wall, contact and camera fixes for Tekken 4.",
-  lastActivity:"2026-12-15",
+  coming:"On main since 0.9.2: <b>Cross-fight</b> across all eight games, launched from Game data, with two-player rollback, on desktop, Android and the web.",
+  lastActivity:"2026-12-16",
   releases:[
+    {v:"v0.9.2",date:"2026-12-15",title:"Tekken 4 and Tekken Tag out of beta, with Tekken 4 online",
+     lead:"Tekken 4 and Tekken Tag Tournament leave beta, and Tekken 4 goes online with rollback.",
+     highlights:["<b>Tekken 4 and Tekken Tag Tournament are out of beta</b> on desktop, web and Android.","<b>Tekken 4 online</b> with rollback: VS, Team Battle, co-op Tekken Force and both Tag Brawl modes, for two to four players, with CPU fighters filling empty seats.","Survival replays, and teams or Free for All in Tag Brawl.","Tekken Force gets lighting, fog, breakable doors and music; fighters keep looking at their opponents through attacks and replays."],
+     heads:["Convert the European Tekken 4 disc again in Game data (pack format 40), and keep the Tekken Tag pack installed.","Everyone in an online match needs the same engine version and compatible game data."],
+     fixes:["Wall throws coming apart","Fighters not following changes in floor height"]},
     {v:"v0.9.1",date:"2026-12-14",title:"Bloody Roar 1, 2 and 3 join (alpha)",
      lead:"Three new main games on desktop, web and Android, converted from your own discs.",
      highlights:["<b>Bloody Roar</b>: a versus mode with four fighters and eleven stages, from both US PlayStation discs.","<b>Bloody Roar 2</b> on its own US disc, with optional fighters and stages from the first game.","<b>Bloody Roar 3</b> from US or European PS2 discs (PAL at 50 Hz, timers and movies included).","The experimental crossover adds the 14 Bloody Roar 3 fighters, with Beast transformations.","Better controller input and hit timing in VF4, and DOA2 stage transitions such as the stained-glass window."],
@@ -1559,9 +1579,14 @@ const PROJECTS = [
     ["Customisable","Edit NPC spawns, item stats and shops in the singleplayer config folder (unsupported)."],
     ["Your save is yours","If the live server ever shuts down, the team promises to release everyone's saves and a fresh singleplayer build."]
   ],
-  coming:"Telegrab was rewritten on Dec 14. Refresh singleplayer from the launcher to pick up changes.",
-  lastActivity:"2026-12-14",
+  coming:"Quests and achievement diary tasks keep arriving. Refresh singleplayer from the launcher to pick up changes.",
+  lastActivity:"2026-12-15",
   releases:[
+    {v:"master",date:"2026-12-15",title:"In Search of the Myreque",
+     lead:"A new quest and a few more additions in the server code singleplayer is built from.",
+     highlights:["<b>In Search of the Myreque</b> quest added.","Achievement diary tasks for the Lunar Isle essence mine and the barbarian agility course.","Telegrab rewritten (Dec 14), and a better-looking pyre site sequence."],
+     heads:["Refresh singleplayer from the launcher's Singleplayer tab to pick these up."],
+     fixes:["forceWalk's noclip mode"]},
     {v:"master",date:"2026-12-09",title:"Tramps, teleport jewelry and Pest Control fixes",
      lead:"A busier few days in the server code that singleplayer is built from.",
      highlights:["Tramp NPCs are finished.","Fixes for teleportation jewelry and Beast of Burden storage.","Pest Control torchers and defilers attack from the right range.","Interactions no longer fail when your path ends right next to scenery.","The Lumbridge guide no longer turns up in the Kharazi jungle."],
@@ -1662,8 +1687,8 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"<b>0.10.0</b> is being prepared (the changelog is drafted): ARM64 Linux support (with memory-order fixes landing for it), exporting added fighters to a file, <b>Angel Jin</b> from Tekken 8, an optional Transform instead of Tag for the Jins, and lighter graphics.",
-  lastActivity:"2026-12-13",
+  coming:"<b>0.10.0</b> is being prepared: ARM64 Linux, exporting added fighters to a file, <b>Angel Jin</b>, Transform instead of Tag for the Jins, lighter graphics, and a fix for growing input delay in Steam's Game Mode with a frame limit.",
+  lastActivity:"2026-12-15",
   releases:[
     {v:"v0.9.1",date:"2026-12-03",title:"0.9.0 – 0.9.1: Golden Fist Launcher, six languages and Gon",
      lead:"The launcher gets a new name and a new look, the game can be played in six more languages, and Gon from Tekken 3 joins the added fighters.",
@@ -1801,8 +1826,8 @@ const PROJECTS = [
     ["Picture & controls","Locked 60 fps (also in split screen), real 16:9 to 32:9, up to 8x resolution, mouse and keyboard with modern aiming, any gamepad."],
     ["Light & portable","A Weak PC preset and auto resolution, Steam Deck support, and an Android app your PC builds from your own disc."]
   ],
-  coming:"Bridge 163 on main: the own renderer, at 2x by default on a PC (1x on the Steam Deck), and working screenshots. A devlog on the renderer is up. Still being worked on: Steam Deck testing and play over slow connections.",
-  lastActivity:"2026-12-14",
+  coming:"Bridges 165–167 on main: a new resizable F1 menu with one resolution setting, sharpening for the own renderer, and an exact-fit picture. Still being worked on: Steam Deck testing and play over slow connections.",
+  lastActivity:"2026-12-15",
   releases:[
     {v:"1.5.5",date:"2026-12-10",title:"The performance update, and online co-op for up to 4",
      lead:"The thread that decides your frame rate needs less than half the CPU time it did, and online co-op works properly for 2, 3 and 4 players.",
