@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-16";
+const CHECKED="2026-12-18";
 
 const PROJECTS = [
 {
@@ -316,8 +316,13 @@ const PROJECTS = [
     ["Theater","Records every game, and exports films as MP4 videos."]
   ],
   coming:"Filling in the missing pieces of Reach, Combat Evolved and Halo 2 (some Reach mission scripts are still missing, and Halo 2's campaign is early). Eventually an open-source release.",
-  lastActivity:"2026-12-16",
+  lastActivity:"2026-12-18",
   releases:[
+    {v:"0.10.15",date:"2026-12-18",title:"Custom Firefight for Reach and ODST",
+     lead:"Import, edit and save Firefight game types for Halo: Reach and Halo 3: ODST.",
+     highlights:["<b>Custom Firefight</b>: choose each wave's squads, teams, loadouts, lives and survival rules, and switch between Firefight, Campaign and Custom Games from the lobby.","Spartan or Elite teams in Reach Firefight, and custom Red, Yellow and Blue skulls.","SDR gamma and black level per game, two more Vertical Sync modes, and dynamic spotlights."],
+     heads:[],
+     fixes:["Co-op lobbies when the host changes","Team shuffles and split-screen lobby controls","Forge and Reclaimer Kit saving","Theater pausing when it opens"]},
     {v:"0.10.14",date:"2026-12-16",title:"Forge scaling, shadow settings and Escalation Slayer options",
      lead:"Scale or hide Forge objects, tune shadows, pick Reach loadouts beside the action, and more Escalation Slayer options.",
      highlights:["<b>Scale or hide Forge objects</b>, and better performance on large Forge maps.","Dynamic shadow and atmospheric fog settings in Advanced Graphics; SDR brightness now matches MCC.","Escalation Slayer gets its own trait sets and Tier sharing.","Multiplayer uses each map's own characters by default, and friends stand out in server lists.","Campaign mods can carry equipment and script values between missions; the Editing Kit adds AI traits for multiplayer squads."],
@@ -682,7 +687,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-12-15",
+  lastActivity:"2026-12-18",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -696,6 +701,11 @@ const PROJECTS = [
   ],
   coming:"Linux work on main: a container for image-based systems, a fix for crashes when the game exits, and shader warm-up that keeps its work. Linux rollback stays off until its crash is found.",
   releases:[
+    {v:"v0.6.3",date:"2026-12-18",title:"Quickplay and graphics fixes",
+     lead:"A bug-fix release for online play and graphics.",
+     highlights:["Menus stay at 60 fps when offline fights run at 120 or 240 fps."],
+     heads:["Only the runtime updates; the game isn't recompiled."],
+     fixes:["Quickplay's Connection error (-989) after a rollback match","False freeze reports at the first online set-up","The Vulkan crash on Kirby's flaming hammer on some NVIDIA cards","A Direct3D 11 crash at a load"]},
     {v:"v0.6.2",date:"2026-12-15",title:"Battle Arena and HDR fixes",
      lead:"A bug-fix release for online play and the HDR mod.",
      highlights:["Battle Arenas should no longer end after every match with a false Opponent disconnected (not yet tested in a real match).","PLAY HDR checks and rebuilds HDR's plugins first, and HDR and your own mods are kept apart.","HDR now installs Smashline 2.0 and replaces an old Smashline automatically.","HDR Quickplay always uses netplay version 2."],
@@ -831,8 +841,13 @@ const PROJECTS = [
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
   coming:"After a run of near-daily releases, the newest work is fixes for Android and Linux.",
-  lastActivity:"2026-12-17",
+  lastActivity:"2026-12-18",
   releases:[
+    {v:"0.9.14",date:"2026-12-18",title:"0.9.13 – 0.9.14: slow motion and a free camera",
+     lead:"A slow-motion key and a free camera that doesn't pause the game, plus mod fixes.",
+     highlights:["<b>Slow-motion key</b>: hold it to run the game at a quarter, half or three quarters speed, sound included (off by default).","<b>Free camera without pause</b>: with Photo mode on, fly a camera around while the game keeps playing.","Tick pages ask before B throws away your choices, and refused-mod reports can be read and copied in full."],
+     heads:[],
+     fixes:["A mod's multi-room mode pulling you back to its first room","Android start-up (a community fix)"]},
     {v:"0.9.12",date:"2026-12-16",title:"Gen 4–7 battle rules that match the games",
      lead:"Many more battle rules now match the real games under the Gen 4–7 rule sets.",
      highlights:["Spread moves do three quarters damage on two targets, Surf hits your partner, Tailwind lasts four turns from Gen 5, Knock Off hits harder from Gen 6, and many more.","Abilities like Static and Flame Body trigger 30% of the time, and Rough Skin's damage follows each generation.","Primal Kyogre's fins and body are solid, and Torracat's bell has its clapper (make the Gen 5-7 pack again)."],
@@ -1182,7 +1197,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-16",
+  lastActivity:"2026-12-18",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1194,8 +1209,13 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"Steady speed and stability work on main.",
+  coming:"On main since 0.9.12: Vulkan swapchain fixes and frame-interpolation edge cases.",
   releases:[
+    {v:"v0.9.12",date:"2026-12-17",title:"Setup fixes from crash reports",
+     lead:"Fixes for setup failures found through the new crash reports.",
+     highlights:["Setup fixes from crash reports, including big mod packs.","Clearer crash messages."],
+     heads:[],
+     fixes:["Windows setup in folders with brackets in the name","A texture-map fix in the Wii graphics code"]},
     {v:"v0.9.11",date:"2026-12-14",title:"Crash fixes and a faster graphics pipeline",
      lead:"Stability and speed: fixes for graphics crashes and a faster GX pipeline.",
      highlights:["Fixes for D3D12, staging overflow and graphics start-up crashes.","The game closes or restarts properly on console exits.","A faster GX/Aurora pipeline, with optional x86-64-v4 builds for newer CPUs.","Crash reports can include memory excerpts."],
@@ -1237,7 +1257,7 @@ const PROJECTS = [
   id:"mkw100",
   name:"MKW100",
   repo:"vinichenzo279-wq/mkw100",
-  lastActivity:"2026-12-16",
+  lastActivity:"2026-12-17",
   game:"Mario Kart Wii (PAL) · Windows",
   blurb:"A fork of WiiCompiled built for giant offline races: up to 255 racers in VS, Team VS, Battle and Grand Prix. It can also build versions of popular Mario Kart Wii mods that support huge fields, including Retro Rewind (up to 160 racers), Item Fever, Insane Kart Wii, Formula Kart Wii and 8-player split screen.",
   status:"<b>Active, now going online.</b> There are no releases: you build it on your PC from an installed WiiCompiled (with its full build kit), the .NET SDK and Git. Daily work. The newest changes add online lobbies past 12 players and a server you can host yourself.",
@@ -1248,7 +1268,7 @@ const PROJECTS = [
     ["Long races","1 to 99 laps, and Lap KO modes."],
     ["Split screen","2 to 4 local players (5 to 8 with the 8-player build), with CPUs filling the field."]
   ],
-  coming:"Online past 12 is filling out: Retro Rewind 6.14.0 support, up to 24 rows on the Worldwide globe and VR page, and newcomers spectating a race in progress (Dec 16).",
+  coming:"Online keeps growing: automatic input delay, joining a friend room's race in progress, and a live spectator view (Dec 17).",
   releases:[
     {v:"main",date:"2026-12-06",title:"Online races past 12 players",
      lead:"A burst of online work in the code (the project doesn't publish releases).",
@@ -1265,7 +1285,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-16",
+  lastActivity:"2026-12-18",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1276,7 +1296,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"Item rain for every local player, crash guards for missing assets, plus shiny and holo skins and competitive mode (Dec 16).",
+  coming:"Faster voice lookups and better holo recolouring, alongside competitive mode (Dec 18).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1333,8 +1353,8 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"0.2.10 is being prepared: a one-screen PC box screen, a fix for the Bag freezing on a Dubious Disc or Razor Claw, and Bad Eggs from the binding-move fault turned back into Pokémon when a save loads.",
-  lastActivity:"2026-12-10",
+  coming:"On main: a <b>battle gimmicks</b> framework (Mega Evolution, Z-Moves, Dynamax and Terastallization as mod tables), Skyarrow Bridge filling wide screens, and real-map battle fixes.",
+  lastActivity:"2026-12-18",
   releases:[
     {v:"0.2.9",date:"2026-12-06",title:"0.2.8 – 0.2.9: ROM hacks, mods and smoother Windows play",
      lead:"Two releases in a day: ROM hack and translation support with bigger modding, then fixes for a battle freeze and Windows stutter.",
@@ -1427,8 +1447,8 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"On main since 0.10.0: the first native <b>Soulcalibur II</b> playable prototype, and a fix for four-player lobbies stalling.",
-  lastActivity:"2026-12-17",
+  coming:"Since 0.10.0, <b>Soulcalibur II</b> is coming together on main: eight-way movement measured against the PS2, air combos, Maxi's loop stance and Kilik's juggle.",
+  lastActivity:"2026-12-18",
   releases:[
     {v:"v0.10.0",date:"2026-12-17",title:"0.9.3 – 0.10.0: Cross-fight and Tobal 2",
      lead:"Fighters from different games in one match, and a ninth game, Tobal 2.",
@@ -1717,9 +1737,14 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"<b>0.10.0</b> is close (over 200 commits since 0.9.1): the <b>Golden Fist Launcher on Android phones</b>, ARM64 Linux, exporting added fighters, <b>Angel Jin</b>, Transform for the Jins, Tekken Tag 2's own tailspins, and a fix for growing input delay in Steam's Game Mode.",
-  lastActivity:"2026-12-16",
+  coming:"More fighters and fixes after the Android release.",
+  lastActivity:"2026-12-18",
   releases:[
+    {v:"v0.10.1",date:"2026-12-18",title:"0.10.0 – 0.10.1: Android phones, Angel Jin and the Jins transform",
+     lead:"The launcher and game come to Android phones and ARM64 Linux, Angel Jin joins, and the Jins can transform instead of tagging. 0.10.1 fixed building the game on Windows.",
+     highlights:["<b>Android phones</b> (Android 13+): the app builds the game on the phone from your own .wua, with an on-screen gamepad.","<b>ARM64 Linux</b>, such as Asahi Linux on Apple silicon Macs and ARM handhelds.","<b>Added fighters move between computers</b> in a file.","<b>Angel Jin</b> from Tekken 8, and Jin, Devil Jin and Angel Jin can <b>transform instead of tagging</b>.","The game fills screens that aren't 16:9; Akuma, Eliza and Geese play more like Tekken 7, and every Tekken 8 fighter hits as far as in Tekken 8."],
+     heads:["0.10.0 couldn't build the game on Windows; 0.10.1 fixes it. Click UPDATE on Home, then the game builds again (a few minutes).","On a phone, building the game can take up to an hour."],
+     fixes:["Gon's missing moves and endless combos","Adding Tekken 8 fighters after Tekken 8's Dec 17 update","Windows Update leaving the game out since 0.9.0"]},
     {v:"v0.9.1",date:"2026-12-03",title:"0.9.0 – 0.9.1: Golden Fist Launcher, six languages and Gon",
      lead:"The launcher gets a new name and a new look, the game can be played in six more languages, and Gon from Tekken 3 joins the added fighters.",
      highlights:["<b>Golden Fist Launcher</b> replaces Ultimate Launcher: one program for Linux and Windows, styled like the game's menus, fully usable with a controller (including on Steam Deck).","<b>One button updates everything:</b> the launcher, the game build and your added fighters.","<b>Game languages:</b> French, German, Italian, Spanish, Russian and Polish, and the launcher itself in seven languages.","<b>Gon</b> from Tekken 3 joins (from your own Tekken 3 disc), plus your own player name in the game and subtitles for added fighters.","Fighters page: Add All Owned in one click, Tekken 8 DLC fighters in their own group, and portraits."],
@@ -1806,7 +1831,7 @@ const PROJECTS = [
   repo:"trailerparktycoon/Legacy-Unbound",
   game:"Gauntlet Dark Legacy (Xbox) · Windows, Linux & Steam Deck, macOS (Apple Silicon), Switch (homebrew)",
   blurb:"An unofficial native port of Gauntlet Dark Legacy, the 2002 Midway dungeon crawler, made from the original Xbox version and built on a decompilation of the game. You play from your own US Xbox disc image or its extracted files, with no emulator, on Windows, Linux and the Steam Deck, Apple Silicon Macs and a homebrew Switch.",
-  status:"<b>Beta, moving fast:</b> the source went public on Nov 26 and six releases have followed since Dec 4 (latest 0.9.5, which adds Android). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
+  status:"<b>Beta, moving fast:</b> the source went public on Nov 26 and eight releases have followed since Dec 4 (latest 0.9.7, with cross-save). The whole game is playable, but expect rough edges. Only the US Xbox release works.",
   features:[
     ["Widescreen & 60 fps","Real widescreen with more of the world at the sides, and 60 fps from frames drawn between the game's own, so it still plays exactly like the original."],
     ["The game's movies","The opening, level and boss movies and the ending play as on the Xbox."],
@@ -1816,8 +1841,13 @@ const PROJECTS = [
     ["Updates itself","The launcher or start screen offers new releases, and saves and settings are kept separate."]
   ],
   coming:"On main since 0.9.5: Android keeps its picture after leaving the app. Known Android limits: no touch controls yet, and the app closes after a multiplayer game.",
-  lastActivity:"2026-12-16",
+  lastActivity:"2026-12-17",
   releases:[
+    {v:"0.9.7",date:"2026-12-17",title:"0.9.6 – 0.9.7: cross-save everywhere",
+     lead:"Saves now move between PC, Mac, Linux, Steam Deck, Switch and Android, and enemies fight back properly on every platform.",
+     highlights:["<b>Cross-save</b>: upload saves with a short code, keep two devices in sync automatically, or move them as a file.","Enemies fight back properly on Mac, Linux, Steam Deck, Switch and Android.","0.9.7: Android's system Back button works everywhere, and Nintendo-style controllers go by position on every platform."],
+     heads:["0.9.6 doesn't play online with 0.9.5 or older; 0.9.7 plays with 0.9.6."],
+     fixes:["Flickering 60 fps on 120 Hz Android phones, and uneven frames whenever Vsync is off","Typing T in a room code turning into U","Android updates cancelling instead of asking for install permission"]},
     {v:"0.9.5",date:"2026-12-10",title:"Android, quick chat and a Detailed HD texture style",
      lead:"Legacy Unbound now runs on Android, and still plays online and on LAN with 0.9.4.",
      highlights:["<b>Android</b> phones, tablets and handhelds (arm64, Android 7+), with movies, saves and self-updates; buttons work by position.","<b>Quick chat</b>: hold Back and press the D-pad (F1–F5 on a keyboard) for Need food!, Over here, Wait for me, Ready or Good game.","Fewer corrections on slow connections: a frame or two of input delay instead.","HD textures get a <b>Detailed</b> style with much more surface detail, and builds take about 8 minutes instead of 13.","Switch: 16x anisotropic filtering on by default."],
@@ -1856,8 +1886,8 @@ const PROJECTS = [
     ["Picture & controls","Locked 60 fps (also in split screen), real 16:9 to 32:9, up to 8x resolution, mouse and keyboard with modern aiming, any gamepad."],
     ["Light & portable","A Weak PC preset and auto resolution, Steam Deck support, and an Android app your PC builds from your own disc."]
   ],
-  coming:"Bridge 168 on main: the zero-copy picture path on Linux, plus the new F1 menu and exact-fit picture from bridges 165–167. Still being worked on: Steam Deck testing and play over slow connections.",
-  lastActivity:"2026-12-16",
+  coming:"<b>1.6 is in beta</b>: the port's own renderer replaces PCSX2's graphics entirely. Beta 2c (Dec 17) holds 60 fps on the Steam Deck (worst moments 32 → 58 fps) and uses a quarter less CPU on PC. A native Wayland window is on main. Not yet offered by the launcher.",
+  lastActivity:"2026-12-17",
   releases:[
     {v:"1.5.5",date:"2026-12-10",title:"The performance update, and online co-op for up to 4",
      lead:"The thread that decides your frame rate needs less than half the CPU time it did, and online co-op works properly for 2, 3 and 4 players.",
@@ -1945,7 +1975,7 @@ const PROJECTS = [
   img:"assets/img/smashport.jpg",
   game:"Smash T.V. (arcade) · Windows, Linux & Steam Deck",
   blurb:"An enhanced native PC port of the Smash T.V. arcade game, statically recompiled from your own L8 arcade ROM set. Play the arcade-exact 4:3 original, or a rebuilt 16:9 widescreen campaign with hundreds of new weapons, a huge roster of playable characters, AI companions, online play and ray tracing.",
-  status:"<b>Very active:</b> first release Nov 17, with about 30 releases since (v1.0.29 on Dec 16). Available through RecompLauncher and Quiver Launcher. You need your own retail L8 ROM set.",
+  status:"<b>Very active:</b> first release Nov 17, with about 30 releases since (v1.0.31 on Dec 17). Available through RecompLauncher and Quiver Launcher. You need your own retail L8 ROM set.",
   features:[
     ["Two ways to play","The arcade-exact 4:3 original, or a rebalanced 16:9 widescreen campaign with NORMAL, HARD and INSANE."],
     ["325 new weapons","Tiered drops, items and 25 deployable turrets, with a Compendium and a live test range."],
@@ -1955,8 +1985,13 @@ const PROJECTS = [
     ["Looks & sound","Unlocked frame rates, optional DXR ray tracing, CRT presets, persistent gore and chip-exact sound."]
   ],
   coming:"Releases come every day or two.",
-  lastActivity:"2026-12-16",
+  lastActivity:"2026-12-17",
   releases:[
+    {v:"v1.0.31",date:"2026-12-17",title:"1.0.30 – 1.0.31: an easier NORMAL and a cleaner install",
+     lead:"A widescreen difficulty and boss rebalance, then an update that gives back the disk space old updates left behind.",
+     highlights:["<b>NORMAL is much easier</b>, close to the arcade; HARD and INSANE get harder mainly through enemy counts.","Bosses are no longer bullet sponges, and AI companions add half as many extra enemies.","<b>Updates no longer pile up files</b>: each one used to leave about 450 MB of build tools behind, and 1.0.31 removes them all on first start."],
+     heads:["Widescreen scores moved to a new board (wide30); older widescreen replays are archived.","For online co-op, both players need the same version."],
+     fixes:[]},
     {v:"v1.0.29",date:"2026-12-16",title:"Performance and scoreboard layering",
      lead:"A big round of CPU, GPU, ray tracing and audio optimizations, with no change to how the game plays or sounds.",
      highlights:["Major CPU, GPU, DXR, audio, boot and frame-pacing optimizations, with simulation and audio checked bit for bit against the arcade.","Particles, fire and smoke now draw over the scoreboards cleanly, including in Ultra+.","Pixel Rim's default intensity lowered to 40%."],
