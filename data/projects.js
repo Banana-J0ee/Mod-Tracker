@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-21";
+const CHECKED="2026-12-22";
 
 const PROJECTS = [
 {
@@ -1052,7 +1052,7 @@ const PROJECTS = [
   name:"MediEvil: Dan's Revival",
   repo:"BevelTipDrip/medievil-dans-revival",
   img:"assets/img/medievil.jpg",
-  lastActivity:"2026-12-18",
+  lastActivity:"2026-12-21",
   game:"MediEvil (PS4, 2019 remake) · Windows, Steam Deck",
   blurb:"A PC and Steam Deck port of the 2019 MediEvil remake, continued by BevelTipDrip from bc160201983's original port (which now points here). The game's x86-64 code runs directly on your CPU with the PS4 system libraries replaced, and the graphics run through shadPS4's video core on Vulkan. You need your own copy (US CUSA11227 or European CUSA12982).",
   status:"<b>Very active:</b> the original port's development moved here on Dec 21. This fork has released steadily since Nov 3 (latest 2.5.3, Dec 17, with a 2.5.4 test build). It exceeds 60 FPS on the Steam Deck, and adds DLSS, HDR, mouse input and a native PC menu. You need your own PS4 dump.",
@@ -1066,7 +1066,7 @@ const PROJECTS = [
     ["HDR","HDR output through the game's own colour grading, tunable while you play."],
     ["Mouse & PC menu","Mouse look, Xbox and keyboard button prompts, and a settings menu in the game's own look."]
   ],
-  coming:"2.5.4 is a tester pre-release (Dec 18): a fix for stretched pictures with DLSS or FSR below 100% render scale, and a Diagnose page for recording graphics problems.",
+  coming:"2.5.4 is a tester pre-release (Dec 18) with a DLSS/FSR stretching fix and a Diagnose page. On main, the developer is tracking down Steam Deck frame-pacing bursts (traced to sound-occlusion and physics work).",
   releases:[
     {v:"2.5.3",date:"2026-12-17",title:"Smoother frames, RecompLauncher and game fixes",
      lead:"Frame-time jitter at the frame-rate cap is gone, and fixes for how the 30 FPS game behaves at high frame rates.",
@@ -1235,7 +1235,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-21",
+  lastActivity:"2026-12-22",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1295,7 +1295,7 @@ const PROJECTS = [
   id:"mkw100",
   name:"MKW100",
   repo:"vinichenzo279-wq/mkw100",
-  lastActivity:"2026-12-21",
+  lastActivity:"2026-12-22",
   game:"Mario Kart Wii (PAL) · Windows",
   blurb:"A fork of WiiCompiled built for giant offline races: up to 255 racers in VS, Team VS, Battle and Grand Prix. It can also build versions of popular Mario Kart Wii mods that support huge fields, including Retro Rewind (up to 160 racers), Item Fever, Insane Kart Wii, Formula Kart Wii and 8-player split screen.",
   status:"<b>Active, now going online.</b> There are no releases: you build it on your PC from an installed WiiCompiled (with its full build kit), the .NET SDK and Git. Daily work. The newest changes add online lobbies past 12 players and a server you can host yourself.",
@@ -1306,7 +1306,7 @@ const PROJECTS = [
     ["Long races","1 to 99 laps, and Lap KO modes."],
     ["Split screen","2 to 4 local players (5 to 8 with the 8-player build), with CPUs filling the field."]
   ],
-  coming:"Online play is now part of main, with friend rooms past 24 players and newcomers joining mid-race.",
+  coming:"On main: races of up to <b>2048 racers</b> (with early 4096 work), a start grid that scales past 12, a My Stuff folder for replacement game files, and Retro Rewind 6.14.3 support (Dec 22).",
   releases:[
     {v:"main",date:"2026-12-06",title:"Online races past 12 players",
      lead:"A burst of online work in the code (the project doesn't publish releases).",
@@ -1323,7 +1323,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-20",
+  lastActivity:"2026-12-21",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1334,7 +1334,7 @@ const PROJECTS = [
     ["Pulsar engine","Built on Pulsar, with features like the input viewer from MKW-SP."],
     ["Runs everywhere","On a real Wii, Dolphin, and natively through WiiCompiled."]
   ],
-  coming:"A fix for random battles loading a race track instead of an arena, royale balloons and holo skins, alongside competitive mode (Dec 20).",
+  coming:"Battle Royale fixes on main (balloons, Lakitu, more race objects), star and mega music stopping on time again, and holo skins, alongside competitive mode (Dec 21).",
   releases:[
     {v:"main",date:"2026-11-29",title:"Time Trial practice mode lands",
      lead:"A long-running Time Trial practice branch was merged (the project doesn't publish GitHub releases).",
@@ -1392,8 +1392,8 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"On main: mods can replace or add overworld NPC sprites, crash reports saved in your profile, fast-forward sound, and Mod API 7.",
-  lastActivity:"2026-12-21",
+  coming:"On main: a big round of graphics speed-ups (a fifth less pixel work in the field, over a third less in battles on the real map, faster phone rendering), plus mod NPC sprites and Mod API 7.",
+  lastActivity:"2026-12-22",
   releases:[
     {v:"0.2.13",date:"2026-12-19",title:"0.2.10 – 0.2.13: battle gimmicks, Rotation Battles and Bad Egg repair",
      lead:"The battle gimmick framework ships, Rotation Battles get proper controls, and Bad Eggs caused by a binding-move bug can be repaired.",
@@ -1683,6 +1683,9 @@ const PROJECTS = [
   coming:"Quests and achievement diary tasks keep arriving. Refresh singleplayer from the launcher to pick up changes.",
   lastActivity:"2026-12-21",
   releases:[
+    {v:"master",date:"2026-12-21",title:"Horror from the Deep bridge fixed",
+     lead:"A quest visual fix and groundwork for area borders.",highlights:["Groundwork for dynamic regions and future area borders."],heads:[],
+     fixes:["The bridge visuals in Horror from the Deep"]},
     {v:"master",date:"2026-12-21",title:"The Restless Ghost fixed",
      lead:"A quest fix and code moving to Kotlin.",highlights:["Much of the game-world and player-owned house code was ported to Kotlin."],heads:[],
      fixes:["The Restless Ghost quest couldn't be completed"]},
@@ -2063,8 +2066,13 @@ const PROJECTS = [
     ["Looks & sound","Unlocked frame rates, optional DXR ray tracing, CRT presets, persistent gore and chip-exact sound."]
   ],
   coming:"Releases come every day or two.",
-  lastActivity:"2026-12-21",
+  lastActivity:"2026-12-22",
   releases:[
+    {v:"v1.0.34",date:"2026-12-22",title:"A measured Widescreen balance pass",
+     lead:"NORMAL now plays close to the arcade game, with every team size and all 325 pickups rebalanced from thousands of automated rooms.",
+     highlights:["<b>NORMAL plays close to the arcade</b>: in 1.0.33 it cost more than twice Classic's lives per room. HARD now costs about 1.4 times and INSANE about twice.","Each team of 1–4 players and 0–4 AI companions has its own enemy counts, and bosses last about as long as in Classic.","All 325 pickups are levelled, and the companions' guns are closer to each other."],
+     heads:["The figures come from automated players; the developer asks for reports if anything feels too easy or too hard."],
+     fixes:["Weapon pickups and cash only appearing on the left two thirds of the floor","Rooms stalling when the game ran out of space for enemies","42 multi-shot weapons firing all their shots on one line","Mutoid Man unable to reach the right wall"]},
     {v:"v1.0.33",date:"2026-12-21",title:"AI companion colour fix",
      lead:"AI companions no longer get scrambled colours mid-game.",
      highlights:["Companions use their own palette banks."],
