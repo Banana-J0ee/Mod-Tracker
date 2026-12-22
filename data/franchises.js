@@ -10,6 +10,7 @@ const FRANCHISE = {
   "saphi":"Crash Bandicoot", "ctr-nf-pc":"Crash Bandicoot", "crashwoc-nuworld":"Crash Bandicoot", "crash-back-in-time":"Crash Bandicoot",
   "spyro-soi-3d":"Spyro", "openpete":"Spyro",
   "openxmb":"PlayStation XMB", "smashport":"Smash T.V.", "bros35":"Super Mario Bros.",
+  "mgs-twin-snakes":"Metal Gear", "crash-recompiled":"Crash Bandicoot", "pt-pc":"Silent Hill", "order-1886":"The Order: 1886",
   "cubic-heroes":"3D Dot Game Heroes",
   "opensmash-ultimate":"Super Smash Bros.", "smash-remix":"Super Smash Bros.", "akaneia":"Super Smash Bros.",
   "wipeout-pc":"WipEout",

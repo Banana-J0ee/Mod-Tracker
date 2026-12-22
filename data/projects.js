@@ -2125,4 +2125,124 @@ const PROJECTS = [
      heads:["The start screen offers the update; it recompiles the game once."],
      fixes:[]}
   ]
-}];
+},
+{
+  id:"mgs-twin-snakes",
+  name:"Twin Snakes PC (MGSTT 2.1)",
+  repo:"Rickubik/Rickubik-TwinSnakes-PC",
+  img:"assets/img/mgs-twin-snakes.jpg",
+  game:"Metal Gear Solid: The Twin Snakes (GameCube) · Windows, Linux (beta), Android (test)",
+  blurb:"A native PC port of Metal Gear Solid: The Twin Snakes by RICKUBIK. The game's code is recompiled to x86-64 and runs directly on the CPU, rendering through Direct3D 12 or Vulkan. An installer builds the game from your own two disc images, and a launcher keeps it updated.",
+  status:"<b>Beta, moving fast:</b> public since Dec 12, with ten releases in ten days (latest stable 2.1.8, Dec 20; 2.1.9 is marked beta and adds Linux and Android test builds). Expect bugs. You need both discs of your own USA, PAL, Japanese or Korean-patched copy.",
+  features:[
+    ["Native, no emulator","Recompiled x86-64 code with Direct3D 12 or Vulkan, any resolution up to 4K and beyond, up to 8x MSAA and a steady 60 fps."],
+    ["Four editions, eight languages","USA, PAL, Japan and Korean-patched Japan, with a full Brazilian Portuguese translation."],
+    ["Graphics presets","Original GameCube, Next Gen (HD textures, new lighting and sky), Mix, and PSX HD for the PlayStation feel."],
+    ["60 fps cutscenes","The cutscenes run at 60 fps like the game."],
+    ["Controls & camera","An optional third-person camera, rumble and controller remapping."],
+    ["Extras","An achievements menu, a 10-per-page save menu, Dolphin save import, and an in-game Report a problem tool."]
+  ],
+  coming:"2.1.9 (beta, Dec 21): the in-game Codec for whole calls, three cameras with a lockable first person, playing as other characters, HDR on Direct3D 12 (beta), AMD FSR 1, and Linux and RecompLauncher packages.",
+  lastActivity:"2026-12-21",
+  releases:[
+    {v:"2.1.8",date:"2026-12-20",title:"Arsenal trap, Otacon's camouflage and PAL voices",
+     lead:"A round of fixes for issues players reported.",
+     highlights:["2.1.7 (Dec 19) added an in-game <b>Report a problem</b> tool: it saves a save state and builds the report with you, with personal details removed. Nothing is sent by itself."],
+     heads:["Download MGSTT-2.1.8-Instalador.zip, run the installer and drop in your two disc images. It downloads about 5 GB of mod data and builds the game."],
+     fixes:["#9: an opened Arsenal trap looking like floor, so Snake fell through","A rare crash a few seconds after start","#11: Otacon's camouflage turning black after the Ninja fight","PAL voices running late in some 60 fps cutscenes"]},
+    {v:"2.1.0 – 2.1.6",date:"2026-12-19",title:"From the first beta to the installer",
+     lead:"The project went public on Dec 12 and shipped seven releases in a week.",
+     highlights:["2.1.1: clean dumps in any format, including NKit, RVZ, WIA, GCZ and CISO.","2.1.4 – 2.1.5: game builds for all four editions delivered through the launcher.","2.1.6: a one-step installer that builds the game from your discs."],
+     heads:[],fixes:[]}
+  ]
+},
+{
+  id:"crash-recompiled",
+  name:"Crash Bandicoot Recompiled",
+  repo:"Matteo842/CrashBandicoot-Launcher",
+  img:"assets/img/crash-recompiled.jpg",
+  game:"Crash Bandicoot (PS1, 1996) · Windows, Linux, macOS, Android",
+  blurb:"The original 1996 Crash Bandicoot, statically recompiled from the PS1 code into a native program on your own machine, then given real 16:9 widescreen, high frame rates and resolutions, and a long list of optional extras. It plays straight from your own .chd or .cue/.bin dump.",
+  status:"<b>Active:</b> started in July, with about 530 commits and releases every week or two (latest 2.9, Nov 30). Widescreen is still a work in progress: some levels show the edges of the original scenery.",
+  features:[
+    ["Native widescreen","The game draws more of the world on both sides instead of stretching, and the HUD moves to the new edges."],
+    ["High frame rates","60, 120, 240 FPS or uncapped, with every object at its original speed."],
+    ["Up to 4K","Internal resolution up to 8x, with integer scaling, texture filters, dedither, dejitter and an optional CRT filter."],
+    ["Quick save","F5 saves and F8 loads anywhere, with slots."],
+    ["Crash 2 & 3 touches","Optional box counter, gem hints and sparkle, kept lives, the story intro on New Game, and fixes for the original's oversights."],
+    ["Mods & cheats","Texture replacement packs, mods and cheats, on PC and Android."]
+  ],
+  coming:"Steady work continues; widescreen edges in some levels are still being filled in.",
+  lastActivity:"2026-12-12",
+  releases:[
+    {v:"2.9",date:"2026-11-30",title:"A big Android speed-up",
+     lead:"The game now runs on the CoreCLR .NET runtime on Android, several times faster on phones.",
+     highlights:["On a Galaxy S24, game logic per frame went from about 4.9 ms to 1.3 ms, and widescreen side rendering about 7x faster.","Phones now reach the 240 FPS cap where they used to struggle to hold 60."],
+     heads:[],fixes:[]},
+    {v:"2.7 – 2.8",date:"2026-11-27",title:"macOS arrives",
+     lead:"Native Mac builds for Apple silicon and Intel (experimental, macOS 14+), and packaged zips on every platform.",
+     highlights:["2.8: a normal Mac app with the full launcher, rendering through OpenGL 4.1.","2.7: downloads switched to zipped packages for Windows, Linux and Android."],
+     heads:["The Mac app is ad-hoc signed: right-click it and choose Open the first time."],fixes:[]}
+  ]
+},
+{
+  id:"pt-pc",
+  name:"P.T. for PC",
+  repo:"LoreanXavier/pt-pc",
+  img:"assets/img/pt-pc.jpg",
+  game:"P.T. (PS4, 2014) · Windows, Linux, macOS",
+  blurb:"A native PC port of P.T., Kojima Productions' 2014 playable teaser. Not an emulator: the game logic was rebuilt in C++ on the port's own Hallway Engine, with Vulkan and DirectX 12 renderers, and every level, model, sound and cutscene is read at run time from your own PS4 copy.",
+  status:"<b>Complete and polished:</b> it plays the whole teaser, voice part included. Releases since Oct 11 (latest 1.1.3, Dec 14). Made by one person; bug reports go through Discord. You need your own dump of P.T. (US CUSA01127 is the tested release).",
+  features:[
+    ["The whole teaser","From the first wake-up to the street, with the microphone part (or a key if you have no mic)."],
+    ["Modern upscalers","FSR 3.1 and 4, DLSS, XeSS, DLAA, and FSR 3 or DLSS frame generation."],
+    ["Path tracing","Path-traced lighting, ray-traced shadows, ambient occlusion and floor reflections, and Ray Reconstruction."],
+    ["Original preset","Low to Ultra presets, with an Original (PS4) setting that every control can return to."],
+    ["Photo mode & museum","A photo mode, free camera, loop browser, and a museum of the game's images, radio and voice lines."],
+    ["DualSense haptics","Original vibration, or enhanced trigger vibration and haptics on a wired DualSense."]
+  ],
+  coming:"",
+  lastActivity:"2026-12-14",
+  releases:[
+    {v:"1.1.3",date:"2026-12-14",title:"VHS filter and hallway stutter fixes",
+     lead:"A VHS filter in Extras, and two places where the hallway could freeze for a moment are fixed.",
+     highlights:["<b>VHS filter</b> (PC settings > Extras): colour bleed, a wavering picture and tracking noise, running at 30 fps while the game keeps its frame rate."],
+     heads:["Update from inside the game or run the setup over your install; archives, settings, saves and mods stay."],
+     fixes:["A hitch walking past the clock in the red hall","Another brief hallway freeze"]},
+    {v:"1.1.0 – 1.1.2",date:"2026-11-25",title:"Path tracing fixes and Survive the Night",
+     lead:"November's 1.1 releases, ending with a fix for a Path Tracing slowdown on some cards.",
+     highlights:["1.1.2: the reflection pass back to 1.0.8's cost with frame generation on (3.3–7.2 ms down to 0.5–2.5 ms on an RTX 5060 Ti).","1.1.2 also reworked the third-person body in Survive the Night and rebuilt the Armory weapon skins."],
+     heads:[],fixes:[]}
+  ]
+},
+{
+  id:"order-1886",
+  name:"The Order: 1886 — Actually Alive",
+  repo:"DivinusX/a-port-of-the-order-1886-thats-actually-alive",
+  img:"assets/img/order-1886.jpg",
+  game:"The Order: 1886 (PS4) · Windows, Linux",
+  blurb:"An unofficial native PC port of The Order: 1886 that aims to keep the original's look while improving playability, rendering and performance. It runs on Vulkan, with native mouse input, DLSS and FSR, and an integrated launcher. You need your own extracted PS4 copy.",
+  status:"<b>Very active:</b> public since Nov 7, with near-daily releases (latest v0.2.84, Dec 22). Windows is the main platform; Linux passes automated checks but its gameplay isn't physically validated yet. Higher frame rates are experimental and can affect QTEs.",
+  features:[
+    ["Windows & Linux","Self-contained packages with a launcher, settings, logs and save handling."],
+    ["Native mouse","Direct camera input with separate aim-down-sights sensitivity, plus controller support."],
+    ["Image quality","Original cinematic framing or experimental 16:9, HDR10, FSR and DLSS."],
+    ["Frame-rate options","30, 60, 90 or 120 FPS where supported (above 30 is experimental)."],
+    ["In-game settings","F1 opens settings during play, shared with the launcher."],
+    ["Smoother replays","Adaptive memory management and a shader replay system that removes most repeat-session stutter."]
+  ],
+  coming:"PROJECT CLARITY continues fixing rendering errors; next on the roadmap are CPU/GPU speed-ups (VELOCITY) and, long-term, a new renderer. An experimental split-screen co-op prototype exists but isn't released.",
+  lastActivity:"2026-12-22",
+  releases:[
+    {v:"v0.2.84",date:"2026-12-22",title:"0.2.82 – 0.2.84: PROJECT CLARITY and a cache safety fix",
+     lead:"Rendering corrections for black polygons and flicker, then an urgent fix for the shader-cache cleanup.",
+     highlights:["0.2.82: the Atrium flicker and Chapter IV's rainbow geometry fixed.","0.2.83: no more black polygons and holes on characters' skin (on the tested NVIDIA system)."],
+     heads:["<b>Update if you're on 0.2.83</b>: its Clear shader cache could delete your own files inside the cache folders. Files already deleted can't be recovered."],
+     fixes:["Clear shader cache and start-up crash recovery deleting user files (0.2.84)"]},
+    {v:"v0.2.77 – v0.2.81",date:"2026-12-20",title:"Native mouse, widescreen and smoother play",
+     lead:"A run of feature releases in the week before.",
+     highlights:["0.2.77: native PC mouse input with separate ADS sensitivity.","0.2.78 – 0.2.79: campaign progression, widescreen, audio and interface updates.","0.2.80: adaptive memory management and shader replay (PROJECT SMOOTH), on by default on Windows."],
+     heads:[],fixes:["0.2.81: native mouse in specialised views"]}
+  ]
+}
+];
