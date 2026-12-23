@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-22";
+const CHECKED="2026-12-23";
 
 const PROJECTS = [
 {
@@ -629,8 +629,8 @@ const PROJECTS = [
     ["Saves","Autosave plus 100 manual slots, and import or export with PCSX2 memory cards."],
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
-  coming:"The Time Trial beta, with online leaderboards for times and the new Endless Mode highscores. NuWorld is also being prepared for RecompLauncher (Dec 20).",
-  lastActivity:"2026-12-20",
+  coming:"On main: native pause-menu options with seven tabs and button remapping (on by default), a level select in the pause menu, and a state hash proving every build plays the same. The Time Trial beta and RecompLauncher support are still coming.",
+  lastActivity:"2026-12-22",
   releases:[
     {v:"v0.11.3",date:"2026-12-11",title:"The original loading minigame returns, and no more phantom crates",
      lead:"The minigame from the September 2001 prototype is back on loading screens, The Gauntlet's phantom crates are gone, and N. Hanced gets retuned again.",
@@ -697,7 +697,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-12-21",
+  lastActivity:"2026-12-23",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -709,7 +709,7 @@ const PROJECTS = [
     ["New fighters","Support for up to 16 fighters with their own slots and all eight colours."],
     ["Graphics & settings","Vulkan by default (Direct3D 11 optional), GameCube adapter support, dead zones and a low-latency display mode."]
   ],
-  coming:"A <b>test build</b> (0.6.4-osopt.1, Dec 21) tries much smaller installs (about 7 GB instead of 39), half the CPU per frame and about 1.2 GB less RAM in fights. The launcher doesn't offer it; players stay on 0.6.3.",
+  coming:"Test build 2 of the disk and speed work (0.6.4-osopt.2, Dec 22) fixes installs from compressed .nsz files and Ice Climbers desyncs online. The launcher doesn't offer it; players stay on 0.6.3.",
   releases:[
     {v:"v0.6.3",date:"2026-12-18",title:"Quickplay and graphics fixes",
      lead:"A bug-fix release for online play and graphics.",
@@ -851,8 +851,13 @@ const PROJECTS = [
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
   coming:"Near-daily releases continue, mostly battle-rule and mod fixes.",
-  lastActivity:"2026-12-21",
+  lastActivity:"2026-12-23",
   releases:[
+    {v:"0.9.19",date:"2026-12-23",title:"Steadier 120 Hz and safer mod saves",
+     lead:"Smoother frames on fast screens, and saves made inside a removed mod's room no longer break.",
+     highlights:["Steadier 60 fps on 120 Hz screens and up: a late frame now only pauses in-between pictures briefly.","A save inside a mod's room that's now off names the mod and offers <b>Return to safety</b>."],
+     heads:[],
+     fixes:["Long Gen 5–7 names not updating on evolution","Cut-off Gen 4–7 move descriptions"]},
     {v:"0.9.18",date:"2026-12-21",title:"Other Modes and newer Pokémon from the start",
      lead:"Mods' own game modes get a home on the title screen, and new playthroughs can start with Gen 1–7 Pokémon.",
      highlights:["<b>Other Modes</b>: when a mod adds a game mode, VS MODE becomes OTHER MODES and lists it.","New playthroughs can start with Gen 7 rules and Gen 1–7 Pokémon, on XD and XG, with Mega Evolution for Gen 6 and 7.","Mods can add their own Mega forms and Mega Stones.","Smoother 60 fps: a late picture now pauses in-between frames for 1 second, not 5."],
@@ -997,8 +1002,8 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"Launcher work on main: UI scaling, faster Library loading and new sort options. The <b>Soulcalibur III stages</b> were taken back out on Dec 18 after being merged too early.",
-  lastActivity:"2026-12-20",
+  coming:"Launcher work on main: a frame-time graph, UI scaling and faster Library loading. The Soulcalibur III stages are still being tested.",
+  lastActivity:"2026-12-23",
   releases:[
     {v:"v1.4.1",date:"2026-12-18",title:"Smoother sound, menus and movies",
      lead:"Menu sounds that no longer crackle, menu fades at the Xbox's speed, and movies at full speed on slower processors.",
@@ -1247,8 +1252,13 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"On main since 0.9.12: speed work (video playback on a worker thread, cached disc streams, frame overlap), a scaled settings menu and controller speaker fixes.",
+  coming:"",
   releases:[
+    {v:"v0.9.14",date:"2026-12-22",title:"0.9.13 – 0.9.14: faster updates and crash fixes",
+     lead:"Fixes from crash reports, faster Windows updates and races, and a scaled F10 menu.",
+     highlights:["Faster Windows updates, cup select and races.","The F10 menu scales on high-resolution displays.","Interrupted Mac disc extractions and failed builds recover."],
+     heads:[],
+     fixes:["A crash when saving ghosts","A Vulkan crash when rebuilding the window's surface","Frame-interpolation flicker"]},
     {v:"v0.9.12",date:"2026-12-17",title:"Setup fixes from crash reports",
      lead:"Fixes for setup failures found through the new crash reports.",
      highlights:["Setup fixes from crash reports, including big mod packs.","Clearer crash messages."],
@@ -1306,7 +1316,7 @@ const PROJECTS = [
     ["Long races","1 to 99 laps, and Lap KO modes."],
     ["Split screen","2 to 4 local players (5 to 8 with the 8-player build), with CPUs filling the field."]
   ],
-  coming:"On main: races of up to <b>2048 racers</b> (with early 4096 work), a start grid that scales past 12, a My Stuff folder for replacement game files, and Retro Rewind 6.14.3 support (Dec 22).",
+  coming:"On main: first test runs with 5,120, 8,192 and 10,240 racers, and a collision shortcut for far-apart racers that keeps item hits working.",
   releases:[
     {v:"main",date:"2026-12-06",title:"Online races past 12 players",
      lead:"A burst of online work in the code (the project doesn't publish releases).",
@@ -1323,7 +1333,7 @@ const PROJECTS = [
   id:"retro-rewind",
   name:"Retro Rewind (rr-pulsar)",
   repo:"Retro-Rewind-Team/rr-pulsar",
-  lastActivity:"2026-12-21",
+  lastActivity:"2026-12-22",
   game:"Mario Kart Wii (custom tracks) · Wii, Dolphin, WiiCompiled",
   blurb:"The source code behind Retro Rewind, the huge Mario Kart Wii custom track distribution by ZPL. It brings back every retro track from Super Mario Kart to Mario Kart 7, plus tracks from Mario Kart 8, Tour and Arcade GP, with its own online servers, auto-updater and extra modes. It's built on the Pulsar engine.",
   status:"<b>Mature and very popular,</b> in development since April 2023 with over 1,600 commits. Players don't download it from here: Retro Rewind installs and updates through its own updater or Wheel Wizard. This card follows the code. Current work is on Time Trial practice mode.",
@@ -1392,9 +1402,14 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"On main: a big round of graphics speed-ups (a fifth less pixel work in the field, over a third less in battles on the real map, faster phone rendering), plus mod NPC sprites and Mod API 7.",
-  lastActivity:"2026-12-22",
+  coming:"On main: wide-screen fixes for Desert Resort and stadium grass in real-map battles, and gender-correct icons on every menu.",
+  lastActivity:"2026-12-23",
   releases:[
+    {v:"0.3.0",date:"2026-12-23",title:"Touch controls, wide cutscenes and custom battle code",
+     lead:"Reworked touch controls and one-screen menus on phones, wide-screen cutscenes and Castelia City, and mods can run their own battle code.",
+     highlights:["<b>Touch controls</b> with multitouch, a movement stick, drag scrolling in the Bag, Shop and Pokédex, and a fast-forward button.","Castle cutscenes, the Hall of Fame and Castelia City fill wide windows.","Fast-forward keeps normal-speed sound by default, and adds 3x.","A fifth less GPU work in the field and over a third less in real-map battles, and up to a frame less input lag.","An UPDATE flag on the title menu, and mods can run custom battle code and field script commands."],
+     heads:[],
+     fixes:["A rare freeze on 64-bit builds","Trainer shadows sliding and flickering","Clouds vanishing at the Pokémon League"]},
     {v:"0.2.13",date:"2026-12-19",title:"0.2.10 – 0.2.13: battle gimmicks, Rotation Battles and Bad Egg repair",
      lead:"The battle gimmick framework ships, Rotation Battles get proper controls, and Bad Eggs caused by a binding-move bug can be repaired.",
      highlights:["<b>Battle gimmick framework</b> for mods: Mega Evolution, Z-Moves, Dynamax and Terastallization as mod tables.","<b>Rotation Battles</b>: rotate buttons turn your three Pokémon with the native animation, redesigned for each UI style.","Rebuilt one-screen PC boxes, with Egg icons.","A PlayStation 4 port built from source."],
@@ -1491,9 +1506,14 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"Filling out Soulcalibur II beyond its prototype; see the project's Soulcalibur II notes for current limits.",
-  lastActivity:"2026-12-21",
+  coming:"On main: pak builders downloaded and updated inside the game, with a progress bar and the games offered on first start (#717).",
+  lastActivity:"2026-12-23",
   releases:[
+    {v:"v0.12.0",date:"2026-12-23",title:"Every game becomes a pak",
+     lead:"The engine no longer contains any game: each game is now its own pak, built on your device from your disc.",
+     highlights:["<b>Game paks</b>: a pak is one file holding a whole game's data and logic as WebAssembly. A new game needs a new pak and no change to the engine.","Each game's pak builder is now a separate project; on main, the builders download and update inside the game.","Separate macOS builds for Apple silicon and Intel."],
+     heads:["<b>Games converted by an earlier version must be added again from their discs.</b> Saves are kept."],
+     fixes:[]},
     {v:"v0.11.0",date:"2026-12-21",title:"Soulcalibur II joins as the tenth game",
      lead:"Soulcalibur II arrives as a native prototype, and Cross-fight grows to ten games.",
      highlights:["<b>Soulcalibur II</b> (US PS2 disc) as a native prototype: Arcade, Versus with rollback, Practice, Time Attack, Survival, team modes and Weapon Master.","In Cross-fight it adds 24 roster slots and 41 arenas, and nine of the games can now trade standing throws.","Tekken 3's EMBU can be watched with all 16 Virtua Fighter 4 Evolution fighters (desktop, <code>--vf4-embu</code>).","Fighters no longer look stretched on Adreno phones (Vulkan), and Tekken Tag's win poses and announcer are back."],
@@ -1798,8 +1818,8 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"On main: Arctic Dream's deep snow as a launcher option, and fighters' dirt and water back on discrete GPUs (#171).",
-  lastActivity:"2026-12-21",
+  coming:"On main: DLSS 5 neural rendering (also on RDNA 4, Windows and Linux) as a launcher download, motion vectors for stage crowds, and Arctic Dream's deep snow.",
+  lastActivity:"2026-12-23",
   releases:[
     {v:"v0.10.2",date:"2026-12-19",title:"Windows updates work again",
      lead:"A Windows fix: UPDATE no longer stops with Access is denied.",
@@ -1957,8 +1977,8 @@ const PROJECTS = [
     ["Picture & controls","Locked 60 fps (also in split screen), real 16:9 to 32:9, up to 8x resolution, mouse and keyboard with modern aiming, any gamepad."],
     ["Light & portable","A Weak PC preset and auto resolution, Steam Deck support, and an Android app your PC builds from your own disc."]
   ],
-  coming:"Held back from 1.6.0 and still on main: an FOV slider (60–120) and fitting any screen shape.",
-  lastActivity:"2026-12-21",
+  coming:"On main: an in-game choice of in-between frames (Off, Interpolate or Extrapolate), plus the FOV slider and any-screen-shape support.",
+  lastActivity:"2026-12-22",
   releases:[
     {v:"1.6.5",date:"2026-12-21",title:"1.6.4 – 1.6.5: Nvidia and AMD fixes",
      lead:"Two fix rounds after 1.6.3: Nvidia stutter and AMD crashes on Windows.",
@@ -2008,8 +2028,8 @@ const PROJECTS = [
     ["Display options","Choose the GPU and monitor, variable refresh (G-SYNC, FreeSync) and sector visibility modes."],
     ["Bug reports","F9 saves a zip of the last 30 to 60 seconds of play with your settings and logs."]
   ],
-  coming:"Daily work continues: texture packs for mods, Spyro 2's in-level warps into boss levels, and renderer fixes.",
-  lastActivity:"2026-12-20",
+  coming:"Daily renderer work continues (faster neighbour tables for animated faces), plus sound-mod fixes.",
+  lastActivity:"2026-12-22",
   releases:[
     {v:"v0.5.1",date:"2026-12-15",title:"0.5.0 – 0.5.1: all three games, and a faster renderer",
      lead:"A new launcher for the whole trilogy, a much faster renderer, and a long list of settings.",
@@ -2035,8 +2055,13 @@ const PROJECTS = [
     ["Media","Three music visualisers, a video player, photo viewer, web browser and disc playback."]
   ],
   coming:"More speed and polish after Beta 4.1; recent work on main defers PPSSPP launches until the gameboot finishes.",
-  lastActivity:"2026-12-13",
+  lastActivity:"2026-12-23",
   releases:[
+    {v:"0.4.2-beta.4.2",date:"2026-12-23",title:"PSP games, device settings and the Prototype intros",
+     lead:"PSP games join through PPSSPP, and Wi-Fi, Bluetooth and audio devices can be managed from Settings on Windows and Linux.",
+     highlights:["<b>PSP games</b> through PPSSPP.","Hide XMB categories you don't use, and paste your SteamGridDB key into Settings.","The Prototype 0.90 coldboot and gameboot rebuilt, with your own text or logo in the intros."],
+     heads:["Still a beta; OpenXMB only publishes pre-releases."],
+     fixes:["A black screen on every macOS launch after the first (#23)","Stick drift moving the browser's pointer (#15)"]},
     {v:"0.4.1-beta.4.1",date:"2026-12-08",title:"Beta 4.1: a steady 60 fps",
      lead:"A speed release: the XMB now holds 60 fps on the main screen and in Settings.",
      highlights:["Settings checks moved to a worker, so the menu renders in under a millisecond instead of dropping to 15–38 fps on some machines.","Full frame rate whenever the XMB is on screen; the 30 fps limit applies only when minimised or covered.","Photos and thumbnails use far less memory and no longer freeze column changes.","A rebuilt Initial Setup, a working passcode, PS3-style Date and Time Settings, and calmer interface sounds."],
@@ -2133,7 +2158,7 @@ const PROJECTS = [
   img:"assets/img/mgs-twin-snakes.jpg",
   game:"Metal Gear Solid: The Twin Snakes (GameCube) · Windows, Linux (beta), Android (test)",
   blurb:"A native PC port of Metal Gear Solid: The Twin Snakes by RICKUBIK. The game's code is recompiled to x86-64 and runs directly on the CPU, rendering through Direct3D 12 or Vulkan. An installer builds the game from your own two disc images, and a launcher keeps it updated.",
-  status:"<b>Beta, moving fast:</b> public since Dec 12, with ten releases in ten days (latest stable 2.1.8, Dec 20; 2.1.9 is marked beta and adds Linux and Android test builds). Expect bugs. You need both discs of your own USA, PAL, Japanese or Korean-patched copy.",
+  status:"<b>Beta, moving fast:</b> public since Dec 12, with eleven releases in eleven days (latest 2.1.10, Dec 22). Expect bugs. You need both discs of your own USA, PAL, Japanese or Korean-patched copy.",
   features:[
     ["Native, no emulator","Recompiled x86-64 code with Direct3D 12 or Vulkan, any resolution up to 4K and beyond, up to 8x MSAA and a steady 60 fps."],
     ["Four editions, eight languages","USA, PAL, Japan and Korean-patched Japan, with a full Brazilian Portuguese translation."],
@@ -2143,8 +2168,13 @@ const PROJECTS = [
     ["Extras","An achievements menu, a 10-per-page save menu, Dolphin save import, and an in-game Report a problem tool."]
   ],
   coming:"2.1.9 (beta, Dec 21): the in-game Codec for whole calls, three cameras with a lockable first person, playing as other characters, HDR on Direct3D 12 (beta), AMD FSR 1, and Linux and RecompLauncher packages.",
-  lastActivity:"2026-12-21",
+  lastActivity:"2026-12-22",
   releases:[
+    {v:"2.1.10",date:"2026-12-22",title:"FAMAS aiming and RecompLauncher extras",
+     lead:"A fix release delivered through the launcher.",
+     highlights:["<b>Over-the-shoulder FAMAS aim</b> with the mod's 3D camera (on by default), and first-person aiming with the original camera.","RecompLauncher installs now fetch the extra content (translations, HD textures, the PS1 soundtrack) on first start."],
+     heads:["2.1.10 ships as a launcher update; there's no new installer, so new installs still start from 2.1.8."],
+     fixes:["The US version closing at the first cutscene with Spanish voices","The in-game language resetting to the launcher's on every PLAY"]},
     {v:"2.1.8",date:"2026-12-20",title:"Arsenal trap, Otacon's camouflage and PAL voices",
      lead:"A round of fixes for issues players reported.",
      highlights:["2.1.7 (Dec 19) added an in-game <b>Report a problem</b> tool: it saves a save state and builds the report with you, with personal details removed. Nothing is sent by itself."],
