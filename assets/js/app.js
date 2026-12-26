@@ -100,14 +100,15 @@ const nlShort = n => n.type==="weekly" ? "#"+n.no : n.period;
 
 function nlPic(p){ return p.img ? `background-image:url('${p.img}')` : phColor(p.id); }
 function renderNews(id){
-  const n = NEWS.find(x=>x.id===id) || NEWS[0]; const T = NL_TYPE[n.type] || NL_TYPE.weekly;
+  const n = NEWS.find(x=>x.id===id) || NEWS[0]; const T = {...(NL_TYPE[n.type] || NL_TYPE.weekly), ...(n.labels||{})};
   const P = Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
   const story = s => { const p=P[s.pid]; return `<article class="nl-story">
       <div class="pic" style="${nlPic(p)}">${p.img?"":p.name}</div>
       <div><div class="kicker">${s.kicker}</div><h4>${s.title}</h4>${s.body}
       <button class="go" data-open="${p.id}">Open ${p.name} in the tracker →</button></div></article>`; };
-  document.getElementById("view-news").innerHTML = `<div class="nl">
-    <div class="nl-mast nl-${n.type}">
+  const deco = n.style==="festive" ? `<div class="nl-garland" aria-hidden="true">${"<i></i>".repeat(24)}</div><div class="nl-snow" aria-hidden="true">${"<i>❄</i>".repeat(18)}</div>` : "";
+  document.getElementById("view-news").innerHTML = `<div class="nl${n.style?" nl-"+n.style:""}">
+    <div class="nl-mast nl-${n.type}">${deco}
       <div class="kick">${T.kick}</div>
       <h2>The Memory Card</h2>
       <div class="sub">${T.sub}</div>
@@ -126,11 +127,11 @@ function renderNews(id){
       <div class="nl-new">${n.newcomers.map(([id,t])=>{const p=P[id];return `<button class="nl-newc" data-open="${id}"><span class="t" style="${nlPic(p)}"></span><span><b>${p.name}</b><span>${t}</span></span></button>`;}).join("")}</div>`:""}
       ${n.quick&&n.quick.length?`<div class="nl-h">${T.also}</div>
       <ul class="nl-quick">${n.quick.map(q=>`<li>${q}</li>`).join("")}</ul>`:""}
-      ${n.quiet?`<div class="nl-h">The quiet corner</div>
+      ${n.quiet?`<div class="nl-h">${T.quiet||"The quiet corner"}</div>
       <p class="nl-quiet">${n.quiet}</p>`:""}
       ${n.watch&&n.watch.length?`<div class="nl-h">${n.watchTitle||T.watch}</div>
       <ul class="nl-quick">${n.watch.map(q=>`<li>${q}</li>`).join("")}</ul>`:""}
-      <div class="nl-sign"><b>Save complete</b><br>${n.signoff}</div>
+      <div class="nl-sign"><b>${T.sign||"Save complete"}</b><br>${n.signoff}</div>
     </div></div>`;
   const v=document.getElementById("view-news");
   v.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{ showView("tracker"); select(b.dataset.open,true); }));
