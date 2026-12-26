@@ -1,5 +1,5 @@
 /* Project data: one entry per tracked port or mod. */
-const CHECKED="2026-12-24";
+const CHECKED="2026-12-26";
 
 const PROJECTS = [
 {
@@ -620,7 +620,7 @@ const PROJECTS = [
   img:"assets/img/nuworld.jpg",
   game:"Crash Bandicoot: The Wrath of Cortex (PS2) · Windows, Linux",
   blurb:"NuWorld is a native PC port of The Wrath of Cortex. It isn't an emulator or a recompilation: it runs the game's own code, rebuilt from a full decompilation. You supply your own disc image (PAL original or Platinum, USA original or Greatest Hits), and it imports it on first start. Whichever you use, it plays the US Greatest Hits version at 60 Hz.",
-  status:"<b>Movement beta, updating almost daily.</b> The whole game runs from start to finish. The beta's goal is to settle how the retuned \"N. Hanced Movement\" should feel before v1.0, and the original movement is one click away. The settings menu (F1) is still a debug menu; proper settings screens come with v1.0. Very new: the first playable build came out Nov 13. Updates are also posted on Discord.",
+  status:"<b>Movement beta, moving fast.</b> The whole game runs from start to finish, now on Windows, Linux, macOS and Android (v0.12.0, Dec 25). The beta's goal is to settle how the retuned \"N. Hanced Movement\" should feel before v1.0; the original movement is one click away. First playable build Nov 13.",
   features:[
     ["N. Hanced Movement","Retuned controls for Crash, Coco and every vehicle (Mech, Submarine, Jeep, Atlasphere and more), adjustable in-game. Press Retail to go back to the original."],
     ["50 or 60 Hz, any screen","Any aspect ratio, frame interpolation, and draw distance up to 400%."],
@@ -629,9 +629,14 @@ const PROJECTS = [
     ["Saves","Autosave plus 100 manual slots, and import or export with PCSX2 memory cards."],
     ["Small extras","Air indicator, boss health bars, camera stability, longer time-trial names, and the loading minigame in the hub."]
   ],
-  coming:"On main: native in-game options with remapping and a level select, plus macOS fixes. The Time Trial beta and RecompLauncher support are still coming.",
-  lastActivity:"2026-12-24",
+  coming:"The Time Trial beta with online leaderboards, and more content teased behind the blue gem platform.",
+  lastActivity:"2026-12-25",
   releases:[
+    {v:"v0.12.0",date:"2026-12-25",title:"Android, Mac and native menus",
+     lead:"NuWorld comes to Android and Apple-silicon Macs, gets its own menus, and runs much faster.",
+     highlights:["<b>Android</b> with movable touch controls and a second-screen display on the AYN Thor, and <b>macOS</b> (Apple silicon).","<b>Native menus</b>: its own pause menu, options with remapping, and a level select, in all six languages.","In heavy levels a frame takes less than half the time to draw, with the same picture.","The blue gem platform works, new laser gates in the Warp Room, and RecompLauncher support."],
+     heads:["The PS2 menus are still available under F1 > Settings > System > Native menus.","The Mac app isn't notarized: use Open Anyway in Privacy & Security the first time."],
+     fixes:["Settings lost when another program had the file open","A grey picture behind the pause menu"]},
     {v:"v0.11.3",date:"2026-12-11",title:"The original loading minigame returns, and no more phantom crates",
      lead:"The minigame from the September 2001 prototype is back on loading screens, The Gauntlet's phantom crates are gone, and N. Hanced gets retuned again.",
      highlights:["<b>The prototype's minigame</b> plays while a level or the Warp Room loads, for as long as the load took on the PS2 (F1 > Extras).","It also replaces the Crunch minigame, which gets an <b>Endless Mode</b> with highscores, headed for online leaderboards with the Time Trial beta.","The Gauntlet now has <b>144 crates</b>: the phantom crates are fixed (under PS2 bug fixes, on by default).","New N. Hanced values: Crash keeps no slide speed into a jump but can double jump at any height; the mech, plane and space fighter are toned down."],
@@ -697,7 +702,7 @@ const PROJECTS = [
   id:"opensmash-ultimate",
   name:"OpenSmash Ultimate",
   repo:"OpenSmash-Ultimate/OpenSmash-Ultimate",
-  lastActivity:"2026-12-24",
+  lastActivity:"2026-12-26",
   game:"Super Smash Bros. Ultimate (Switch) · Windows (Linux, macOS experimental)",
   blurb:"Turns Smash Ultimate into a native PC program by static recompilation: the game's Switch code is translated to C ahead of time and runs on a PC runtime, no emulator. It has its own online with region servers and rollback, ranked play, and a built-in mod manager. You need your own dump of the game with its 13.0.5 update, plus your keys.",
   status:"<b>Very active, early releases.</b> Over 1,200 commits since mid-October and daily work on main. v0.4.0 (Nov 17) was the first versioned release after two projects merged into this one. Windows 10/11 is the main platform; Linux and macOS are experimental. Setup is heavy: about 60 GB free and 30 minutes to a few hours to build.",
@@ -709,7 +714,7 @@ const PROJECTS = [
     ["New fighters","Support for up to 16 fighters with their own slots and all eight colours."],
     ["Graphics & settings","Vulkan by default (Direct3D 11 optional), GameCube adapter support, dead zones and a low-latency display mode."]
   ],
-  coming:"<b>0.6.4 is in release-candidate testing</b> (rc.4, Dec 24): setup in minutes instead of about an hour, installs of about 6 GB, and the game read from your own game file. Testers only for now; the normal channel stays on 0.6.3.",
+  coming:"<b>0.6.4 is in release-candidate testing</b>: setup in minutes, installs of about 6 GB, and macOS and Linux build work (Dec 26). Testers only; the normal channel stays on 0.6.3.",
   releases:[
     {v:"v0.6.3",date:"2026-12-18",title:"Quickplay and graphics fixes",
      lead:"A bug-fix release for online play and graphics.",
@@ -780,8 +785,8 @@ const PROJECTS = [
     ["Launcher","Picks settings for your PC on first start, auto-updates, and works with RecompLauncher (including Big Picture mode)."],
     ["Mods","A mods folder, and ZArchive (app0.zar) dumps work as well as normal ones."]
   ],
-  coming:"More hardware-specific fixes; the developer lists the remaining controller, audio and GPU problems openly in each release.",
-  lastActivity:"2026-12-10",
+  coming:"On main (Dec 25): groundwork for an AstroHybrid-NX diagnostic build, a reader for local FPKG files and a reference x86-64 interpreter for tests.",
+  lastActivity:"2026-12-25",
   releases:[
     {v:"1.2.41",date:"2026-12-10",title:"1.2.40 – 1.2.41: pick an older build, and install path checks",
      lead:"A maintenance release: the launcher can now go back to earlier builds, and setup catches install folders too deep for the game.",
@@ -851,8 +856,13 @@ const PROJECTS = [
     ["Languages","Japanese and European language packs made from your own discs."]
   ],
   coming:"Near-daily releases continue, mostly battle-rule and mod fixes.",
-  lastActivity:"2026-12-25",
+  lastActivity:"2026-12-26",
   releases:[
+    {v:"0.9.22",date:"2026-12-26",title:"0.9.21 – 0.9.22: form-change items and Continue fixes",
+     lead:"Form-changing items for legendary Pokémon, and fixes for walls that came back after Continue.",
+     highlights:["<b>Form-change items</b> (Gen 5–7 pack): the Gracidea, Prison Bottle, Meteorite, DNA Splicers, N-Solarizer and N-Lunarizer, Zygarde Cube, Nectars, the Griseous Orb and Genesect's Drives.","The Big Root at the Mt. Battle prize desk.","Less stutter and crackle at high resolutions: save thumbnails are made by the graphics card."],
+     heads:["If an older save shows a closed wall the story had opened, leave the room and come back once."],
+     fixes:["Walls and doors coming back after Continue (Greevil's glass wall, the Cipher Lab, Citadark Isle)","Linux and Mac freezing when the game restarts itself","Android messages too long to close"]},
     {v:"0.9.20",date:"2026-12-25",title:"Bigger Megas and a clearer mod checker",
      lead:"Mega and Primal Pokémon are never drawn smaller than their base forms, and the mod checker names battle files correctly.",
      highlights:["22 Mega and Primal models remade so they're at least as big as the Pokémon they came from.","The mod checker lists battle/ files as battle-rule changes."],
@@ -1006,8 +1016,8 @@ const PROJECTS = [
     ["Visuals","Widescreen, higher resolutions and shaders."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck too) and Android."]
   ],
-  coming:"On main: sticks can be bound to any action, the launcher's controller layouts reach the game, mono sound, and Retro Crisis's CRT DOS shader presets.",
-  lastActivity:"2026-12-24",
+  coming:"On main: frame data on guard counted correctly (#218), training-dummy replay fixes, Android TV support, and a log of why the game returns to the Dashboard.",
+  lastActivity:"2026-12-26",
   releases:[
     {v:"v1.4.1",date:"2026-12-18",title:"Smoother sound, menus and movies",
      lead:"Menu sounds that no longer crackle, menu fades at the Xbox's speed, and movies at full speed on slower processors.",
@@ -1244,7 +1254,7 @@ const PROJECTS = [
   id:"wiicompiled",
   name:"WiiCompiled",
   repo:"patchzyy/wiicompiled",
-  lastActivity:"2026-12-22",
+  lastActivity:"2026-12-26",
   game:"Mario Kart Wii · Windows, Linux, macOS",
   blurb:"A native PC port of Mario Kart Wii made by static recompilation: the game's PowerPC code is translated ahead of time on your PC, from your own disc (PAL, US or Japanese), with no emulator involved. It renders through aurora, a GameCube/Wii compatibility layer, and supports the Retro Rewind custom track pack. Most people install it through Wheel Wizard.",
   status:"<b>Active and popular:</b> releases every week or two since August, with plenty of community contributors. It's the base that MKW100 builds on. Frame interpolation is still experimental.",
@@ -1256,7 +1266,7 @@ const PROJECTS = [
     ["Music ducking","Mutes the game's music while Spotify or a video is playing."],
     ["Easy install","Through Wheel Wizard, with a self-extracting setup on macOS."]
   ],
-  coming:"",
+  coming:"On main: palette and graphics start-up fixes, stretched overlays, and a faster shader cache start.",
   releases:[
     {v:"v0.9.14",date:"2026-12-22",title:"0.9.13 – 0.9.14: faster updates and crash fixes",
      lead:"Fixes from crash reports, faster Windows updates and races, and a scaled F10 menu.",
@@ -1309,7 +1319,7 @@ const PROJECTS = [
   id:"mkw100",
   name:"MKW100",
   repo:"vinichenzo279-wq/mkw100",
-  lastActivity:"2026-12-25",
+  lastActivity:"2026-12-26",
   game:"Mario Kart Wii (PAL) · Windows",
   blurb:"A fork of WiiCompiled built for giant offline races: up to 255 racers in VS, Team VS, Battle and Grand Prix. It can also build versions of popular Mario Kart Wii mods that support huge fields, including Retro Rewind (up to 160 racers), Item Fever, Insane Kart Wii, Formula Kart Wii and 8-player split screen.",
   status:"<b>Active, now going online.</b> There are no releases: you build it on your PC from an installed WiiCompiled (with its full build kit), the .NET SDK and Git. Daily work. The newest changes add online lobbies past 12 players and a server you can host yourself.",
@@ -1320,7 +1330,7 @@ const PROJECTS = [
     ["Long races","1 to 99 laps, and Lap KO modes."],
     ["Split screen","2 to 4 local players (5 to 8 with the 8-player build), with CPUs filling the field."]
   ],
-  coming:"On main: POW and Blooper reach every racer past 12, CPU racers as Miis, Gecko codes built into the game, items for everybody in the start window, and a Moonview freeze fix (Dec 25).",
+  coming:"On main: save states with F5 and F8, more than 255 racers in the main version, multi-core kart threads, and Gecko codes.",
   releases:[
     {v:"main",date:"2026-12-06",title:"Online races past 12 players",
      lead:"A burst of online work in the code (the project doesn't publish releases).",
@@ -1406,8 +1416,8 @@ const PROJECTS = [
     ["Mods & online","A mod loader and in-game mod manager, plus experimental online trades, battles and Mystery Gift."],
     ["Everywhere","Windows, macOS, Linux (Steam Deck), Android and iOS, with experimental Switch and Vita builds."]
   ],
-  coming:"On main: co-op games keep their own save and mod data apart from yours (#102), real 3D shadows in battles, and quick button presses no longer lost (#101).",
-  lastActivity:"2026-12-25",
+  coming:"On main: a clear message for Black 2 / White 2 ROMs, Route 13's coast filled in for ultra-wide screens, and Linux AppImage start fixes.",
+  lastActivity:"2026-12-26",
   releases:[
     {v:"0.3.0",date:"2026-12-23",title:"Touch controls, wide cutscenes and custom battle code",
      lead:"Reworked touch controls and one-screen menus on phones, wide-screen cutscenes and Castelia City, and mods can run their own battle code.",
@@ -1446,7 +1456,7 @@ const PROJECTS = [
   img:"assets/img/mvz.jpg",
   game:"Team Fortress 2 · Free on Steam (coming soon) · Windows & Linux · by Breadworks",
   blurb:"A total-conversion mod that turns Team Fortress 2 into a Call of Duty Zombies-style horde survival game. Merasmus has raised the dead, and you hold out against endless waves on TF2-style maps, from Teufort to the frozen wilderness. You start with a weak sidearm, earn cash, buy and upgrade weapons, repair barricades and stack temporary perks. It's free and needs Team Fortress 2, which is also free.",
-  status:"<b>Not out yet.</b> The Steam page says Coming soon, with no release date. It was announced with a teaser in May, and a gameplay trailer followed on November 1. You can wishlist it on Steam to be told when it launches. It's a fan mod, not affiliated with Valve.",
+  status:"<b>Not out yet, aiming for Q1 2027.</b> The developers say an exact date is coming soon (Dec 25 update). It moved to a new engine in December, and playtests are running. You can wishlist it on Steam. It's a fan project, not affiliated with Valve.",
   features:[
     ["Endless waves","There's no final wave: the hordes keep growing in number and aggression until you fall."],
     ["Solo or co-op","Play alone or with up to 8 players."],
@@ -1455,8 +1465,13 @@ const PROJECTS = [
     ["Barricades","Repair defences and manage your cash as a team."],
     ["TF2 extras","Wear your Team Fortress 2 cosmetics, and full Workshop support for custom maps and skins."]
   ],
-  coming:"The launch itself. No date has been announced yet.",
+  coming:"An exact release date (still on track for Q1 2027), and more playtest invites after New Year's.",
+  lastActivity:"2026-12-25",
   releases:[
+    {v:"Dev update",date:"2026-12-25",title:"A new engine and a Q1 2027 target",
+     lead:"A Christmas development update: the game moved to a new engine and is still on track for early 2027.",
+     highlights:["Moved from Source to the team's own <b>BreadSource</b> engine, which they say looks better, runs smoother and builds faster, with a new level editor.","Full controller support, global leaderboards and statistics, new weapons and a revamped lobby.","A new way to win is being fleshed out."],
+     heads:["More playtesters will be invited after New Year's."],fixes:[]},
     {v:"Coming soon",date:"2026-11-01",title:"Gameplay trailer",
      lead:"No playable release yet. Breadworks posted a 4K gameplay trailer on Steam, following the teaser that announced the mod in May.",
      highlights:["Shows co-op wave survival against zombified TF2 mercenaries.","The Steam page lists Windows and Linux."],
@@ -1510,9 +1525,13 @@ const PROJECTS = [
     ["Runs anywhere","Windows, macOS, Linux and Android, and in a web browser at play.openkumiteengine.dev."],
     ["Graphics options","Original or enhanced looks: MSAA, filtered textures, soft shadows, glow and smoother motion."]
   ],
-  coming:"",
-  lastActivity:"2026-12-24",
+  coming:"On main: games' own triangles drawn exactly as the PS2's graphics chip does (#737).",
+  lastActivity:"2026-12-26",
   releases:[
+    {v:"v0.13.5",date:"2026-12-26",title:"0.13.2 – 0.13.5: truer PS2 stages",
+     lead:"A run of small releases drawing the games' stages more like the PS2, and starting faster.",
+     highlights:["Tekken 4's Beach keeps its wet-sand reflection, and Tekken Tag's harbour shadows and sunset cloud draw as on the PS2.","PS2 sprites hide behind models properly, games start at once on Android, and the window answers right away at start."],
+     heads:["Some fixes need the updated Tekken pak builder and a new conversion: in GAME DATA press UPDATE, then CONVERT AGAIN."],fixes:[]},
     {v:"v0.13.1",date:"2026-12-24",title:"0.13.0 – 0.13.1: pak builders inside the game",
      lead:"OpenKumite now downloads each game's pak builder itself and keeps it up to date.",
      highlights:["Open <b>Game data</b>, pick a game, and OpenKumite downloads its pak builder and asks for your disc.","Pak builders update in the background, and paks can be updated without the disc.","0.13.1 brought back the way to Game data and fixed bones on Adreno phones."],
@@ -1630,8 +1649,10 @@ const PROJECTS = [
     ["Auto-updater","The client updates itself, and there's an offline mode and a guest login."]
   ],
   coming:"New community tracks keep arriving: Crow Forest and Goofy Galaxy (Dec 19) are the newest.",
-  lastActivity:"2026-12-24",
+  lastActivity:"2026-12-26",
   releases:[
+    {v:"Track updates",date:"2026-12-26",title:"Circuito Centenario",
+     lead:"A new community track.",highlights:["Circuito Centenario was added."],heads:[],fixes:[]},
     {v:"Track updates",date:"2026-12-24",title:"Yoshi Circuit v1.2.1",
      lead:"A community track update.",highlights:["Yoshi Circuit was updated to v1.2.1 with Time Trial files."],heads:[],fixes:[]},
     {v:"Track updates",date:"2026-12-19",title:"Crow Forest and Goofy Galaxy",
@@ -1831,8 +1852,8 @@ const PROJECTS = [
     t8:["Reina","Azucena","Victor Chevalier","Miary Zo","Clive Rosfield","Azazel"],
     missing:"Rage Arts & Rage Drives, power crush armour (the moves exist without it), screw mechanics, weapons drawn only for some moves (Master Raven's sword, Leroy's staff, Negan's knife; Kunimitsu II's blades now partly work), Katarina's and Leroy's sunglasses, Gigas's back tubes. Tekken 8 Heat mechanics aren't mentioned anywhere."
   },
-  coming:"On main: DLSS 5 neural rendering as a launcher download, and shader caches on their own thread so a slow disk no longer ends the game.",
-  lastActivity:"2026-12-24",
+  coming:"On main: <b>ray-traced lighting</b> with each stage's own lamp colours (Naraku, Winter Palace, Fontana di Trevi's lit water and more), DLSS 5, and shader caches on their own thread.",
+  lastActivity:"2026-12-26",
   releases:[
     {v:"v0.10.2",date:"2026-12-19",title:"Windows updates work again",
      lead:"A Windows fix: UPDATE no longer stops with Access is denied.",
@@ -2047,7 +2068,7 @@ const PROJECTS = [
     ["Bug reports","F9 saves a zip of the last 30 to 60 seconds of play with your settings and logs."]
   ],
   coming:"Daily work continues: a texture filter option for Spyro 2's ground, mods that recompile when a header changes, and a large self-test suite.",
-  lastActivity:"2026-12-24",
+  lastActivity:"2026-12-25",
   releases:[
     {v:"v0.5.1",date:"2026-12-15",title:"0.5.0 – 0.5.1: all three games, and a faster renderer",
      lead:"A new launcher for the whole trilogy, a much faster renderer, and a long list of settings.",
@@ -2211,7 +2232,7 @@ const PROJECTS = [
   img:"assets/img/crash-recompiled.jpg",
   game:"Crash Bandicoot (PS1, 1996) · Windows, Linux, macOS, Android",
   blurb:"The original 1996 Crash Bandicoot, statically recompiled from the PS1 code into a native program on your own machine, then given real 16:9 widescreen, high frame rates and resolutions, and a long list of optional extras. It plays straight from your own .chd or .cue/.bin dump.",
-  status:"<b>Active:</b> started in July, with about 530 commits and releases every week or two (latest 2.9, Nov 30). Widescreen is still a work in progress: some levels show the edges of the original scenery.",
+  status:"<b>Active:</b> started in July, with about 550 commits and releases every week or two (latest 3.0, Dec 25, with a mod store). Widescreen is still a work in progress: some levels show the edges of the original scenery.",
   features:[
     ["Native widescreen","The game draws more of the world on both sides instead of stretching, and the HUD moves to the new edges."],
     ["High frame rates","60, 120, 240 FPS or uncapped, with every object at its original speed."],
@@ -2220,9 +2241,14 @@ const PROJECTS = [
     ["Crash 2 & 3 touches","Optional box counter, gem hints and sparkle, kept lives, the story intro on New Game, and fixes for the original's oversights."],
     ["Mods & cheats","Texture replacement packs, mods and cheats, on PC and Android."]
   ],
-  coming:"On main: a mod store with code mods, on-screen text and data folders for mods, and the 16:9 editor as a store mod.",
-  lastActivity:"2026-12-24",
+  coming:"More mods for the store; the first is Auto Spin.",
+  lastActivity:"2026-12-25",
   releases:[
+    {v:"3.0",date:"2026-12-25",title:"The Mod Store",
+     lead:"The biggest update yet: find, install and publish mods from inside the launcher, fly around with a free camera, and use HD texture packs.",
+     highlights:["<b>Mod Store</b> on Windows, Linux, macOS and Android: search, install, update and uninstall, with every download checked. Code mods are clearly marked and stay off until you enable them.","A <b>Create page</b> makes, packs and submits your own mod; code mods now work in release builds and on Android.","<b>HD texture packs</b> replace the game's real textures at any resolution, on OpenGL and Vulkan.","<b>Free camera</b> (F4) in levels and on the island map.","Mouse buttons can be bound, with a new WASD + mouse preset."],
+     heads:[],
+     fixes:["A frozen picture when Windows or the driver drops the Vulkan surface","Endless freezes when the graphics driver stops answering"]},
     {v:"2.9",date:"2026-11-30",title:"A big Android speed-up",
      lead:"The game now runs on the CoreCLR .NET runtime on Android, several times faster on phones.",
      highlights:["On a Galaxy S24, game logic per frame went from about 4.9 ms to 1.3 ms, and widescreen side rendering about 7x faster.","Phones now reach the 240 FPS cap where they used to struggle to hold 60."],
@@ -2279,8 +2305,8 @@ const PROJECTS = [
     ["In-game settings","F1 opens settings during play, shared with the launcher."],
     ["Smoother replays","Adaptive memory management and a shader replay system that removes most repeat-session stutter."]
   ],
-  coming:"PROJECT CLARITY continues fixing rendering errors; next on the roadmap are CPU/GPU speed-ups (VELOCITY) and, long-term, a new renderer. An experimental split-screen co-op prototype exists but isn't released.",
-  lastActivity:"2026-12-22",
+  coming:"v0.2.85 is being prepared: Native Shader Look-Ahead to cut shader stutter further. PROJECT CLARITY continues fixing rendering errors.",
+  lastActivity:"2026-12-26",
   releases:[
     {v:"v0.2.84",date:"2026-12-22",title:"0.2.82 – 0.2.84: PROJECT CLARITY and a cache safety fix",
      lead:"Rendering corrections for black polygons and flicker, then an urgent fix for the shader-cache cleanup.",

@@ -2,7 +2,7 @@
    dead: project id -> list of links that stopped working. Projects with no entry show nothing.
    Each entry: {url, reason, since}. Moved links are fixed in the project data instead of listed here. */
 const LINKCHECK = {
-  checked: "2026-12-24",
+  checked: "2026-12-26",
   links: 124,
   dead: {}
 };
